@@ -18,6 +18,18 @@ on:
         description: "Comma-separated page ids to check (blank = all)"
         type: string
         default: ""
+      copy:
+        description: "Run the funnel copy checks now (they otherwise run once an hour)"
+        type: boolean
+        default: false
+      approve:
+        description: "Approve the current copy as the new baseline: all, a funnel id, or funnel:page (e.g. ucl-dec26:sales)"
+        type: string
+        default: ""
+      approved_by:
+        description: "Who approved the copy (Frederick plus the copy owner), e.g. Frederick + Nick"
+        type: string
+        default: ""
 
 # Never let two runs overlap or race on the state branch.
 concurrency:
@@ -33,6 +45,8 @@ jobs:
     timeout-minutes: 20
     env:
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      # Funnel copy alerts (red only) go to their own channel. Unset = printed in the run log only.
+      COPY_SLACK_WEBHOOK_URL: ${{ secrets.COPY_SLACK_WEBHOOK_URL }}
       STATUS_PAGE_URL: ${{ vars.STATUS_PAGE_URL }}
       MONITOR_EMAIL: ${{ vars.MONITOR_EMAIL }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -59,6 +73,8 @@ jobs:
           if git rev-parse --verify monitor-state >/dev/null 2>&1; then
             git show monitor-state:status.json  > state/status.json  2>/dev/null || true
             git show monitor-state:history.json > state/history.json 2>/dev/null || true
+            git show monitor-state:copy-status.json    > state/copy-status.json    2>/dev/null || rm -f state/copy-status.json
+            git show monitor-state:copy-baselines.json > state/copy-baselines.json 2>/dev/null || rm -f state/copy-baselines.json
           fi
 
       - name: Run monitor
@@ -69,6 +85,21 @@ jobs:
           if [ "${{ inputs.summary }}" = "true" ]; then ARGS="$ARGS --summary"; fi
           if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
           node monitor.js --state state $ARGS
+
+      # Funnel copy checks: about once an hour (skipped while the last copy check is under
+      # 55 minutes old), or right away when run by hand with copy or approve.
+      # Advisory only: a red copy check never fails the run.
+      - name: Run funnel copy checks
+        continue-on-error: true
+        env:
+          APPROVE: ${{ inputs.approve }}
+          APPROVED_BY: ${{ inputs.approved_by }}
+          RUN_COPY: ${{ inputs.copy }}
+        run: |
+          ARGS="--every 55"
+          if [ "$RUN_COPY" = "true" ] || [ -n "$APPROVE" ]; then ARGS=""; fi
+          if [ -n "$APPROVE" ]; then ARGS="$ARGS --approve $APPROVE"; fi
+          node copy-monitor.js --state state $ARGS
 
       - name: Upload screenshots of failures
         if: always()
@@ -87,6 +118,7 @@ jobs:
           git config user.email "checkout-monitor@users.noreply.github.com"
           rm -rf /tmp/pub && mkdir -p /tmp/pub
           cp state/status.json state/history.json /tmp/pub/ 2>/dev/null || true
+          cp state/copy-status.json state/copy-baselines.json /tmp/pub/ 2>/dev/null || true
           cp docs/index.html /tmp/pub/index.html
           [ -d state/screenshots ] && cp -r state/screenshots /tmp/pub/ || true
           touch /tmp/pub/.nojekyll

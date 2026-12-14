@@ -1,0 +1,181 @@
+{
+  "_comment": "Funnel copy checks for UCL Dec '26. Each fact has one approved value. Patterns are regexes with one capture group (more groups are joined with a space); a captured value that differs from the approved value is a contradiction (red). required_on pages must show the fact at least once (red if missing). Change a value here only once Frederick and the copy owner agree. See README 'Funnel copy checks'.",
+  "id": "ucl-dec26",
+  "label": "UCL Dec '26",
+  "copy_owner": "Nick Muscolino",
+  "enabled": true,
+  "apis": {
+    "quote": "https://ucl-dec26-checkout.aieb-fall26-checkout.workers.dev/api/ucl/quote?seats=0",
+    "quote_alumni": "https://ucl-dec26-checkout.aieb-fall26-checkout.workers.dev/api/ucl/quote?seats=0&offer=alumni"
+  },
+  "pages": [
+    { "id": "sales", "label": "Sales page", "url": "https://theuncommonleader.co/ucl" },
+    { "id": "checkout", "label": "Checkout", "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout", "wait_for": "#ucl-seatsdetail" },
+    { "id": "alumni", "label": "Alumni checkout", "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout", "wait_for": "#ucl-seatsdetail" },
+    { "id": "terms", "label": "Terms", "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms" }
+  ],
+  "ignore_patterns": [
+    "\\b\\d+d \\d+h \\d+m \\d+s\\b",
+    "Closes in\\s*"
+  ],
+  "facts": [
+    {
+      "id": "monthly_fee",
+      "label": "Monthly fee",
+      "type": "money",
+      "value": "1997",
+      "source": { "api": "quote", "field": "base_cents", "cents": true },
+      "patterns": [
+        "(?<![)\\d])\\$([\\d,]+)\\s*(?:/\\s*mo(?:nth)?\\b|per month|a month)(?!\\s*(?:each|per (?:additional )?team))",
+        "membership fee:?\\s*\\(?\\$([\\d,]+)",
+        "Monthly total\\s*\\$([\\d,]+)"
+      ],
+      "pages": ["sales", "checkout", "alumni", "terms"],
+      "required_on": ["sales", "checkout", "alumni", "terms"]
+    },
+    {
+      "id": "seat_fee",
+      "label": "Team seat price",
+      "type": "money",
+      "value": "500",
+      "source": { "api": "quote", "field": "seat_cents", "cents": true },
+      "patterns": [
+        "\\$([\\d,]+)\\s*(?:/\\s*mo(?:nth)?|a month|per month)\\s*(?:each|per (?:additional )?team)",
+        "Team seat fee:?\\s*\\$([\\d,]+)",
+        "plus \\$([\\d,]+) for each active team seat",
+        "\\(\\d+ × \\$([\\d,]+)\\)"
+      ],
+      "pages": ["sales", "checkout", "alumni", "terms"],
+      "required_on": ["sales", "checkout", "alumni", "terms"]
+    },
+    {
+      "id": "activation_fee",
+      "label": "Activation fee",
+      "type": "money",
+      "value": "5997",
+      "source": { "api": "quote_alumni", "field": "activation_fee_cents", "cents": true },
+      "patterns": [
+        "(?<!today\\s?)\\$([\\d,]+)\\s*(?:USD\\s*)?(?:one-time\\s*)?activation",
+        "activation fee(?: of)?:?\\s*\\$([\\d,]+)",
+        "back to \\$([\\d,]+)"
+      ],
+      "pages": ["sales", "checkout", "alumni", "terms"],
+      "required_on": ["sales", "checkout", "alumni", "terms"]
+    },
+    {
+      "id": "cart_close",
+      "label": "Cart close date",
+      "type": "date",
+      "value": "Dec 17",
+      "patterns": [
+        "(?:by|until|before|close|after) (Dec(?:ember)? \\d{1,2})\\b(?!,? 20\\d\\d)"
+      ],
+      "pages": ["sales", "checkout"],
+      "required_on": ["sales", "checkout"]
+    },
+    {
+      "id": "cart_window",
+      "label": "Activation-waiver window",
+      "type": "text",
+      "value": "Dec 8 to 17",
+      "patterns": ["(Dec(?:ember)? \\d{1,2} to \\d{1,2})"],
+      "pages": ["sales", "terms"],
+      "required_on": ["sales", "terms"]
+    },
+    {
+      "id": "minimum_term",
+      "label": "Minimum commitment (months)",
+      "type": "number",
+      "value": "6",
+      "patterns": ["(\\d+)-month minimum", "(?:six|\\w+) \\((\\d+)\\) months"],
+      "pages": ["sales", "checkout", "alumni", "terms"],
+      "required_on": ["sales", "checkout", "alumni", "terms"]
+    },
+    {
+      "id": "max_seats",
+      "label": "Seats bookable on the checkout",
+      "type": "number",
+      "value": "5",
+      "source_by_page": {
+        "checkout": { "api": "quote", "field": "max_seats" },
+        "alumni": { "api": "quote_alumni", "field": "max_seats" }
+      },
+      "patterns": ["Up to (\\d+) seats"],
+      "pages": ["checkout", "alumni"],
+      "required_on": ["checkout", "alumni"]
+    },
+    {
+      "id": "terms_effective",
+      "label": "Terms effective date",
+      "type": "date",
+      "value": "Dec 1, 2026",
+      "patterns": ["effective (Dec(?:ember)? \\d{1,2}, 20\\d\\d)"],
+      "pages": ["checkout", "alumni", "terms"],
+      "required_on": ["checkout", "alumni", "terms"]
+    },
+    {
+      "id": "reopen",
+      "label": "Next enrollment opens",
+      "type": "text",
+      "value": "June 2027",
+      "patterns": ["open again until (\\w+ 20\\d\\d)"],
+      "pages": ["sales"],
+      "required_on": ["sales"]
+    },
+    {
+      "id": "due_today",
+      "label": "Due today (no seats)",
+      "type": "money",
+      "value_by_page": { "checkout": "1997", "alumni": "7994" },
+      "source_by_page": {
+        "checkout": { "api": "quote", "field": "due_today_gross", "cents": true },
+        "alumni": { "api": "quote_alumni", "field": "due_today_gross", "cents": true }
+      },
+      "_why": "Intended difference: the alumni checkout bills the activation fee today, the main checkout waives it.",
+      "patterns": ["Due today\\s*\\$([\\d,]+)"],
+      "pages": ["checkout", "alumni"],
+      "required_on": ["checkout", "alumni"]
+    }
+  ],
+  "links": [
+    {
+      "id": "terms_link",
+      "label": "Terms link",
+      "match": "terms",
+      "exclude": "sms-terms",
+      "allowed": ["https://go.theuncommonbusiness.co/ucl-dec-2026-terms"],
+      "source": { "api": "quote", "field": "checkout.termsUrl" },
+      "pages": ["sales", "checkout", "alumni"],
+      "required_on": ["checkout", "alumni"]
+    },
+    {
+      "id": "buy_link",
+      "label": "Buy button target",
+      "match": "checkout",
+      "allowed": ["https://go.theuncommonbusiness.co/ucl-dec-2026-checkout"],
+      "pages": ["sales"],
+      "required_on": ["sales"]
+    }
+  ],
+  "shared_blocks": [
+    {
+      "id": "seat_block",
+      "label": "Seat picker copy",
+      "pattern": "Add team seats:.*?added to your monthly total\\.",
+      "pages": ["checkout", "alumni"]
+    },
+    {
+      "id": "terms_line",
+      "label": "Terms line under the pay button",
+      "pattern": "By completing your purchase.*?renews month to month\\.",
+      "pages": ["checkout", "alumni"]
+    }
+  ],
+  "banned": [
+    { "pattern": "lorem ipsum", "why": "placeholder text" },
+    { "pattern": "\\bTODO\\b|\\bTBD\\b|\\bXXX\\b", "why": "placeholder text", "case_sensitive": true },
+    { "pattern": "\\{\\{[^}]*\\}\\}", "why": "unfilled merge field" },
+    { "pattern": "\\$NaN|\\bNaN\\b|\\bundefined\\b|\\$null", "why": "broken number on the page", "case_sensitive": true },
+    { "pattern": "\\$\\s*/\\s*mo", "why": "price with no number" }
+  ]
+}

@@ -92,6 +92,34 @@ tell the build team, and add an exclusion for that email in the W2 abandoned-car
   workflow, confirm the 🔴 alert arrives, revert. Or run `npm test` locally — it replays every failure mode against
   a mock and asserts the verdicts, including the 16 Sep Cloudflare-challenge case.
 
+## Funnel copy checks
+
+The same workflow also checks that each funnel's pages agree with each other and with the approved
+facts: prices, dates, the minimum term, seat limits and where the terms and buy links go. Funnels live
+in `funnels/<id>.json` (UCL Dec '26 is `funnels/ucl-dec26.json`). It runs about once an hour.
+
+| Status | Means | Slack |
+|---|---|---|
+| 🔴 Wrong | A fact on the page contradicts the approved value, a required fact or link is missing, banned copy (placeholder, `{{merge field}}`, `NaN`) is on the page, or the page didn't load | Yes, once when it turns red or its reasons change, and once when it recovers |
+| 🟠 Changed | The copy changed since it was last approved, a shared block (e.g. the seat picker) reads differently on two checkouts, or the config and the live worker price disagree | No, status page only |
+| 🟢 Matches | Everything matches | No |
+
+- **Where the approved values come from**: prices and the seat limit are read live from the checkout
+  worker's quote API (`apis` in the funnel file), so a price change in the worker is the new truth. Everything
+  else (dates, minimum term, terms date, links) is in the funnel file. Change a value there only once
+  Frederick and the funnel's copy owner agree.
+- **Intended differences** are declared, not guessed: `value_by_page` (e.g. the alumni checkout's Due today
+  includes the activation fee). Anything not declared that changes turns amber.
+- **Approving copy after an edit**: Actions → Run workflow → `approve: ucl-dec26:sales` (or `ucl-dec26`, or `all`)
+  and `approved_by: Frederick + Nick`. The current copy becomes the baseline. The first run takes the baseline by itself.
+- **Run copy checks now**: Actions → Run workflow → tick `copy`.
+- **Slack**: set the `COPY_SLACK_WEBHOOK_URL` secret to a webhook for `#funnel-qc`. Without it, alerts only print in the run log.
+- **Advisory**: a red copy check never fails the run or blocks anything.
+- **Add a funnel**: copy `funnels/ucl-dec26.json`, change the pages and facts, save a text copy of each page under
+  `test/fixtures/<id>/` and run `npm run test:copy` (or `node copy-monitor.js --from-fixtures test/fixtures --state /tmp/s`).
+  Each pattern needs one capture group around the value; keep them narrow so other prices on the page
+  (e.g. the $1,500 legacy fee in the UCL terms) aren't read as the fact.
+
 ## Run locally
 
 ```bash
@@ -99,7 +127,9 @@ npm install && npx playwright install chromium
 node monitor.js                         # all pages, prints results, writes ./state/status.json
 node monitor.js --only aieb-vip         # one page
 SLACK_WEBHOOK_URL=https://hooks.slack.com/... node monitor.js --summary
-npm test                                # mock-based test suite (no network needed)
+npm test                                # copy-check unit tests + mock-based checkout tests (no network needed)
+npm run test:copy                       # copy-check tests only (no browser needed)
+node copy-monitor.js --state state      # funnel copy checks against the live pages
 ```
 
 ## Known limits (read this)

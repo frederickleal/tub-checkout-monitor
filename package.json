@@ -6,7 +6,9 @@
   "main": "monitor.js",
   "scripts": {
     "start": "node monitor.js",
-    "test": "node test/run-tests.js",
+    "test": "node test/copy-checks-test.js && node test/run-tests.js",
+    "test:copy": "node test/copy-checks-test.js",
+    "copy": "node copy-monitor.js",
     "build:page": "node docs/build.js"
   },
   "engines": { "node": ">=20" },

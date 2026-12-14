@@ -1,0 +1,208 @@
+// Pure functions for the funnel copy checks. No browser and no network, so they run in tests.
+"use strict";
+
+const MONTHS = { jan: "Jan", feb: "Feb", mar: "Mar", apr: "Apr", may: "May", jun: "Jun", jul: "Jul", aug: "Aug", sep: "Sep", oct: "Oct", nov: "Nov", dec: "Dec" };
+
+// One way to write the same text: straight quotes, plain spaces, trimmed lines, ignore zones removed.
+function normalizeText(text, ignorePatterns = []) {
+  let t = String(text || "")
+    .replace(/\r/g, "")
+    .replace(/[   ]/g, " ")
+    .replace(/[‘’ʼ]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[–—]/g, "-");
+  for (const p of ignorePatterns) t = t.replace(new RegExp(p, "g"), " ");
+  return t.split("\n").map((l) => l.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n");
+}
+
+// All lines as one string, so a fact split across lines still matches.
+const flatten = (normText) => normText.replace(/\n+/g, " ");
+
+function normValue(type, raw) {
+  const s = String(raw == null ? "" : raw).trim();
+  if (type === "money") return s.replace(/[$,\s]/g, "").replace(/\.0+$/, "");
+  if (type === "number") return String(parseInt(s, 10));
+  if (type === "date") {
+    const m = s.match(/^([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2})(?:,?\s*(\d{4}))?$/);
+    if (!m) return s;
+    return `${MONTHS[m[1].toLowerCase()] || m[1]} ${Number(m[2])}${m[3] ? `, ${m[3]}` : ""}`;
+  }
+  return s.replace(/\s+/g, " ").replace(/\b(January|February|March|April|June|July|August|September|October|November|December)\b/g, (w) => MONTHS[w.slice(0, 3).toLowerCase()]);
+}
+
+function show(type, v) {
+  if (type === "money" && /^\d+$/.test(v)) return "$" + Number(v).toLocaleString("en-US");
+  return v;
+}
+
+function getPath(obj, path) {
+  return String(path).split(".").reduce((o, k) => (o == null ? undefined : o[k]), obj);
+}
+
+function fromApi(src, apis) {
+  if (!src) return { ok: false };
+  const data = apis[src.api];
+  if (!data || data.__error) return { ok: false, error: data && data.__error ? data.__error : `no data from ${src.api}` };
+  let v = getPath(data, src.field);
+  if (v == null) return { ok: false, error: `${src.api} has no ${src.field}` };
+  if (src.cents) v = Math.round(Number(v) / 100);
+  return { ok: true, value: String(v) };
+}
+
+// Approved value for each fact on each page. Live worker prices win over the config value;
+// a difference between the two is reported as a funnel note (amber), never silently.
+function resolveFacts(funnel, apis = {}) {
+  const notes = [];
+  const facts = (funnel.facts || []).map((f) => {
+    const byPage = {};
+    for (const pid of f.pages || []) {
+      const cfg = f.value_by_page && f.value_by_page[pid] != null ? f.value_by_page[pid] : f.value;
+      const src = (f.source_by_page && f.source_by_page[pid]) || f.source;
+      let value = cfg != null ? normValue(f.type, cfg) : null;
+      if (src) {
+        const r = fromApi(src, apis);
+        if (r.ok) {
+          const live = normValue(f.type, r.value);
+          if (value != null && live !== value) notes.push({ level: "amber", kind: "config", fact: f.id, message: `${f.label}: the worker says ${show(f.type, live)}, the config says ${show(f.type, value)}. Checking pages against the worker's ${show(f.type, live)}.` });
+          value = live;
+        } else if (value == null) {
+          notes.push({ level: "amber", kind: "config", fact: f.id, message: `${f.label}: couldn't read the live value (${r.error}) and the config has none, so this fact wasn't checked.` });
+        }
+      }
+      byPage[pid] = value;
+    }
+    return { ...f, byPage };
+  });
+  const links = (funnel.links || []).map((l) => {
+    let allowed = (l.allowed || []).map(normUrl);
+    if (l.source) {
+      const r = fromApi(l.source, apis);
+      if (r.ok && !allowed.includes(normUrl(r.value))) {
+        notes.push({ level: "amber", kind: "config", fact: l.id, message: `${l.label}: the worker points to ${r.value}, the config allows ${l.allowed.join(", ")}. Checking pages against the worker's link.` });
+        allowed = [normUrl(r.value)];
+      }
+    }
+    return { ...l, allowedNorm: allowed };
+  });
+  dedupe(notes);
+  return { facts, links, notes };
+}
+
+function dedupe(list) {
+  const seen = new Set();
+  for (let i = list.length - 1; i >= 0; i--) { const k = list[i].message; if (seen.has(k)) list.splice(i, 1); else seen.add(k); }
+}
+
+function normUrl(u) {
+  try {
+    const x = new URL(u);
+    return (x.origin + x.pathname).replace(/\/+$/, "").toLowerCase();
+  } catch { return String(u).replace(/[?#].*$/, "").replace(/\/+$/, "").toLowerCase(); }
+}
+
+function snippet(flat, index, len) {
+  const a = Math.max(0, index - 40), b = Math.min(flat.length, index + len + 40);
+  return (a > 0 ? "…" : "") + flat.slice(a, b).trim() + (b < flat.length ? "…" : "");
+}
+
+function findAll(flat, pattern, caseSensitive) {
+  const re = new RegExp(pattern, caseSensitive ? "g" : "gi");
+  const out = [];
+  let m;
+  while ((m = re.exec(flat))) {
+    const groups = m.slice(1).filter((g) => g != null);
+    out.push({ raw: groups.length ? groups.join(" ") : m[0], index: m.index, len: m[0].length });
+    if (m[0].length === 0) re.lastIndex++;
+  }
+  return out;
+}
+
+// Checks one page. page = { id, label }, content = { text, links }.
+function checkPage(funnel, resolved, page, content) {
+  const problems = [];
+  const norm = normalizeText(content.text, funnel.ignore_patterns);
+  const flat = flatten(norm);
+  const facts = {};
+
+  for (const f of resolved.facts) {
+    if (!(f.pages || []).includes(page.id)) continue;
+    const approved = f.byPage[page.id];
+    const hits = [];
+    for (const p of f.patterns || []) for (const h of findAll(flat, p)) hits.push(h);
+    // The same spot can match two patterns; count it once.
+    const uniq = [...new Map(hits.map((h) => [h.index + ":" + h.raw, h])).values()];
+    const found = [...new Set(uniq.map((h) => normValue(f.type, h.raw)))];
+    facts[f.id] = { approved, found, count: uniq.length };
+    if (approved == null) continue;
+    for (const h of uniq) {
+      const v = normValue(f.type, h.raw);
+      if (v !== approved) {
+        problems.push({ level: "red", kind: "fact", fact: f.id, message: `${f.label} reads ${show(f.type, v)}, approved ${show(f.type, approved)}.`, context: snippet(flat, h.index, h.len) });
+      }
+    }
+    if (!uniq.length && (f.required_on || []).includes(page.id)) {
+      problems.push({ level: "red", kind: "missing", fact: f.id, message: `${f.label} (${show(f.type, approved)}) isn't on the page.` });
+    }
+  }
+
+  for (const l of resolved.links) {
+    if (!(l.pages || []).includes(page.id)) continue;
+    const re = new RegExp(l.match, "i"), ex = l.exclude ? new RegExp(l.exclude, "i") : null;
+    const hrefs = [...new Set((content.links || []).filter((h) => /^https?:/i.test(h) && re.test(h) && !(ex && ex.test(h))).map(normUrl))];
+    for (const h of hrefs) if (!l.allowedNorm.includes(h)) problems.push({ level: "red", kind: "link", fact: l.id, message: `${l.label} goes to ${h}, approved ${l.allowedNorm.join(" or ")}.` });
+    if (!hrefs.length && (l.required_on || []).includes(page.id)) problems.push({ level: "red", kind: "missing", fact: l.id, message: `${l.label} isn't on the page.` });
+  }
+
+  for (const b of funnel.banned || []) {
+    for (const h of findAll(flat, b.pattern, b.case_sensitive)) {
+      problems.push({ level: "red", kind: "banned", message: `Banned copy (${b.why}): "${h.raw}".`, context: snippet(flat, h.index, h.len) });
+    }
+  }
+
+  return { text: norm, problems, facts };
+}
+
+// Blocks that must read the same on every listed page. Drift is amber.
+function checkShared(funnel, normTextByPage) {
+  const out = {};
+  for (const b of funnel.shared_blocks || []) {
+    const seen = {};
+    for (const pid of b.pages) {
+      if (normTextByPage[pid] == null) continue;
+      const m = flatten(normTextByPage[pid]).match(new RegExp(b.pattern, "i"));
+      seen[pid] = m ? m[0] : null;
+    }
+    const ids = Object.keys(seen);
+    if (ids.length < 2) continue;
+    const variants = [...new Set(Object.values(seen))];
+    if (variants.length === 1 && variants[0] != null) continue;
+    const ref = seen[ids[0]];
+    for (const pid of ids) {
+      const v = seen[pid];
+      if (v == null) (out[pid] ||= []).push({ level: "amber", kind: "shared", fact: b.id, message: `${b.label} is missing here but shown on the other pages.` });
+      else if (v !== ref || variants.includes(null)) {
+        if (v !== ref) (out[pid] ||= []).push({ level: "amber", kind: "shared", fact: b.id, message: `${b.label} reads differently here than on ${ids[0]}.`, context: v });
+      }
+    }
+  }
+  return out;
+}
+
+// Line diff against the approved snapshot. Any change since approval is amber.
+function diffBaseline(current, baseline, max = 8) {
+  const a = new Set(baseline.split("\n")), b = new Set(current.split("\n"));
+  const added = [...b].filter((l) => !a.has(l)), removed = [...a].filter((l) => !b.has(l));
+  return { added: added.slice(0, max), removed: removed.slice(0, max), addedCount: added.length, removedCount: removed.length };
+}
+
+function hash(s) {
+  return require("crypto").createHash("sha256").update(s).digest("hex").slice(0, 16);
+}
+
+function statusOf(problems) {
+  if (problems.some((p) => p.level === "red")) return "red";
+  if (problems.some((p) => p.level === "amber")) return "amber";
+  return "green";
+}
+
+module.exports = { normalizeText, flatten, normValue, normUrl, resolveFacts, checkPage, checkShared, diffBaseline, hash, statusOf, show };

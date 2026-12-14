@@ -106,6 +106,13 @@
   .explain ul { margin: 0; padding-left: 18px; }
   .explain li { margin: 2px 0; }
   .explain code { font-family: var(--mono); font-size: 12.5px; background: var(--ground); padding: 1px 5px; border-radius: 4px; }
+  .copy ul.probs { margin: 0; padding-left: 16px; }
+  .copy ul.probs li { margin: 1px 0; }
+  .copy ul.probs li.red { color: var(--crit); }
+  .copy ul.probs .ctx { display: block; font: 12px/1.4 var(--mono); color: var(--muted); }
+  .copy .notes { margin: 0 0 8px; padding: 8px 12px; border-radius: 8px; background: var(--warn-bg); color: var(--warn); font-size: 13px; }
+  .copy details { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+  .copy details pre { white-space: pre-wrap; font: 12px/1.4 var(--mono); margin: 4px 0 0; }
   footer { margin-top: 24px; font-size: 12.5px; color: var(--muted); }
   #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--ground); font: 12px/1.35 var(--mono); padding: 6px 8px; border-radius: 6px; z-index: 9; max-width: 260px; }
   @media (max-width: 560px) { .wrap { padding-inline: 16px; } h1 { font-size: 19px; } .kpi .val { font-size: 22px; } }
@@ -127,6 +134,7 @@
 
   <div class="kpis" id="kpis"></div>
   <div id="groups"></div>
+  <div id="copy" class="copy"></div>
 
   <section class="explain">
     <div>
@@ -246,6 +254,32 @@
     </tr>`;
   }
 
+  // ------------------------------------------------------------ funnel copy (copy-status.json)
+  const CWORD = { green: "Matches", amber: "Changed", red: "Wrong" };
+  const CCHIP = { green: "PASS", amber: "WARN", red: "FAIL" };
+  function renderCopy(cs) {
+    if (!cs || !cs.funnels || !cs.funnels.length) return;
+    $("#copy").innerHTML = cs.funnels.map((f) => `
+      <section class="group"><h2>Funnel copy · ${esc(f.label)}</h2>
+        ${f.notes && f.notes.length ? `<p class="notes">${f.notes.map((n) => esc(n.message)).join("<br>")}</p>` : ""}
+        <div class="tablewrap"><table>
+        <thead><tr><th>Page</th><th>Copy</th><th>What's off</th><th>Approved</th></tr></thead>
+        <tbody>${f.pages.map((p) => copyRow(p)).join("")}</tbody></table></div></section>`).join("") +
+      `<p class="sub" style="margin-top:8px">Copy last checked <b>${esc(fmtT(cs.updatedAt))}</b> (${esc(ago(cs.updatedAt))}). Red means a price, date or link contradicts the approved facts. Amber means the copy changed since it was approved.</p>`;
+  }
+  function copyRow(p) {
+    const probs = p.problems || [];
+    const list = probs.length ? `<ul class="probs">${probs.map((x) => `<li class="${x.level}">${esc(x.message)}${x.context ? `<span class="ctx">${esc(x.context)}</span>` : ""}</li>`).join("")}</ul>` : "All approved facts match.";
+    const d = p.diff && (p.diff.added.length || p.diff.removed.length)
+      ? `<details><summary>See what changed</summary><pre>${p.diff.removed.map((l) => "− " + esc(l)).join("\n")}${p.diff.removed.length && p.diff.added.length ? "\n" : ""}${p.diff.added.map((l) => "+ " + esc(l)).join("\n")}</pre></details>` : "";
+    return `<tr>
+      <td class="name"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)}</a><span class="path">${esc(p.url.replace(/^https?:\/\/[^/]+/, ""))}</span></td>
+      <td><span class="chip ${CCHIP[p.status]}">${ICON[CCHIP[p.status]]}${CWORD[p.status]}</span></td>
+      <td class="detail">${list}${d}</td>
+      <td class="detail">${p.approvedAt ? esc(fmtT(p.approvedAt)) : "—"}${p.approvedBy ? `<span class="why">${esc(p.approvedBy)}</span>` : ""}</td>
+    </tr>`;
+  }
+
   // tooltip for history cells
   const tip = $("#tip");
   document.addEventListener("mousemove", (e) => {
@@ -263,6 +297,7 @@
       if (!s.ok) throw new Error("no status.json");
       const status = await s.json(); const history = h.ok ? await h.json() : [];
       render(status, history, false);
+      fetch("./copy-status.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then(renderCopy).catch(() => {});
       setTimeout(() => location.reload(), 5 * 60000);   // keep an open tab current
     } catch {
       render(SAMPLE, sampleHistory(SAMPLE), true);

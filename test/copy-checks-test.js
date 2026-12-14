@@ -1,0 +1,198 @@
+// Unit tests for the funnel copy checks. No browser and no network: they run on page text
+// saved from the live UCL pages on Dec 14, 2026 (test/fixtures/ucl-dec26).
+"use strict";
+const assert = require("assert");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { execFileSync } = require("child_process");
+const C = require("../copy/checks");
+const { fromMarkdown } = require("../copy/extract");
+const { slackMessages } = require("../copy-monitor");
+
+const ROOT = path.join(__dirname, "..");
+const FIX = path.join(__dirname, "fixtures", "ucl-dec26");
+const funnel = JSON.parse(fs.readFileSync(path.join(ROOT, "funnels", "ucl-dec26.json"), "utf8"));
+const apis = {
+  quote: JSON.parse(fs.readFileSync(path.join(FIX, "api-quote.json"), "utf8")),
+  quote_alumni: JSON.parse(fs.readFileSync(path.join(FIX, "api-quote_alumni.json"), "utf8")),
+};
+const md = (id) => fs.readFileSync(path.join(FIX, `${id}.md`), "utf8");
+const page = (id) => funnel.pages.find((p) => p.id === id);
+const resolved = C.resolveFacts(funnel, apis);
+const run = (id, text) => C.checkPage(funnel, resolved, page(id), fromMarkdown(text == null ? md(id) : text));
+const reds = (r) => r.problems.filter((p) => p.level === "red");
+
+let passed = 0;
+function test(name, fn) {
+  try { fn(); passed++; console.log(`  ✓ ${name}`); }
+  catch (e) { console.error(`  ✗ ${name}\n    ${e.message}`); process.exitCode = 1; }
+}
+
+console.log("copy checks");
+
+test("all four live UCL pages are green", () => {
+  assert.deepStrictEqual(resolved.notes, []);
+  for (const p of funnel.pages) assert.deepStrictEqual(reds(run(p.id)).map((x) => x.message), [], p.id);
+});
+
+test("every required fact is found on the live pages", () => {
+  for (const f of funnel.facts) for (const pid of f.required_on) assert.ok(run(pid).facts[f.id].count > 0, `${f.id} on ${pid}`);
+});
+
+test("the legacy $1,500 monthly fee in the terms is not read as a contradiction", () => {
+  assert.ok(md("terms").includes("US $1,500.00"));
+  assert.deepStrictEqual(run("terms").facts.monthly_fee.found, ["1997"]);
+});
+
+test("A2A teammate $1,500 and ticket $2,500 on the sales page are not read as fees", () => {
+  const r = run("sales");
+  assert.deepStrictEqual(r.facts.monthly_fee.found, ["1997"]);
+  assert.deepStrictEqual(r.facts.seat_fee.found, ["500"]);
+});
+
+test("a wrong monthly price on the sales page is red, with context", () => {
+  const r = run("sales", md("sales").replace("$1,997 per month", "$1,797 per month"));
+  const x = reds(r);
+  assert.strictEqual(x.length, 1);
+  assert.match(x[0].message, /Monthly fee reads \$1,797, approved \$1,997/);
+  assert.match(x[0].context, /1,797 per month/);
+});
+
+test("a wrong seat price on one checkout is red there, and the shared seat block shows drift", () => {
+  const changed = md("checkout").replace("Add team seats: $500/month each", "Add team seats: $600/month each");
+  const r = run("checkout", changed);
+  assert.ok(reds(r).some((x) => /Team seat price reads \$600/.test(x.message)));
+  const shared = C.checkShared(funnel, { checkout: r.text, alumni: run("alumni").text });
+  assert.ok(shared.alumni && shared.alumni[0].level === "amber");
+});
+
+test("a wrong cart close date is red", () => {
+  const r = run("checkout", md("checkout").replace("join by Dec 17 skip", "join by Dec 18 skip"));
+  assert.ok(reds(r).some((x) => /Cart close date reads Dec 18, approved Dec 17/.test(x.message)));
+});
+
+test("a missing fact is red", () => {
+  const r = run("terms", md("terms").replace(/six \(6\) months/g, "the agreed period"));
+  assert.ok(reds(r).some((x) => x.kind === "missing" && x.fact === "minimum_term"));
+});
+
+test("a terms link to an old terms page is red", () => {
+  const r = run("checkout", md("checkout").replace(/ucl-dec-2026-terms/g, "ucl-terms-old"));
+  assert.ok(reds(r).some((x) => x.kind === "link" && /ucl-terms-old/.test(x.message)));
+});
+
+test("the SMS terms link is not checked as the terms link", () => {
+  assert.ok(md("checkout").includes("sms-terms"));
+  assert.ok(!reds(run("checkout")).some((x) => x.kind === "link"));
+});
+
+test("a buy button pointing somewhere else is red", () => {
+  const r = run("sales", md("sales").replace(/ucl-dec-2026-checkout/g, "ucl-checkout-test"));
+  assert.ok(reds(r).some((x) => x.fact === "buy_link"));
+});
+
+test("banned copy and unfilled merge fields are red", () => {
+  const r = run("sales", md("sales").replace("Doors close December 17", "Hi {{contact.first_name}}, doors close December 17. TODO"));
+  const kinds = reds(r).filter((x) => x.kind === "banned").map((x) => x.message);
+  assert.strictEqual(kinds.length, 2, kinds.join(" / "));
+});
+
+test("the live worker price wins over the config, with an amber note", () => {
+  const r = C.resolveFacts(funnel, { ...apis, quote: { ...apis.quote, base_cents: 249700 } });
+  assert.ok(r.notes.some((n) => n.level === "amber" && /worker says \$2,497/.test(n.message)));
+  const x = C.checkPage(funnel, r, page("sales"), fromMarkdown(md("sales")));
+  assert.ok(reds(x).some((p) => /Monthly fee reads \$1,997, approved \$2,497/.test(p.message)));
+});
+
+test("when the worker can't be reached the config value is used", () => {
+  const r = C.resolveFacts(funnel, { quote: { __error: "HTTP 503" }, quote_alumni: { __error: "HTTP 503" } });
+  assert.deepStrictEqual(r.notes, []);
+  assert.strictEqual(r.facts.find((f) => f.id === "monthly_fee").byPage.sales, "1997");
+});
+
+test("the alumni due-today difference is declared, so it is not flagged", () => {
+  assert.deepStrictEqual(run("checkout").facts.due_today.found, ["1997"]);
+  assert.deepStrictEqual(run("alumni").facts.due_today.found, ["7994"]);
+});
+
+test("the countdown timer is ignored, so it never reads as a change", () => {
+  const a = run("sales").text, b = run("sales", md("sales").replace("3d 16h 4m 55s", "0d 2h 1m 9s")).text;
+  assert.strictEqual(C.hash(a), C.hash(b));
+});
+
+test("normalizing values", () => {
+  assert.strictEqual(C.normValue("money", "$1,997.00"), "1997");
+  assert.strictEqual(C.normValue("date", "December 17"), "Dec 17");
+  assert.strictEqual(C.normValue("date", "December 1, 2026"), "Dec 1, 2026");
+  assert.strictEqual(C.normValue("text", "December 8 to 17"), "Dec 8 to 17");
+  assert.strictEqual(C.normUrl("https://Go.example.co/terms/?utm=x#top"), "https://go.example.co/terms");
+});
+
+test("diff against the approved copy lists added and removed lines", () => {
+  const d = C.diffBaseline("a\nb\nc", "a\nb\nd");
+  assert.deepStrictEqual([d.added, d.removed], [["c"], ["d"]]);
+});
+
+console.log("copy monitor (end to end on fixtures)");
+
+function runMonitor(stateDir, extra = [], fixtures = path.join(__dirname, "fixtures")) {
+  return execFileSync(process.execPath, [path.join(ROOT, "copy-monitor.js"), "--state", stateDir, "--from-fixtures", fixtures, ...extra], { encoding: "utf8", env: { ...process.env, COPY_SLACK_WEBHOOK_URL: "" } });
+}
+
+test("first run takes a baseline, a copy change turns amber, approval clears it", () => {
+  const state = fs.mkdtempSync(path.join(os.tmpdir(), "copy-state-"));
+  const fx = fs.mkdtempSync(path.join(os.tmpdir(), "copy-fx-"));
+  fs.cpSync(path.join(__dirname, "fixtures"), fx, { recursive: true });
+  let out = runMonitor(state, [], fx);
+  assert.match(out, /Sales page: green \(baseline taken\)/);
+  assert.doesNotMatch(out, /\[slack disabled\]/);
+
+  const f = path.join(fx, "ucl-dec26", "sales.md");
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("Earn your seat through A2A", "Earn your place through A2A"));
+  out = runMonitor(state, [], fx);
+  assert.match(out, /Sales page: amber/);
+  assert.match(out, /Copy changed since it was approved/);
+  const st = JSON.parse(fs.readFileSync(path.join(state, "copy-status.json"), "utf8"));
+  const sales = st.funnels[0].pages.find((p) => p.id === "sales");
+  assert.ok(sales.diff.added.some((l) => l.includes("Earn your place")));
+
+  out = runMonitor(state, ["--approve", "ucl-dec26:sales", "--approved-by", "Frederick + Nick"], fx);
+  assert.match(out, /Sales page: green \(baseline approved\)/);
+  const base = JSON.parse(fs.readFileSync(path.join(state, "copy-baselines.json"), "utf8"));
+  assert.strictEqual(base["ucl-dec26"].sales.approvedBy, "Frederick + Nick");
+
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("$1,997 per month", "$1,797 per month"));
+  out = runMonitor(state, [], fx);
+  assert.match(out, /Sales page: red/);
+  assert.match(out, /\[slack disabled\] :red_circle: \*UCL Dec '26 · Sales page\*/);
+  out = runMonitor(state, [], fx);
+  assert.doesNotMatch(out, /\[slack disabled\]/, "a page that stays red with the same reasons doesn't alert again");
+});
+
+test("--every skips a run while the last copy check is fresh", () => {
+  const state = fs.mkdtempSync(path.join(os.tmpdir(), "copy-state-"));
+  runMonitor(state);
+  assert.match(runMonitor(state, ["--every", "55"]), /Skipping/);
+});
+
+test("Slack: red alerts once, amber never, recovery once", () => {
+  const pg = (status, msgs = []) => ({ id: "sales", label: "Sales page", url: "https://x", status, problems: msgs.map((m) => ({ level: status === "red" ? "red" : "amber", message: m })) });
+  const st = (p) => ({ funnels: [{ id: "f", label: "F", pages: [p] }] });
+  assert.strictEqual(slackMessages(st(pg("green")), st(pg("amber", ["changed"]))).length, 0);
+  assert.strictEqual(slackMessages(st(pg("amber")), st(pg("red", ["a"]))).length, 1);
+  assert.strictEqual(slackMessages(st(pg("red", ["a"])), st(pg("red", ["a"]))).length, 0);
+  assert.strictEqual(slackMessages(st(pg("red", ["a"])), st(pg("red", ["a", "b"]))).length, 1);
+  assert.match(slackMessages(st(pg("red", ["a"])), st(pg("green")))[0], /again/);
+});
+
+test("a page that won't load is red", () => {
+  const fx = fs.mkdtempSync(path.join(os.tmpdir(), "copy-fx-"));
+  fs.cpSync(path.join(__dirname, "fixtures"), fx, { recursive: true });
+  fs.rmSync(path.join(fx, "ucl-dec26", "terms.md"));
+  const out = runMonitor(fs.mkdtempSync(path.join(os.tmpdir(), "copy-state-")), [], fx);
+  assert.match(out, /Terms: red/);
+  assert.match(out, /Page didn't load/);
+});
+
+console.log(`\n${passed} copy tests passed${process.exitCode ? ", some FAILED" : ""}.`);

@@ -1,0 +1,244 @@
+#!/usr/bin/env node
+/**
+ * Funnel copy monitor.
+ *
+ * For every funnel in funnels/*.json it reads each page (sales page, checkouts, terms), checks the
+ * approved facts (prices, dates, terms link...), the blocks that must read the same on several
+ * pages, banned copy, and what changed since the copy was last approved.
+ *
+ *   red    a fact on the page contradicts the approved value, a required fact or link is missing,
+ *          banned copy is on the page, or the page didn't load
+ *   amber  the page changed since it was approved, a shared block drifted, or the config and the
+ *          live worker price disagree
+ *   green  everything matches
+ *
+ * Only red sends Slack (COPY_SLACK_WEBHOOK_URL), once when a page turns red or its red reasons
+ * change, and once when it recovers. The check is advisory: it never fails the workflow.
+ *
+ * Usage:
+ *   node copy-monitor.js [--state state] [--funnel ucl-dec26]
+ *                        [--approve all|<pageId>,<funnelId>:<pageId>] [--approved-by "Frederick + Nick"]
+ *                        [--from-fixtures test/fixtures]   # read saved markdown instead of a browser
+ *                        [--every 55]                      # skip if the last copy check is newer than this
+ */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const C = require("./copy/checks");
+const { extractInBrowser, fromMarkdown } = require("./copy/extract");
+
+const args = process.argv.slice(2);
+const arg = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : dflt; };
+const STATE_DIR = arg("state", "state");
+const ONLY_FUNNEL = arg("funnel", "");
+const APPROVE = (arg("approve", "") || "").split(",").map((s) => s.trim()).filter(Boolean);
+const APPROVED_BY = arg("approved-by", "") || process.env.APPROVED_BY || "";
+const FIXTURES = arg("from-fixtures", "");
+const EVERY_MIN = Number(arg("every", "0")) || 0;   // skip if the last copy check is newer than this
+const WEBHOOK = process.env.COPY_SLACK_WEBHOOK_URL || "";
+const STATUS_PAGE_URL = process.env.STATUS_PAGE_URL || "";
+const RUN_URL = process.env.RUN_URL || "";
+
+const STATUS_FILE = path.join(STATE_DIR, "copy-status.json");
+const BASELINE_FILE = path.join(STATE_DIR, "copy-baselines.json");
+
+const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
+const writeJson = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o, null, 2)); };
+const now = () => new Date().toISOString();
+
+// Same blocks as monitor.js, so a copy check adds no page views, pixels or CRM records.
+const BLOCKED_HOSTS = [
+  "facebook.com", "facebook.net", "google-analytics.com", "googletagmanager.com", "doubleclick.net",
+  "convertexperiments.com", "wisernotify.com", "manychat.com", "mccdn.me", "firstpromoter.com",
+  "cloudflareinsights.com", "hotjar.com", "clarity.ms", "contentsquare.net",
+];
+const BLOCKED_PATHS = [/\/api\/[^/]*\/?contact/, /\/api\/[^/]*\/?pay\b/, /\/api\/a2a\/claritypay/, /\/track(\.js)?\b/];
+const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36";
+
+function shouldBlock(url) {
+  let u; try { u = new URL(url); } catch { return false; }
+  if (BLOCKED_HOSTS.some((h) => u.hostname === h || u.hostname.endsWith("." + h))) return true;
+  return BLOCKED_PATHS.some((re) => re.test(u.pathname));
+}
+
+function loadFunnels(dir = path.join(__dirname, "funnels")) {
+  return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
+    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))
+    .filter((f) => f.enabled !== false && (!ONLY_FUNNEL || f.id === ONLY_FUNNEL));
+}
+
+async function fetchApis(funnel) {
+  const out = {};
+  for (const [name, url] of Object.entries(funnel.apis || {})) {
+    if (FIXTURES) { out[name] = readJson(path.join(FIXTURES, funnel.id, `api-${name}.json`), { __error: "no fixture" }); continue; }
+    try {
+      const r = await fetch(url, { headers: { "user-agent": UA }, signal: AbortSignal.timeout(15000) });
+      out[name] = r.ok ? await r.json() : { __error: `HTTP ${r.status}` };
+    } catch (e) { out[name] = { __error: e.message }; }
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ page reading
+async function readPage(browser, page) {
+  const ctx = await browser.newContext({ userAgent: UA, viewport: { width: 1280, height: 900 }, locale: "en-US", timezoneId: "America/Chicago" });
+  await ctx.route("**/*", (route) => (shouldBlock(route.request().url()) ? route.abort("blockedbyclient") : route.continue()));
+  const tab = await ctx.newPage();
+  try {
+    const res = await tab.goto(page.url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    if (!res || res.status() >= 400) throw new Error(`HTTP ${res ? res.status() : "no response"}`);
+    if (page.wait_for) await tab.waitForSelector(page.wait_for, { state: "attached", timeout: 30000 });
+    await tab.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+    await tab.waitForTimeout(1500);
+    return await tab.evaluate(extractInBrowser);
+  } finally {
+    await ctx.close();
+  }
+}
+
+async function readAll(funnel) {
+  const out = {};
+  if (FIXTURES) {
+    for (const p of funnel.pages) {
+      const f = path.join(FIXTURES, funnel.id, `${p.id}.md`);
+      out[p.id] = fs.existsSync(f) ? fromMarkdown(fs.readFileSync(f, "utf8")) : { error: "no fixture" };
+    }
+    return out;
+  }
+  const { chromium } = require("playwright");
+  const browser = await chromium.launch({ args: ["--disable-blink-features=AutomationControlled"] });
+  try {
+    for (const p of funnel.pages) {
+      if (p.enabled === false) continue;
+      try { out[p.id] = await readPage(browser, p); }
+      catch (e1) {
+        await new Promise((r) => setTimeout(r, 10000));
+        try { out[p.id] = await readPage(browser, p); }
+        catch (e2) { out[p.id] = { error: e2.message.split("\n")[0] }; }
+      }
+    }
+  } finally { await browser.close(); }
+  return out;
+}
+
+// ------------------------------------------------------------------ one funnel
+function wantsApproval(funnelId, pageId) {
+  return APPROVE.includes("all") || APPROVE.includes(funnelId) || APPROVE.includes(pageId) || APPROVE.includes(`${funnelId}:${pageId}`);
+}
+
+async function runFunnel(funnel, baselines) {
+  const apis = await fetchApis(funnel);
+  const resolved = C.resolveFacts(funnel, apis);
+  const contents = await readAll(funnel);
+  const base = (baselines[funnel.id] ||= {});
+  const pages = [];
+  const normTexts = {};
+
+  for (const p of funnel.pages) {
+    if (p.enabled === false) continue;
+    const content = contents[p.id] || { error: "not read" };
+    const row = { id: p.id, label: p.label, url: p.url, checkedAt: now(), problems: [], facts: {} };
+    if (content.error) {
+      row.problems.push({ level: "red", kind: "load", message: `Page didn't load (${content.error}).` });
+      row.status = "red";
+      pages.push(row);
+      continue;
+    }
+    const r = C.checkPage(funnel, resolved, p, content);
+    row.problems.push(...r.problems);
+    row.facts = r.facts;
+    normTexts[p.id] = r.text;
+    const h = C.hash(r.text);
+    const b = base[p.id];
+    if (!b || wantsApproval(funnel.id, p.id)) {
+      base[p.id] = { hash: h, text: r.text, approvedAt: now(), approvedBy: b ? (APPROVED_BY || "not recorded") : "first run (auto)" };
+      row.baseline = b ? "approved" : "taken";
+    } else if (b.hash !== h) {
+      const d = C.diffBaseline(r.text, b.text);
+      row.diff = d;
+      row.problems.push({ level: "amber", kind: "changed", message: `Copy changed since it was approved on ${b.approvedAt.slice(0, 10)}: ${d.addedCount} line${d.addedCount === 1 ? "" : "s"} added, ${d.removedCount} removed.` });
+    }
+    row.approvedAt = base[p.id].approvedAt;
+    row.approvedBy = base[p.id].approvedBy;
+    pages.push(row);
+  }
+
+  const shared = C.checkShared(funnel, normTexts);
+  for (const row of pages) {
+    if (shared[row.id]) row.problems.push(...shared[row.id]);
+    row.status = C.statusOf(row.problems);
+  }
+  const notes = resolved.notes;
+  const status = C.statusOf([...notes, ...pages.flatMap((p) => p.problems)]);
+  return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, pages };
+}
+
+// ------------------------------------------------------------------ Slack (red only)
+const redKey = (row) => row.problems.filter((p) => p.level === "red").map((p) => p.message).sort().join("|");
+
+function slackMessages(prev, next) {
+  const before = {};
+  for (const f of (prev && prev.funnels) || []) for (const p of f.pages) before[`${f.id}:${p.id}`] = p;
+  const msgs = [];
+  for (const f of next.funnels) {
+    for (const p of f.pages) {
+      const old = before[`${f.id}:${p.id}`];
+      const link = STATUS_PAGE_URL ? ` <${STATUS_PAGE_URL}|Status page>` : "";
+      if (p.status === "red" && (!old || old.status !== "red" || redKey(old) !== redKey(p))) {
+        const lines = p.problems.filter((x) => x.level === "red").slice(0, 6).map((x) => `• ${x.message}${x.context ? `\n   _${x.context}_` : ""}`);
+        msgs.push(`:red_circle: *${f.label} · ${p.label}*: copy doesn't match the approved facts.\n${lines.join("\n")}\n<${p.url}|Open page>${link}`);
+      } else if (old && old.status === "red" && p.status !== "red") {
+        msgs.push(`:large_green_circle: *${f.label} · ${p.label}*: copy matches the approved facts again.${link}`);
+      }
+    }
+  }
+  return msgs;
+}
+
+async function postSlack(text) {
+  if (!WEBHOOK) { console.log("[slack disabled] " + text.replace(/\n/g, "\n  ")); return; }
+  const r = await fetch(WEBHOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text }) });
+  if (!r.ok) console.error(`Slack webhook returned HTTP ${r.status}`);
+}
+
+// ------------------------------------------------------------------ main
+async function main() {
+  const prev = readJson(STATUS_FILE, null);
+  if (EVERY_MIN && prev && Date.now() - Date.parse(prev.updatedAt) < EVERY_MIN * 60000) {
+    console.log(`Last copy check was ${Math.round((Date.now() - Date.parse(prev.updatedAt)) / 60000)} min ago (runs every ${EVERY_MIN} min). Skipping.`);
+    return;
+  }
+  const baselines = readJson(BASELINE_FILE, {});
+  const funnels = loadFunnels();
+  const out = { updatedAt: now(), runUrl: RUN_URL, funnels: [] };
+  for (const f of funnels) out.funnels.push(await runFunnel(f, baselines));
+  // Keep funnels that weren't checked this run (--funnel) on the page.
+  for (const f of (prev && prev.funnels) || []) if (!out.funnels.some((x) => x.id === f.id)) out.funnels.push(f);
+  out.summary = {
+    pages: out.funnels.reduce((n, f) => n + f.pages.length, 0),
+    red: out.funnels.reduce((n, f) => n + f.pages.filter((p) => p.status === "red").length, 0),
+    amber: out.funnels.reduce((n, f) => n + f.pages.filter((p) => p.status === "amber").length, 0),
+  };
+  writeJson(STATUS_FILE, out);
+  writeJson(BASELINE_FILE, baselines);
+
+  for (const f of out.funnels) {
+    console.log(`${f.label}: ${f.status}`);
+    for (const n of f.notes) console.log(`  [${n.level}] ${n.message}`);
+    for (const p of f.pages) {
+      console.log(`  ${p.label}: ${p.status}${p.baseline ? ` (baseline ${p.baseline})` : ""}`);
+      for (const x of p.problems) console.log(`    [${x.level}] ${x.message}${x.context ? `  «${x.context}»` : ""}`);
+    }
+  }
+  for (const m of slackMessages(prev, out)) await postSlack(m);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const rows = out.funnels.flatMap((f) => f.pages.map((p) => `| ${f.label} | ${p.label} | ${p.status} | ${p.problems.map((x) => x.message).join("<br>") || "—"} |`));
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n### Funnel copy\n| Funnel | Page | Status | Notes |\n|---|---|---|---|\n${rows.join("\n")}\n`);
+  }
+}
+
+if (require.main === module) {
+  main().catch((e) => { console.error(e); process.exit(2); });
+}
+
+module.exports = { slackMessages, shouldBlock };
