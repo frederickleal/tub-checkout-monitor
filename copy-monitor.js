@@ -142,7 +142,9 @@ async function readTrackingPage(browser, funnel, page) {
   const navigations = [];
   await ctx.route("**/*", (route) => {
     const req = route.request();
-    requests.push(req.url());
+    // A hit can carry its ids in a POST body (Pixel, GA4 batches), so keep the start of it too.
+    const body = req.method() !== "GET" ? (req.postData() || "").slice(0, 600) : "";
+    requests.push(body ? `${req.url()} #post ${body}` : req.url());
     return T.trackingRoute(req.url(), req.resourceType(), req.method()) === "abort" ? route.abort("blockedbyclient") : route.continue();
   });
   const tab = await ctx.newPage();

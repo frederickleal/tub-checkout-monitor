@@ -13,8 +13,8 @@ const TAGS = {
     label: "Meta Pixel",
     html: ["GTM-WCWN26BD", "fbq\\(\\s*['\"]init['\"]\\s*,\\s*['\"]606736752092994"],
     loads: ["connect\\.facebook\\.net/.*fbevents\\.js", "connect\\.facebook\\.net/signals/config/606736752092994"],
-    fires: ["facebook\\.com/tr/?\\?(?=.*\\bid=606736752092994)"],
-    pageview: "facebook\\.com/tr/?\\?(?=.*\\bid=606736752092994)(?=.*\\bev=PageView\\b)",
+    fires: ["facebook\\.com/tr\\b(?=.*\\bid=606736752092994)"],
+    pageview: "facebook\\.com/tr\\b(?=.*\\bid=606736752092994)(?=.*\\bev=PageView\\b)",
   },
   ga4: {
     label: "Google Analytics (GA4)",
@@ -44,6 +44,13 @@ const TAGS = {
   },
 };
 
+// For a tag that didn't fire: what the page did send to that vendor, so the reason is visible.
+const VENDOR = { meta_pixel: /facebook\.(com|net)/i, ga4: /google-analytics|analytics\.google|googletagmanager/i, google_ads: /doubleclick|googleadservices|google\.com\/(pagead|ccm)|AW-/i, hotjar: /contentsquare|hotjar/i, lp_tracker: /track/i };
+function related(tagId, reqs) {
+  const re = VENDOR[tagId];
+  const hits = re ? reqs.filter((u) => re.test(u)).map((u) => u.replace(/^https?:\/\//, "").slice(0, 140)) : [];
+  return hits.length ? ` Seen: ${hits.slice(0, 4).join(" | ")}` : "";
+}
 const any = (list, s) => (list || []).some((p) => new RegExp(p, "i").test(s));
 const matching = (list, urls) => urls.filter((u) => any(list, u));
 
@@ -62,7 +69,7 @@ function checkTag(tagId, seen) {
     return { status: "ok", text: "Fires", detail: `${t.label} loaded and sent ${hits.length} hit${hits.length === 1 ? "" : "s"} (blocked by the monitor before leaving).` };
   }
   if (loads && t.loadIsEnough) return { status: "ok", text: "Loads", detail: `${t.label} script loaded.` };
-  if (loads) return { status: "warn", text: "No hit", detail: `${t.label} script loaded but sent no hit.` };
+  if (loads) return { status: "warn", text: "No hit", detail: `${t.label} script loaded but sent no hit.${related(tagId, reqs)}` };
   if (installed) return { status: "warn", text: "Didn't load", detail: `${t.label} is in the page code but its script never loaded.` };
   return { status: "bad", text: "Missing", detail: `${t.label} isn't on this page.` };
 }
