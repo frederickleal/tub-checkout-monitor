@@ -1,27 +1,20 @@
 {
-  "updatedAt": "2026-12-14T19:54:47.433Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49378085005",
+  "updatedAt": "2026-12-14T19:56:58.973Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49378638072",
   "funnels": [
     {
       "id": "ucl-dec26",
       "label": "UCL Dec '26",
       "copyOwner": "Nick Muscolino",
-      "status": "amber",
+      "status": "green",
       "notes": [],
       "pages": [
         {
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-14T19:55:35.545Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "meta_pixel",
-              "message": "Meta Pixel: Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded)."
-            }
-          ],
+          "checkedAt": "2026-12-14T19:57:49.736Z",
+          "problems": [],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -77,30 +70,30 @@
             {
               "id": "meta_pixel",
               "label": "Meta Pixel",
-              "status": "warn",
-              "text": "Fires 2×",
-              "detail": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded)."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
             },
             {
               "id": "ga4",
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
               "label": "Google Ads",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -114,18 +107,18 @@
               "label": "UTM passthrough",
               "status": "ok",
               "text": "Kept",
-              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*hko733*_ga*MTkzNzQ2Mzg5MS4xNzk3Mjc4MTAx*_ga_JCL3ECYLJ5*czE3OTcyNzgxMDAkbzEkZzAkdDE3OTcyNzgxMDAkajYwJGwwJGgw"
+              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*8ooo63*_ga*MTgyOTk3MDYzNy4xNzk3Mjc4MjM0*_ga_JCL3ECYLJ5*czE3OTcyNzgyMzMkbzEkZzAkdDE3OTcyNzgyMzMkajYwJGwwJGgw"
             }
           ],
           "approvedAt": "2026-12-14T15:28:56.557Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-14T19:55:35.557Z",
+          "checkedAt": "2026-12-14T19:57:49.746Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -223,7 +216,7 @@
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-14T19:55:35.558Z",
+          "checkedAt": "2026-12-14T19:57:49.747Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -314,7 +307,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-14T19:55:35.560Z",
+          "checkedAt": "2026-12-14T19:57:49.749Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -669,9 +662,9 @@
                 "label": "Meta Pixel",
                 "cells": {
                   "sales": {
-                    "s": "warn",
-                    "t": "Fires 2×",
-                    "d": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded)."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
@@ -697,7 +690,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
@@ -723,7 +716,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
@@ -749,7 +742,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
@@ -786,7 +779,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Kept",
-                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*hko733*_ga*MTkzNzQ2Mzg5MS4xNzk3Mjc4MTAx*_ga_JCL3ECYLJ5*czE3OTcyNzgxMDAkbzEkZzAkdDE3OTcyNzgxMDAkajYwJGwwJGgw"
+                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*8ooo63*_ga*MTgyOTk3MDYzNy4xNzk3Mjc4MjM0*_ga_JCL3ECYLJ5*czE3OTcyNzgyMzMkbzEkZzAkdDE3OTcyNzgyMzMkajYwJGwwJGgw"
                   }
                 }
               }
@@ -909,8 +902,8 @@
           }
         ],
         "counts": {
-          "ok": 65,
-          "warn": 1,
+          "ok": 66,
+          "warn": 0,
           "bad": 0,
           "none": 0
         }
@@ -920,6 +913,6 @@
   "summary": {
     "pages": 4,
     "red": 0,
-    "amber": 1
+    "amber": 0
   }
 }
