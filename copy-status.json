@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T19:52:16.066Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49377697556",
+  "updatedAt": "2026-12-14T19:54:47.433Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49378085005",
   "funnels": [
     {
       "id": "ucl-dec26",
@@ -13,8 +13,15 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-14T19:53:09.381Z",
-          "problems": [],
+          "checkedAt": "2026-12-14T19:55:35.545Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded)."
+            }
+          ],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -70,9 +77,9 @@
             {
               "id": "meta_pixel",
               "label": "Meta Pixel",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+              "status": "warn",
+              "text": "Fires 2×",
+              "detail": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded)."
             },
             {
               "id": "ga4",
@@ -93,7 +100,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 5 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 8 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -107,26 +114,19 @@
               "label": "UTM passthrough",
               "status": "ok",
               "text": "Kept",
-              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*1q5cls0*_ga*MTA1Nzk5ODc3LjE3OTcyNzc5NTQ.*_ga_JCL3ECYLJ5*czE3OTcyNzc5NTQkbzEkZzAkdDE3OTcyNzc5NTQkajYwJGwwJGgw"
+              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*hko733*_ga*MTkzNzQ2Mzg5MS4xNzk3Mjc4MTAx*_ga_JCL3ECYLJ5*czE3OTcyNzgxMDAkbzEkZzAkdDE3OTcyNzgxMDAkajYwJGwwJGgw"
             }
           ],
           "approvedAt": "2026-12-14T15:28:56.557Z",
           "approvedBy": "first run (auto)",
-          "status": "green"
+          "status": "amber"
         },
         {
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-14T19:53:09.390Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "meta_pixel",
-              "message": "Meta Pixel: Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryA4TivbSLxMg7Akch\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
-            }
-          ],
+          "checkedAt": "2026-12-14T19:55:35.557Z",
+          "problems": [],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -189,9 +189,9 @@
             {
               "id": "meta_pixel",
               "label": "Meta Pixel",
-              "status": "warn",
-              "text": "No hit",
-              "detail": "Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryA4TivbSLxMg7Akch\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
             },
             {
               "id": "ga4",
@@ -217,21 +217,14 @@
           ],
           "approvedAt": "2026-12-14T15:28:56.557Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-14T19:53:09.391Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "meta_pixel",
-              "message": "Meta Pixel: Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryVECBEtFT7UCiJd5x\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
-            }
-          ],
+          "checkedAt": "2026-12-14T19:55:35.558Z",
+          "problems": [],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -287,9 +280,9 @@
             {
               "id": "meta_pixel",
               "label": "Meta Pixel",
-              "status": "warn",
-              "text": "No hit",
-              "detail": "Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryVECBEtFT7UCiJd5x\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
             },
             {
               "id": "ga4",
@@ -315,21 +308,14 @@
           ],
           "approvedAt": "2026-12-14T15:28:56.558Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-14T19:53:09.392Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "meta_pixel",
-              "message": "Meta Pixel: Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryBw3KjlazXxv86ZwN\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
-            }
-          ],
+          "checkedAt": "2026-12-14T19:55:35.560Z",
+          "problems": [],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -378,9 +364,9 @@
             {
               "id": "meta_pixel",
               "label": "Meta Pixel",
-              "status": "warn",
-              "text": "No hit",
-              "detail": "Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryBw3KjlazXxv86ZwN\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
             },
             {
               "id": "ga4",
@@ -406,7 +392,7 @@
           ],
           "approvedAt": "2026-12-14T15:28:56.559Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         }
       ],
       "grid": {
@@ -683,24 +669,24 @@
                 "label": "Meta Pixel",
                 "cells": {
                   "sales": {
+                    "s": "warn",
+                    "t": "Fires 2×",
+                    "d": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded)."
+                  },
+                  "checkout": {
                     "s": "ok",
                     "t": "Fires",
                     "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
                   },
-                  "checkout": {
-                    "s": "warn",
-                    "t": "No hit",
-                    "d": "Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryA4TivbSLxMg7Akch\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
-                  },
                   "alumni": {
-                    "s": "warn",
-                    "t": "No hit",
-                    "d": "Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryVECBEtFT7UCiJd5x\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
                   },
                   "terms": {
-                    "s": "warn",
-                    "t": "No hit",
-                    "d": "Meta Pixel script loaded but sent no hit. Seen: connect.facebook.net/en_US/fbevents.js | connect.facebook.net/signals/config/606736752092994?v=2.9.447&r=stable&domain=go.theuncommonbusiness.co&hme=d6c5a4e4680060267c61deaa4a2a9b11 | www.facebook.com/tr/ #post ------WebKitFormBoundaryBw3KjlazXxv86ZwN\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n606736752092994\r\n------Web"
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -763,7 +749,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 8 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
@@ -800,7 +786,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Kept",
-                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*1q5cls0*_ga*MTA1Nzk5ODc3LjE3OTcyNzc5NTQ.*_ga_JCL3ECYLJ5*czE3OTcyNzc5NTQkbzEkZzAkdDE3OTcyNzc5NTQkajYwJGwwJGgw"
+                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*hko733*_ga*MTkzNzQ2Mzg5MS4xNzk3Mjc4MTAx*_ga_JCL3ECYLJ5*czE3OTcyNzgxMDAkbzEkZzAkdDE3OTcyNzgxMDAkajYwJGwwJGgw"
                   }
                 }
               }
@@ -923,8 +909,8 @@
           }
         ],
         "counts": {
-          "ok": 63,
-          "warn": 3,
+          "ok": 65,
+          "warn": 1,
           "bad": 0,
           "none": 0
         }
@@ -934,6 +920,6 @@
   "summary": {
     "pages": 4,
     "red": 0,
-    "amber": 3
+    "amber": 1
   }
 }
