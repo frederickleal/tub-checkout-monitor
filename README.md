@@ -96,7 +96,23 @@ tell the build team, and add an exclusion for that email in the W2 abandoned-car
 
 The same workflow also checks that each funnel's pages agree with each other and with the approved
 facts: prices, dates, the minimum term, seat limits and where the terms and buy links go. Funnels live
-in `funnels/<id>.json` (UCL Dec '26 is `funnels/ucl-dec26.json`). It runs about once an hour.
+in `funnels/<id>.json` (UCL Dec '26 is `funnels/ucl-dec26.json`). For now it runs only when started by hand
+(Actions → Checkout monitor → Run workflow, tick `copy`); the schedule is commented out in the workflow.
+
+The status page shows each funnel as a grid: the funnel's pages across the top, every check down the side
+(prices and dates, links, tracking, copy), each cell green, amber or red. Hover a cell for the detail.
+
+### Tracking checks
+
+Per the tracking SOP (Khai, Dec 9 2026) every page needs Meta Pixel `606736752092994`, GA4 `G-6YMW6C4F9S`,
+Google Ads `AW-18513489024` and Hotjar `030939f718551`; landing pages also keep the TUB LP tracker. The
+funnel file's `tracking` block says which tags apply to which page, and `tracking.utm` opens the sales page
+with test UTMs and checks the buy button keeps them. Tags are defined in `copy/tracking.js`.
+
+The check loads each page once more with tracking scripts allowed, records every request, and **aborts every
+tracking hit before it leaves** (page views, events, conversions, Hotjar recordings), so it adds no data to
+Meta, GA4, Google Ads, Hotjar or the CRM. A tag is green when it fires (Hotjar and the LP tracker: when their
+script loads), amber when it's in the code but sends nothing, red when it's missing.
 
 | Status | Means | Slack |
 |---|---|---|

@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
- * Funnel copy monitor.
+ * Funnel monitor (copy + tracking).
  *
  * For every funnel in funnels/*.json it reads each page (sales page, checkouts, terms), checks the
  * approved facts (prices, dates, terms link...), the blocks that must read the same on several
- * pages, banned copy, and what changed since the copy was last approved.
+ * pages, banned copy, what changed since the copy was last approved, and the tracking tags
+ * (Meta Pixel, GA4, Google Ads, Hotjar, LP tracker, UTM passthrough; see copy/tracking.js).
+ * The status page draws the result as a grid: funnel -> pages -> every check.
  *
  *   red    a fact on the page contradicts the approved value, a required fact or link is missing,
  *          banned copy is on the page, or the page didn't load
@@ -26,6 +28,8 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./copy/checks");
 const { extractInBrowser, fromMarkdown } = require("./copy/extract");
+const T = require("./copy/tracking");
+const { buildGrid } = require("./copy/grid");
 
 const args = process.argv.slice(2);
 const arg = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : dflt; };
@@ -121,6 +125,86 @@ async function readAll(funnel) {
   return out;
 }
 
+// ------------------------------------------------------------------ tracking (one more load per page)
+// Tracking scripts may load, every hit they send is recorded and then aborted, so the check adds
+// no page view, event or CRM record anywhere (copy/tracking.js trackingRoute).
+function withUtm(url, params) {
+  const u = new URL(url);
+  for (const [k, v] of Object.entries(params || {})) u.searchParams.set(k, v);
+  return u.toString();
+}
+
+async function readTrackingPage(browser, funnel, page) {
+  const utm = (funnel.tracking || {}).utm;
+  const useUtm = utm && (utm.pages || []).includes(page.id);
+  const ctx = await browser.newContext({ userAgent: UA, viewport: { width: 1280, height: 900 }, locale: "en-US", timezoneId: "America/Chicago" });
+  const requests = [];
+  const navigations = [];
+  await ctx.route("**/*", (route) => {
+    const req = route.request();
+    requests.push(req.url());
+    return T.trackingRoute(req.url(), req.resourceType(), req.method()) === "abort" ? route.abort("blockedbyclient") : route.continue();
+  });
+  const tab = await ctx.newPage();
+  try {
+    const res = await tab.goto(useUtm ? withUtm(page.url, utm.params) : page.url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    if (!res || res.status() >= 400) throw new Error(`HTTP ${res ? res.status() : "no response"}`);
+    const raw = await res.text().catch(() => "");
+    if (page.wait_for) await tab.waitForSelector(page.wait_for, { state: "attached", timeout: 30000 }).catch(() => {});
+    await tab.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
+    await tab.mouse.wheel(0, 1200).catch(() => {});
+    await tab.waitForTimeout(6000);
+    const html = raw + "\n" + (await tab.content().catch(() => ""));
+    const links = await tab.$$eval("a[href]", (as) => as.map((a) => a.href)).catch(() => []);
+    // If no buy link carries the UTMs in its href, the page may add them on click: click it and
+    // look at where it goes.
+    if (useUtm) {
+      const re = new RegExp(utm.match, "i");
+      const carries = links.filter((h) => re.test(h)).some((h) => Object.entries(utm.params).every(([k, v]) => { try { return new URL(h).searchParams.get(k) === v; } catch { return false; } }));
+      if (!carries) {
+        ctx.on("request", (r) => { if (r.isNavigationRequest() && re.test(r.url())) navigations.push(r.url()); });
+        const handles = await tab.$$("a[href]");
+        for (const h of handles) {
+          const href = await h.evaluate((a) => a.href).catch(() => "");
+          if (!re.test(href) || !(await h.isVisible().catch(() => false))) continue;
+          await h.click({ timeout: 5000 }).catch(() => {});
+          await tab.waitForTimeout(5000);
+          break;
+        }
+      }
+    }
+    return { html, requests, links, navigations };
+  } finally {
+    await ctx.close();
+  }
+}
+
+async function readTracking(funnel) {
+  const out = {};
+  const pagesWithChecks = funnel.pages.filter((p) => p.enabled !== false && T.checkTracking(funnel, p.id, { html: "", requests: [] }).length);
+  if (!pagesWithChecks.length) return out;
+  if (FIXTURES) {
+    for (const p of pagesWithChecks) {
+      const f = path.join(FIXTURES, funnel.id, `tracking-${p.id}.json`);
+      out[p.id] = fs.existsSync(f) ? readJson(f, {}) : { error: "no fixture" };
+    }
+    return out;
+  }
+  const { chromium } = require("playwright");
+  const browser = await chromium.launch({ args: ["--disable-blink-features=AutomationControlled"] });
+  try {
+    for (const p of pagesWithChecks) {
+      try { out[p.id] = await readTrackingPage(browser, funnel, p); }
+      catch (e1) {
+        await new Promise((r) => setTimeout(r, 10000));
+        try { out[p.id] = await readTrackingPage(browser, funnel, p); }
+        catch (e2) { out[p.id] = { error: e2.message.split("\n")[0] }; }
+      }
+    }
+  } finally { await browser.close(); }
+  return out;
+}
+
 // ------------------------------------------------------------------ one funnel
 function wantsApproval(funnelId, pageId) {
   return APPROVE.includes("all") || APPROVE.includes(funnelId) || APPROVE.includes(pageId) || APPROVE.includes(`${funnelId}:${pageId}`);
@@ -130,6 +214,7 @@ async function runFunnel(funnel, baselines) {
   const apis = await fetchApis(funnel);
   const resolved = C.resolveFacts(funnel, apis);
   const contents = await readAll(funnel);
+  const tracking = await readTracking(funnel);
   const base = (baselines[funnel.id] ||= {});
   const pages = [];
   const normTexts = {};
@@ -138,6 +223,13 @@ async function runFunnel(funnel, baselines) {
     if (p.enabled === false) continue;
     const content = contents[p.id] || { error: "not read" };
     const row = { id: p.id, label: p.label, url: p.url, checkedAt: now(), problems: [], facts: {} };
+    if (tracking[p.id]) {
+      row.tracking = T.checkTracking(funnel, p.id, tracking[p.id]);
+      for (const t of row.tracking) {
+        if (t.status === "bad") row.problems.push({ level: "red", kind: "tracking", fact: t.id, message: `${t.label}: ${t.detail}` });
+        else if (t.status === "warn") row.problems.push({ level: "amber", kind: "tracking", fact: t.id, message: `${t.label}: ${t.detail}` });
+      }
+    }
     if (content.error) {
       row.problems.push({ level: "red", kind: "load", message: `Page didn't load (${content.error}).` });
       row.status = "red";
@@ -170,7 +262,7 @@ async function runFunnel(funnel, baselines) {
   }
   const notes = resolved.notes;
   const status = C.statusOf([...notes, ...pages.flatMap((p) => p.problems)]);
-  return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, pages };
+  return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, pages, grid: buildGrid(funnel, pages) };
 }
 
 // ------------------------------------------------------------------ Slack (red only)
@@ -241,4 +333,4 @@ if (require.main === module) {
   main().catch((e) => { console.error(e); process.exit(2); });
 }
 
-module.exports = { slackMessages, shouldBlock };
+module.exports = { slackMessages, shouldBlock, withUtm };

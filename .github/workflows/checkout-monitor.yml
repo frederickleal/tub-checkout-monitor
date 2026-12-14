@@ -1,10 +1,11 @@
 name: Checkout monitor
 
 on:
-  schedule:
-    # Every 15 minutes. GitHub may delay scheduled runs a few minutes under load.
-    # To change cadence, edit this line only (e.g. "*/15 * * * *" for launch days).
-    - cron: "*/15 * * * *"
+  # Schedule off (Dec 14, 2026): Frederick wants to review the funnel grid layout before
+  # anything runs on its own. Runs only when started by hand (Actions > Checkout monitor > Run workflow).
+  # To turn it back on, uncomment the two lines below.
+  # schedule:
+  #   - cron: "*/15 * * * *"
     # No scheduled daily summary: Slack only hears from the monitor when something is wrong
     # (down, still down, recovered, slow, or the monitor itself crashed). Run manually with
     # summary=true if you want one.
@@ -19,7 +20,7 @@ on:
         type: string
         default: ""
       copy:
-        description: "Run the funnel copy checks now (they otherwise run once an hour)"
+        description: "Run the funnel checks (copy + tracking) now"
         type: boolean
         default: false
       approve:

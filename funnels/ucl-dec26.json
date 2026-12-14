@@ -157,6 +157,15 @@
       "required_on": ["sales"]
     }
   ],
+  "tracking": {
+    "_comment": "Tracking SOP (Khai, Dec 9 2026): every page needs Meta Pixel, GA4, Google Ads and Hotjar; landing pages also keep the TUB LP tracker. Tags are defined in copy/tracking.js. utm: the page is opened with these params and the buy link must keep them.",
+    "tags": { "meta_pixel": "all", "ga4": "all", "google_ads": "all", "hotjar": "all", "lp_tracker": ["sales"] },
+    "utm": {
+      "pages": ["sales"],
+      "match": "ucl-dec-2026-checkout",
+      "params": { "utm_source": "funnel_qc", "utm_medium": "monitor", "utm_campaign": "ucl_dec26_check" }
+    }
+  },
   "shared_blocks": [
     {
       "id": "seat_block",

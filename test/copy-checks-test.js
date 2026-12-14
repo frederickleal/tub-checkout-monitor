@@ -8,7 +8,9 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 const C = require("../copy/checks");
 const { fromMarkdown } = require("../copy/extract");
-const { slackMessages } = require("../copy-monitor");
+const { slackMessages, withUtm } = require("../copy-monitor");
+const T = require("../copy/tracking");
+const { buildGrid } = require("../copy/grid");
 
 const ROOT = path.join(__dirname, "..");
 const FIX = path.join(__dirname, "fixtures", "ucl-dec26");
@@ -134,6 +136,91 @@ test("diff against the approved copy lists added and removed lines", () => {
   assert.deepStrictEqual([d.added, d.removed], [["c"], ["d"]]);
 });
 
+
+console.log("tracking checks");
+const fx = (id) => JSON.parse(fs.readFileSync(path.join(FIX, `tracking-${id}.json`), "utf8"));
+const tag = (id, seen) => T.checkTag(id, seen);
+
+test("all five tags pass on the sample sales page, UTMs kept", () => {
+  const r = T.checkTracking(funnel, "sales", fx("sales"));
+  assert.deepStrictEqual(r.map((x) => [x.id, x.status]), [["meta_pixel", "ok"], ["ga4", "ok"], ["google_ads", "ok"], ["hotjar", "ok"], ["lp_tracker", "ok"], ["utm", "ok"]]);
+  assert.ok(!T.checkTracking(funnel, "terms", fx("terms")).some((x) => x.id === "lp_tracker" || x.id === "utm"), "LP tracker and UTMs are sales page only");
+});
+
+test("a tag that is missing is bad, installed-but-silent is a warning", () => {
+  assert.strictEqual(tag("google_ads", { html: "", requests: [] }).status, "bad");
+  assert.strictEqual(tag("google_ads", { html: "AW-18513489024", requests: [] }).text, "Didn't load");
+  assert.strictEqual(tag("google_ads", { html: "AW-18513489024", requests: ["https://www.googletagmanager.com/gtag/js?id=AW-18513489024"] }).text, "No hit");
+  assert.strictEqual(tag("hotjar", { html: "", requests: ["https://t.contentsquare.net/uxa/030939f718551.js"] }).status, "ok");
+});
+
+test("a Pixel that fires PageView twice is flagged as installed twice", () => {
+  const pv = "https://www.facebook.com/tr/?id=606736752092994&ev=PageView";
+  const r = tag("meta_pixel", { html: "", requests: [pv, pv + "&x=2"] });
+  assert.strictEqual(r.status, "warn");
+  assert.match(r.detail, /installed twice/);
+});
+
+test("another site's Pixel or GA4 doesn't count", () => {
+  assert.strictEqual(tag("meta_pixel", { html: "", requests: ["https://www.facebook.com/tr/?id=111&ev=PageView"] }).status, "bad");
+  assert.strictEqual(tag("ga4", { html: "", requests: ["https://region1.google-analytics.com/g/collect?tid=G-OTHER"] }).status, "bad");
+});
+
+test("UTMs: dropped is bad, added on click counts as kept", () => {
+  const utm = funnel.tracking.utm;
+  assert.strictEqual(T.checkUtm(utm, { links: ["https://go.theuncommonbusiness.co/ucl-dec-2026-checkout"] }).status, "bad");
+  assert.strictEqual(T.checkUtm(utm, { links: ["https://go.theuncommonbusiness.co/ucl-dec-2026-checkout"], navigations: [withUtm("https://go.theuncommonbusiness.co/ucl-dec-2026-checkout", utm.params)] }).status, "ok");
+  assert.strictEqual(T.checkUtm(utm, { links: [] }).text, "No buy link");
+});
+
+test("tracking hits are aborted, scripts and the page itself load", () => {
+  const r = T.trackingRoute;
+  assert.strictEqual(r("https://www.facebook.com/tr/?id=606736752092994&ev=PageView", "image", "GET"), "abort");
+  assert.strictEqual(r("https://region1.google-analytics.com/g/collect?tid=G-6YMW6C4F9S", "ping", "POST"), "abort");
+  assert.strictEqual(r("https://www.google.com/pagead/1p-user-list/18513489024/", "image", "GET"), "abort");
+  assert.strictEqual(r("https://c.contentsquare.net/pageview", "xhr", "POST"), "abort");
+  assert.strictEqual(r("https://x.workers.dev/track", "fetch", "POST"), "abort");
+  assert.strictEqual(r("https://x.workers.dev/api/ucl/contact", "fetch", "POST"), "abort");
+  assert.strictEqual(r("https://connect.facebook.net/en_US/fbevents.js", "script", "GET"), "allow");
+  assert.strictEqual(r("https://www.googletagmanager.com/gtm.js?id=GTM-WCWN26BD", "script", "GET"), "allow");
+  assert.strictEqual(r("https://x.workers.dev/track.js", "script", "GET"), "allow");
+  assert.strictEqual(r("https://theuncommonleader.co/ucl", "document", "GET"), "allow");
+  assert.strictEqual(r("https://x.workers.dev/api/ucl/quote?seats=0", "fetch", "GET"), "allow");
+});
+
+console.log("grid");
+
+test("the grid has one column per page and a row per check, grouped", () => {
+  const rows = funnel.pages.map((p) => {
+    const r = run(p.id);
+    return { id: p.id, label: p.label, url: p.url, problems: r.problems, facts: r.facts, tracking: T.checkTracking(funnel, p.id, fx(p.id)) };
+  });
+  const g = buildGrid(funnel, rows);
+  assert.deepStrictEqual(g.pages.map((p) => p.id), ["sales", "checkout", "alumni", "terms"]);
+  assert.deepStrictEqual(g.groups.map((x) => x.label), ["Prices and dates", "Links", "Tracking", "Copy"]);
+  const fee = g.groups[0].rows.find((r) => r.id === "monthly_fee");
+  assert.deepStrictEqual(Object.keys(fee.cells), ["sales", "checkout", "alumni", "terms"]);
+  assert.strictEqual(fee.cells.sales.s, "ok");
+  assert.strictEqual(fee.cells.sales.t, "$1,997");
+  assert.strictEqual(g.counts.bad, 0);
+  assert.ok(g.groups[2].rows.find((r) => r.id === "lp_tracker").cells.terms === undefined, "no cell where a check doesn't apply");
+});
+
+test("a wrong price and a missing tag show as bad cells", () => {
+  const rows = funnel.pages.map((p) => {
+    const r = run(p.id, p.id === "sales" ? md("sales").replace("$1,997 per month", "$1,797 per month") : null);
+    const seen = fx(p.id);
+    if (p.id === "terms") seen.requests = seen.requests.filter((u) => !/18513489024/.test(u)), seen.html = "";
+    return { id: p.id, label: p.label, url: p.url, problems: r.problems, facts: r.facts, tracking: T.checkTracking(funnel, p.id, seen) };
+  });
+  const g = buildGrid(funnel, rows);
+  const fee = g.groups[0].rows.find((r) => r.id === "monthly_fee").cells.sales;
+  assert.strictEqual(fee.s, "bad");
+  assert.strictEqual(fee.t, "$1,797");
+  const ads = g.groups[2].rows.find((r) => r.id === "google_ads").cells.terms;
+  assert.deepStrictEqual([ads.s, ads.t], ["bad", "Missing"]);
+});
+
 console.log("copy monitor (end to end on fixtures)");
 
 function runMonitor(stateDir, extra = [], fixtures = path.join(__dirname, "fixtures")) {
@@ -147,6 +234,9 @@ test("first run takes a baseline, a copy change turns amber, approval clears it"
   let out = runMonitor(state, [], fx);
   assert.match(out, /Sales page: green \(baseline taken\)/);
   assert.doesNotMatch(out, /\[slack disabled\]/);
+  const g0 = JSON.parse(fs.readFileSync(path.join(state, "copy-status.json"), "utf8")).funnels[0].grid;
+  assert.ok(g0 && g0.groups.some((x) => x.label === "Tracking"), "status file carries the grid");
+  assert.strictEqual(g0.counts.bad, 0);
 
   const f = path.join(fx, "ucl-dec26", "sales.md");
   fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("Earn your seat through A2A", "Earn your place through A2A"));
