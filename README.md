@@ -113,7 +113,7 @@ in `funnels/<id>.json` (UCL Dec '26 is `funnels/ucl-dec26.json`). It runs about 
 - **Approving copy after an edit**: Actions → Run workflow → `approve: ucl-dec26:sales` (or `ucl-dec26`, or `all`)
   and `approved_by: Frederick + Nick`. The current copy becomes the baseline. The first run takes the baseline by itself.
 - **Run copy checks now**: Actions → Run workflow → tick `copy`.
-- **Slack**: set the `COPY_SLACK_WEBHOOK_URL` secret to a webhook for `#funnel-qc`. Without it, alerts only print in the run log.
+- **Slack** (off for now): set the `COPY_SLACK_WEBHOOK_URL` secret to a webhook for `#funnel-qc` and the repo variable `COPY_SLACK_ALERTS` to `on`. Until both are set, alerts only print in the run log.
 - **Advisory**: a red copy check never fails the run or blocks anything.
 - **Add a funnel**: copy `funnels/ucl-dec26.json`, change the pages and facts, save a text copy of each page under
   `test/fixtures/<id>/` and run `npm run test:copy` (or `node copy-monitor.js --from-fixtures test/fixtures --state /tmp/s`).

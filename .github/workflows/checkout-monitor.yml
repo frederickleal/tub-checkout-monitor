@@ -45,8 +45,6 @@ jobs:
     timeout-minutes: 20
     env:
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-      # Funnel copy alerts (red only) go to their own channel. Unset = printed in the run log only.
-      COPY_SLACK_WEBHOOK_URL: ${{ secrets.COPY_SLACK_WEBHOOK_URL }}
       STATUS_PAGE_URL: ${{ vars.STATUS_PAGE_URL }}
       MONITOR_EMAIL: ${{ vars.MONITOR_EMAIL }}
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -81,6 +79,9 @@ jobs:
         id: monitor
         continue-on-error: true
         run: |
+          # With every checkout paused in pages.json, the run only refreshes the status page and never posts to Slack.
+          ENABLED=$(node -e 'console.log(require("./pages.json").pages.filter((p) => p.enabled !== false).length)')
+          if [ "$ENABLED" = "0" ]; then export SLACK_WEBHOOK_URL=""; echo "All checkouts paused in pages.json; no Slack from this step."; fi
           ARGS=""
           if [ "${{ inputs.summary }}" = "true" ]; then ARGS="$ARGS --summary"; fi
           if [ -n "${{ inputs.only }}" ]; then ARGS="$ARGS --only ${{ inputs.only }}"; fi
@@ -95,6 +96,9 @@ jobs:
           APPROVE: ${{ inputs.approve }}
           APPROVED_BY: ${{ inputs.approved_by }}
           RUN_COPY: ${{ inputs.copy }}
+          # Copy alerts (red only) post to Slack only when the repo variable COPY_SLACK_ALERTS is "on"
+          # and the COPY_SLACK_WEBHOOK_URL secret is set. Otherwise they print in the run log.
+          COPY_SLACK_WEBHOOK_URL: ${{ vars.COPY_SLACK_ALERTS == 'on' && secrets.COPY_SLACK_WEBHOOK_URL || '' }}
         run: |
           ARGS="--every 55"
           if [ "$RUN_COPY" = "true" ] || [ -n "$APPROVE" ]; then ARGS=""; fi

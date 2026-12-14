@@ -211,7 +211,8 @@
     const s = status.summary;
     const v = $("#verdict");
     v.className = "verdict " + (s.fail ? "crit" : s.warn ? "warn" : "ok");
-    $("#verdict-text").textContent = s.fail ? `${s.fail} checkout${s.fail > 1 ? "s" : ""} down` : s.warn ? `All up · ${s.warn} slow` : `All ${s.total} checkouts healthy`;
+    if (!s.total) { v.className = "verdict ok"; }
+    $("#verdict-text").textContent = !s.total ? "No checkouts being checked" : s.fail ? `${s.fail} checkout${s.fail > 1 ? "s" : ""} down` : s.warn ? `All up · ${s.warn} slow` : `All ${s.total} checkouts healthy`;
     $("#meta").innerHTML = `Last check <b>${esc(fmtT(status.updatedAt))}</b> (${esc(ago(status.updatedAt))}) · every ${status.intervalMinutes} min · from ${esc(status.vantage)}` + (status.runUrl ? ` · <a href="${esc(status.runUrl)}" style="color:inherit">run log</a>` : "");
     const stale = (Date.now() - Date.parse(status.updatedAt)) > (status.intervalMinutes * 2.5) * 60000;
     const b = $("#banner");

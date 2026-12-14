@@ -1,5 +1,5 @@
 {
-  "_comment": "Every live Whop checkout. type: aieb = one-step bootcamp checkout (payment mounts on load); a2a = two-step (fill info, Continue, payment mounts); a2a-clarity = two-step, step 2 is a ClarityPay Apply button, no Whop payment element. Set enabled:false to pause a page without deleting it.",
+  "_comment": "Every live Whop checkout. type: aieb = one-step bootcamp checkout (payment mounts on load); a2a = two-step (fill info, Continue, payment mounts); a2a-clarity = two-step, step 2 is a ClarityPay Apply button, no Whop payment element. Set enabled:false to pause a page without deleting it. A2A Fall 26 checkouts paused Dec 14 2026 (launch closed); only the funnel copy checks run.",
   "pages": [
     {
       "id": "aieb-general",
@@ -95,7 +95,7 @@
       "funnel": "A2A Fall 26",
       "type": "a2a",
       "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-checkout",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "a2a-3pay",
@@ -103,7 +103,7 @@
       "funnel": "A2A Fall 26",
       "type": "a2a",
       "url": "https://go.theuncommonbusiness.co/a2a-fall26-3p",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "a2a-5pay",
@@ -111,7 +111,7 @@
       "funnel": "A2A Fall 26",
       "type": "a2a",
       "url": "https://go.theuncommonbusiness.co/a2a-fall26-5p",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "a2a-team-seat",
@@ -119,7 +119,7 @@
       "funnel": "A2A Fall 26",
       "type": "a2a",
       "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-checkout-185724",
-      "enabled": true,
+      "enabled": false,
       "seats": 1
     },
     {
@@ -128,7 +128,7 @@
       "funnel": "A2A Fall 26",
       "type": "a2a",
       "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-checkout-185724-496156",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "a2a-10pay",
@@ -136,7 +136,7 @@
       "funnel": "A2A Fall 26",
       "type": "a2a",
       "url": "https://go.theuncommonbusiness.co/10-pay",
-      "enabled": true
+      "enabled": false
     },
     {
       "id": "a2a-clarity",
@@ -144,7 +144,7 @@
       "funnel": "A2A Fall 26",
       "type": "a2a-clarity",
       "url": "https://go.theuncommonbusiness.co/clarity-pay",
-      "enabled": true
+      "enabled": false
     }
   ]
 }
