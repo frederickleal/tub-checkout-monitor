@@ -79,7 +79,10 @@ function checkTag(tagId, seen) {
   const hits = t.fires.length ? matching(t.fires, reqs) : [];
   if (hits.length) {
     const pv = t.pageview ? reqs.filter((u) => new RegExp(t.pageview, "i").test(u)).length : 0;
-    if (pv > 1) return { status: "warn", text: `Fires ${pv}×`, detail: `${t.label} sent ${pv} PageView hits on one load, so it's probably installed twice (GTM and hardcoded).` };
+    if (pv > 1) {
+      const where = reqs.filter((u) => new RegExp(t.pageview, "i").test(u)).map((u) => { const m = u.match(/[?&]dl=([^&\s]+)/); return m ? decodeURIComponent(m[1]).replace(/^https?:\/\//, "").slice(0, 90) : "?"; });
+      return { status: "warn", text: `Fires ${pv}×`, detail: `${t.label} sent ${pv} PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: ${where.join(" | ")}` };
+    }
     return { status: "ok", text: "Fires", detail: `${t.label} loaded and sent ${hits.length} hit${hits.length === 1 ? "" : "s"} (blocked by the monitor before leaving).` };
   }
   if (loads && t.loadIsEnough) return { status: "ok", text: "Loads", detail: `${t.label} script loaded.` };

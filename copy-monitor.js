@@ -158,6 +158,8 @@ async function readTrackingPage(browser, funnel, page) {
     await tab.waitForTimeout(6000);
     const html = raw + "\n" + (await tab.content().catch(() => ""));
     const links = await tab.$$eval("a[href]", (as) => as.map((a) => a.href)).catch(() => []);
+    // Tag results come from this page's own load only, not from the page the buy button opens.
+    const ownRequests = requests.slice();
     // If no buy link carries the UTMs in its href, the page may add them on click: click it and
     // look at where it goes.
     if (useUtm) {
@@ -175,7 +177,7 @@ async function readTrackingPage(browser, funnel, page) {
         }
       }
     }
-    return { html, requests, links, navigations };
+    return { html, requests: ownRequests, links, navigations };
   } finally {
     await ctx.close();
   }
