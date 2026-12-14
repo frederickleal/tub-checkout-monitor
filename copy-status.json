@@ -1,19 +1,19 @@
 {
-  "updatedAt": "2026-12-14T19:01:57.422Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49367243267",
+  "updatedAt": "2026-12-14T19:50:19.228Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49377172672",
   "funnels": [
     {
       "id": "ucl-dec26",
       "label": "UCL Dec '26",
       "copyOwner": "Nick Muscolino",
-      "status": "green",
+      "status": "amber",
       "notes": [],
       "pages": [
         {
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-14T19:02:13.121Z",
+          "checkedAt": "2026-12-14T19:51:10.299Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -66,6 +66,50 @@
               "count": 2
             }
           },
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 8 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            },
+            {
+              "id": "utm",
+              "label": "UTM passthrough",
+              "status": "ok",
+              "text": "Kept",
+              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*wgncph*_ga*NjI3MTU5MDMzLjE3OTcyNzc4MzU.*_ga_JCL3ECYLJ5*czE3OTcyNzc4MzQkbzEkZzAkdDE3OTcyNzc4MzQkajYwJGwwJGgw"
+            }
+          ],
           "approvedAt": "2026-12-14T15:28:56.557Z",
           "approvedBy": "first run (auto)",
           "status": "green"
@@ -74,8 +118,15 @@
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-14T19:02:13.124Z",
-          "problems": [],
+          "checkedAt": "2026-12-14T19:51:10.312Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel script loaded but sent no hit."
+            }
+          ],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -134,16 +185,53 @@
               "count": 1
             }
           },
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "warn",
+              "text": "No hit",
+              "detail": "Meta Pixel script loaded but sent no hit."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
           "approvedAt": "2026-12-14T15:28:56.557Z",
           "approvedBy": "first run (auto)",
-          "status": "green"
+          "status": "amber"
         },
         {
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-14T19:02:13.125Z",
-          "problems": [],
+          "checkedAt": "2026-12-14T19:51:10.313Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel script loaded but sent no hit."
+            }
+          ],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -195,16 +283,53 @@
               "count": 1
             }
           },
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "warn",
+              "text": "No hit",
+              "detail": "Meta Pixel script loaded but sent no hit."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
           "approvedAt": "2026-12-14T15:28:56.558Z",
           "approvedBy": "first run (auto)",
-          "status": "green"
+          "status": "amber"
         },
         {
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-14T19:02:13.125Z",
-          "problems": [],
+          "checkedAt": "2026-12-14T19:51:10.315Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel script loaded but sent no hit."
+            }
+          ],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -249,16 +374,566 @@
               "count": 1
             }
           },
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "warn",
+              "text": "No hit",
+              "detail": "Meta Pixel script loaded but sent no hit."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
           "approvedAt": "2026-12-14T15:28:56.559Z",
           "approvedBy": "first run (auto)",
-          "status": "green"
+          "status": "amber"
         }
-      ]
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "sales",
+            "label": "Sales page",
+            "url": "https://theuncommonleader.co/ucl"
+          },
+          {
+            "id": "checkout",
+            "label": "Checkout",
+            "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout"
+          },
+          {
+            "id": "alumni",
+            "label": "Alumni checkout",
+            "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout"
+          },
+          {
+            "id": "terms",
+            "label": "Terms",
+            "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Prices and dates",
+            "rows": [
+              {
+                "id": "monthly_fee",
+                "label": "Monthly fee",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "$1,997",
+                    "d": "Monthly fee: $1,997 (2× on the page)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "$1,997",
+                    "d": "Monthly fee: $1,997 (4× on the page)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "$1,997",
+                    "d": "Monthly fee: $1,997 (4× on the page)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "$1,997",
+                    "d": "Monthly fee: $1,997 (2× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "seat_fee",
+                "label": "Team seat price",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "$500",
+                    "d": "Team seat price: $500 (4× on the page)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "$500",
+                    "d": "Team seat price: $500 (4× on the page)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "$500",
+                    "d": "Team seat price: $500 (4× on the page)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "$500",
+                    "d": "Team seat price: $500 (4× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "activation_fee",
+                "label": "Activation fee",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "$5,997",
+                    "d": "Activation fee: $5,997 (7× on the page)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "$5,997",
+                    "d": "Activation fee: $5,997 (2× on the page)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "$5,997",
+                    "d": "Activation fee: $5,997 (2× on the page)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "$5,997",
+                    "d": "Activation fee: $5,997 (2× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "cart_close",
+                "label": "Cart close date",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Dec 17",
+                    "d": "Cart close date: Dec 17 (9× on the page)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Dec 17",
+                    "d": "Cart close date: Dec 17 (2× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "cart_window",
+                "label": "Activation-waiver window",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Dec 8 to 17",
+                    "d": "Activation-waiver window: Dec 8 to 17 (1× on the page)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Dec 8 to 17",
+                    "d": "Activation-waiver window: Dec 8 to 17 (1× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "minimum_term",
+                "label": "Minimum commitment (months)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "6",
+                    "d": "Minimum commitment (months): 6 (2× on the page)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "6",
+                    "d": "Minimum commitment (months): 6 (2× on the page)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "6",
+                    "d": "Minimum commitment (months): 6 (2× on the page)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "6",
+                    "d": "Minimum commitment (months): 6 (1× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "max_seats",
+                "label": "Seats bookable on the checkout",
+                "cells": {
+                  "checkout": {
+                    "s": "ok",
+                    "t": "5",
+                    "d": "Seats bookable on the checkout: 5 (1× on the page)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "5",
+                    "d": "Seats bookable on the checkout: 5 (1× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "terms_effective",
+                "label": "Terms effective date",
+                "cells": {
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Dec 1, 2026",
+                    "d": "Terms effective date: Dec 1, 2026 (1× on the page)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Dec 1, 2026",
+                    "d": "Terms effective date: Dec 1, 2026 (1× on the page)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Dec 1, 2026",
+                    "d": "Terms effective date: Dec 1, 2026 (1× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "reopen",
+                "label": "Next enrollment opens",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Jun 2027",
+                    "d": "Next enrollment opens: Jun 2027 (2× on the page)."
+                  }
+                }
+              },
+              {
+                "id": "due_today",
+                "label": "Due today (no seats)",
+                "cells": {
+                  "checkout": {
+                    "s": "ok",
+                    "t": "$1,997",
+                    "d": "Due today (no seats): $1,997 (1× on the page)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "$7,994",
+                    "d": "Due today (no seats): $7,994 (1× on the page)."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Links",
+            "rows": [
+              {
+                "id": "terms_link",
+                "label": "Terms link",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Terms link goes to the approved page."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Terms link goes to the approved page."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Terms link goes to the approved page."
+                  }
+                }
+              },
+              {
+                "id": "buy_link",
+                "label": "Buy button target",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Buy button target goes to the approved page."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "warn",
+                    "t": "No hit",
+                    "d": "Meta Pixel script loaded but sent no hit."
+                  },
+                  "alumni": {
+                    "s": "warn",
+                    "t": "No hit",
+                    "d": "Meta Pixel script loaded but sent no hit."
+                  },
+                  "terms": {
+                    "s": "warn",
+                    "t": "No hit",
+                    "d": "Meta Pixel script loaded but sent no hit."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  }
+                }
+              },
+              {
+                "id": "utm",
+                "label": "UTM passthrough",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Kept",
+                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*wgncph*_ga*NjI3MTU5MDMzLjE3OTcyNzc4MzU.*_ga_JCL3ECYLJ5*czE3OTcyNzc4MzQkbzEkZzAkdDE3OTcyNzc4MzQkajYwJGwwJGgw"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "seat_block",
+                "label": "Seat picker copy",
+                "cells": {
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Seat picker copy reads the same as on the other pages."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Seat picker copy reads the same as on the other pages."
+                  }
+                }
+              },
+              {
+                "id": "terms_line",
+                "label": "Terms line under the pay button",
+                "cells": {
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Terms line under the pay button reads the same as on the other pages."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Terms line under the pay button reads the same as on the other pages."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-14 (first run (auto))."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-14 (first run (auto))."
+                  },
+                  "alumni": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-14 (first run (auto))."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-14 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 63,
+          "warn": 3,
+          "bad": 0,
+          "none": 0
+        }
+      }
     }
   ],
   "summary": {
     "pages": 4,
     "red": 0,
-    "amber": 0
+    "amber": 3
   }
 }
