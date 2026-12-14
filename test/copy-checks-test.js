@@ -161,6 +161,13 @@ test("a Pixel that fires PageView twice is flagged as installed twice", () => {
   assert.match(r.detail, /installed twice/);
 });
 
+test("a Pixel hit sent as a multipart POST counts", () => {
+  const body = '------B\r\nContent-Disposition: form-data; name="id"\r\n\r\n606736752092994\r\n------B\r\nContent-Disposition: form-data; name="ev"\r\n\r\nPageView\r\n------B--';
+  assert.strictEqual(T.bodyPairs(body), "id=606736752092994&ev=PageView");
+  const r = tag("meta_pixel", { html: "", requests: ["https://connect.facebook.net/en_US/fbevents.js", `https://www.facebook.com/tr/ #post ${T.bodyPairs(body)}`] });
+  assert.deepStrictEqual([r.status, r.text], ["ok", "Fires"]);
+});
+
 test("another site's Pixel or GA4 doesn't count", () => {
   assert.strictEqual(tag("meta_pixel", { html: "", requests: ["https://www.facebook.com/tr/?id=111&ev=PageView"] }).status, "bad");
   assert.strictEqual(tag("ga4", { html: "", requests: ["https://region1.google-analytics.com/g/collect?tid=G-OTHER"] }).status, "bad");

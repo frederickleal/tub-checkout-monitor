@@ -51,6 +51,20 @@ function related(tagId, reqs) {
   const hits = re ? reqs.filter((u) => re.test(u)).map((u) => u.replace(/^https?:\/\//, "").slice(0, 140)) : [];
   return hits.length ? ` Seen: ${hits.slice(0, 4).join(" | ")}` : "";
 }
+// A POST body as name=value pairs, whether it's url-encoded or multipart (the Pixel sends
+// multipart form-data with id=, ev=... as separate parts).
+function bodyPairs(body) {
+  const b = String(body || "");
+  if (/content-disposition:\s*form-data/i.test(b)) {
+    const out = [];
+    const re = /name="([^"]+)"\r?\n\r?\n([^\r\n]*)/gi;
+    let m;
+    while ((m = re.exec(b))) out.push(`${m[1]}=${m[2]}`);
+    return out.join("&");
+  }
+  return b.replace(/\s+/g, " ");
+}
+
 const any = (list, s) => (list || []).some((p) => new RegExp(p, "i").test(s));
 const matching = (list, urls) => urls.filter((u) => any(list, u));
 
@@ -128,4 +142,4 @@ function trackingRoute(url, resourceType, method) {
   return "allow";
 }
 
-module.exports = { TAGS, checkTag, checkUtm, checkTracking, trackingRoute };
+module.exports = { bodyPairs, TAGS, checkTag, checkUtm, checkTracking, trackingRoute };
