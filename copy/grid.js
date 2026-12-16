@@ -40,6 +40,7 @@ function linkCell(l, row) {
   const probs = row.problems.filter((p) => p.fact === l.id);
   const red = probs.find((p) => p.level === "red");
   if (red) return { s: "bad", t: red.kind === "missing" ? "Missing" : "Wrong", d: red.message };
+  if (row.linkVia && row.linkVia[l.id]) return { s: "ok", t: "Sends there", d: `The page sends people to ${row.linkVia[l.id]} on its own after a few seconds.` };
   return { s: "ok", t: "Right", d: `${l.label} goes to the approved page.` };
 }
 

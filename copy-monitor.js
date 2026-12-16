@@ -200,7 +200,7 @@ async function readTrackingPage(browser, funnel, page) {
         }
       }
     }
-    return { html, requests: ownRequests, links, navigations };
+    return { html, requests: ownRequests, links, navigations, redirect: hold.state.to };
   } finally {
     await ctx.close();
   }
@@ -250,8 +250,17 @@ async function runFunnel(funnel, baselines) {
     if (p.enabled === false) continue;
     const content = contents[p.id] || { error: "not read" };
     const row = { id: p.id, label: p.label, url: p.url, checkedAt: now(), problems: [], facts: {} };
+    const redirect = content.redirect || (tracking[p.id] && tracking[p.id].redirect) || "";
+    const short = (u) => u.replace(/^https?:\/\//, "");
+    const expectedRedirect = redirect && p.redirects_to && redirect.replace(/\/$/, "") === p.redirects_to.replace(/\/$/, "");
     if (tracking[p.id]) {
       row.tracking = T.checkTracking(funnel, p.id, tracking[p.id]);
+      // A page that only passes people on to the next page: a missing tag there is worth knowing,
+      // but the visit still records on the page it sends them to.
+      if (expectedRedirect) for (const t of row.tracking) if (t.status === "bad" && t.text === "Missing") {
+        t.status = "warn"; t.text = "Not here";
+        t.detail = `${t.label} isn't on this page. The page sends people to ${short(redirect)} after a few seconds, so only that page records the visit.`;
+      }
       for (const t of row.tracking) {
         if (t.status === "bad") row.problems.push({ level: "red", kind: "tracking", fact: t.id, message: `${t.label}: ${t.detail}` });
         else if (t.status === "warn") row.problems.push({ level: "amber", kind: "tracking", fact: t.id, message: `${t.label}: ${t.detail}` });
@@ -263,13 +272,15 @@ async function runFunnel(funnel, baselines) {
       pages.push(row);
       continue;
     }
-    if (content.redirect) {
-      row.redirect = content.redirect;
-      const expected = p.redirects_to && content.redirect.replace(/\/$/, "") === p.redirects_to.replace(/\/$/, "");
-      if (!expected) row.problems.push({ level: "amber", kind: "redirect", message: `The page sends people to ${content.redirect.replace(/^https?:\/\//, "")} on its own a few seconds after it loads.` });
+    if (redirect) {
+      row.redirect = redirect;
+      if (!expectedRedirect) row.problems.push({ level: "amber", kind: "redirect", message: `The page sends people to ${short(redirect)} on its own a few seconds after it loads.` });
     }
     const r = C.checkPage(funnel, resolved, p, content);
-    row.problems.push(...r.problems);
+    // A link the page doesn't show still counts when the page itself sends people there.
+    const sendsTo = (l) => redirect && new RegExp(l.match, "i").test(redirect);
+    row.problems.push(...r.problems.filter((x) => !(x.kind === "missing" && (funnel.links || []).some((l) => l.id === x.fact && sendsTo(l)))));
+    for (const l of funnel.links || []) if (sendsTo(l) && (l.pages || []).includes(p.id)) row.linkVia = { ...(row.linkVia || {}), [l.id]: short(redirect) };
     row.facts = r.facts;
     normTexts[p.id] = r.text;
     const h = C.hash(r.text);
