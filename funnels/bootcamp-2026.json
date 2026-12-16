@@ -39,13 +39,35 @@
         "https://go.theuncommonbusiness.co/platinum-admission-2026"
       ],
       "pages": [
-        "sales",
-        "ads"
+        "sales"
       ],
       "required_on": [
         "sales"
       ],
-      "not_needed": "Only the sales pages sell tickets."
+      "not_needed": {
+        "ads": "The ads page has its own ticket buttons (next row).",
+        "confirm": "The confirmation page comes after purchase."
+      }
+    },
+    {
+      "id": "ads_buy_link",
+      "label": "Ticket buttons (ads checkouts)",
+      "match": "admission-2026",
+      "allowed": [
+        "https://go.theuncommonbusiness.co/ads-general-admission-2026",
+        "https://go.theuncommonbusiness.co/ads-vip-admission-2026",
+        "https://go.theuncommonbusiness.co/ads-platinum-admission-2026"
+      ],
+      "pages": [
+        "ads"
+      ],
+      "required_on": [
+        "ads"
+      ],
+      "not_needed": {
+        "sales": "The main sales page uses the regular checkouts (row above).",
+        "confirm": "The confirmation page comes after purchase."
+      }
     },
     {
       "id": "waitlist_link",
