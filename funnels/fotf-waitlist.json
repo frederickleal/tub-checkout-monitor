@@ -1,0 +1,64 @@
+{
+  "_comment": "Checks with no approved prices or dates yet: page loads, tracking (SOP), links to the next step, banned copy and a copy baseline (first run approves the live copy). Add facts once Frederick and the copy owner confirm the values.",
+  "id": "fotf-waitlist",
+  "label": "Founder of the Future waitlist",
+  "order": 9,
+  "copy_owner": "",
+  "enabled": true,
+  "pages": [
+    {
+      "id": "form",
+      "label": "Waitlist form",
+      "url": "https://go.theuncommonbusiness.co/fotf-waitlist"
+    },
+    {
+      "id": "confirm",
+      "label": "Confirmation",
+      "url": "https://go.theuncommonbusiness.co/fotf-waitlist-confirmation"
+    }
+  ],
+  "ignore_patterns": [
+    "\\b\\d+d \\d+h \\d+m \\d+s\\b",
+    "Closes in\\s*",
+    "\\b\\d{1,2}\\s*(?:Days|Hours|Mins|Secs)\\b"
+  ],
+  "facts": [],
+  "tracking": {
+    "tags": {
+      "meta_pixel": "all",
+      "ga4": "all",
+      "google_ads": "all",
+      "hotjar": "all",
+      "lp_tracker": [
+        "form"
+      ]
+    },
+    "not_needed": {
+      "lp_tracker": "The LP tracker only goes on landing pages (tracking SOP)."
+    }
+  },
+  "banned": [
+    {
+      "pattern": "lorem ipsum",
+      "why": "placeholder text"
+    },
+    {
+      "pattern": "\\bTODO\\b|\\bTBD\\b|\\bXXX\\b",
+      "why": "placeholder text",
+      "case_sensitive": true
+    },
+    {
+      "pattern": "\\{\\{[^}]*\\}\\}",
+      "why": "unfilled merge field"
+    },
+    {
+      "pattern": "\\$NaN|\\bNaN\\b|\\bundefined\\b|\\$null",
+      "why": "broken number on the page",
+      "case_sensitive": true
+    },
+    {
+      "pattern": "\\$\\s*/\\s*mo",
+      "why": "price with no number"
+    }
+  ]
+}

@@ -57,7 +57,7 @@ function buildGrid(funnel, rows) {
     for (const pid of f.pages || []) if (byId[pid]) cells[pid] = loaded(pid) ? factCell(f, byId[pid]) : notChecked;
     facts.rows.push(fillNa({ id: f.id, label: f.label, cells }, pages, f, (p) => `${f.label} isn't part of the ${p.label} page, so it isn't checked there.`));
   }
-  groups.push(facts);
+  if (facts.rows.length) groups.push(facts);
 
   const links = { label: "Links", rows: [] };
   for (const l of funnel.links || []) {

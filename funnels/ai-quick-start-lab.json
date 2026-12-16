@@ -1,0 +1,127 @@
+{
+  "_comment": "Checks with no approved prices or dates yet: page loads, tracking (SOP), links to the next step, banned copy and a copy baseline (first run approves the live copy). Add facts once Frederick and the copy owner confirm the values.",
+  "id": "ai-quick-start-lab",
+  "label": "AI Quick Start Lab",
+  "order": 5,
+  "copy_owner": "",
+  "enabled": true,
+  "pages": [
+    {
+      "id": "sales",
+      "label": "Sales page",
+      "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab"
+    },
+    {
+      "id": "evergreen",
+      "label": "Evergreen sales page",
+      "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-evergreen"
+    },
+    {
+      "id": "checkout",
+      "label": "Checkout (pay in full)",
+      "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout"
+    },
+    {
+      "id": "checkout3",
+      "label": "Checkout (3 payments)",
+      "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout-3pay"
+    },
+    {
+      "id": "terms",
+      "label": "Terms",
+      "url": "https://go.theuncommonbusiness.co/quickstart-lab-terms"
+    },
+    {
+      "id": "thanks",
+      "label": "Thank-you page",
+      "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-thank-you"
+    }
+  ],
+  "ignore_patterns": [
+    "\\b\\d+d \\d+h \\d+m \\d+s\\b",
+    "Closes in\\s*",
+    "\\b\\d{1,2}\\s*(?:Days|Hours|Mins|Secs)\\b"
+  ],
+  "facts": [],
+  "links": [
+    {
+      "id": "buy_link",
+      "label": "Buy buttons",
+      "match": "ai-quick-start-lab-checkout",
+      "allowed": [
+        "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout",
+        "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout-3pay"
+      ],
+      "pages": [
+        "sales",
+        "evergreen"
+      ],
+      "required_on": [
+        "sales",
+        "evergreen"
+      ],
+      "not_needed": "Only the sales pages have buy buttons."
+    },
+    {
+      "id": "terms_link",
+      "label": "Terms link",
+      "match": "quickstart-lab-terms|quick-start-lab-terms",
+      "allowed": [
+        "https://go.theuncommonbusiness.co/quickstart-lab-terms"
+      ],
+      "pages": [
+        "checkout",
+        "checkout3"
+      ],
+      "required_on": [
+        "checkout",
+        "checkout3"
+      ],
+      "not_needed": {
+        "terms": "This is the terms page itself.",
+        "thanks": "The thank-you page comes after purchase.",
+        "sales": "The terms link sits on the checkouts.",
+        "evergreen": "The terms link sits on the checkouts."
+      }
+    }
+  ],
+  "tracking": {
+    "tags": {
+      "meta_pixel": "all",
+      "ga4": "all",
+      "google_ads": "all",
+      "hotjar": "all",
+      "lp_tracker": [
+        "sales",
+        "evergreen"
+      ]
+    },
+    "not_needed": {
+      "lp_tracker": "The LP tracker only goes on landing pages (tracking SOP)."
+    }
+  },
+  "banned": [
+    {
+      "pattern": "lorem ipsum",
+      "why": "placeholder text"
+    },
+    {
+      "pattern": "\\bTODO\\b|\\bTBD\\b|\\bXXX\\b",
+      "why": "placeholder text",
+      "case_sensitive": true
+    },
+    {
+      "pattern": "\\{\\{[^}]*\\}\\}",
+      "why": "unfilled merge field"
+    },
+    {
+      "pattern": "\\$NaN|\\bNaN\\b|\\bundefined\\b|\\$null",
+      "why": "broken number on the page",
+      "case_sensitive": true
+    },
+    {
+      "pattern": "\\$\\s*/\\s*mo",
+      "why": "price with no number"
+    }
+  ]
+}

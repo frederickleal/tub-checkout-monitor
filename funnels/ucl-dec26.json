@@ -2,6 +2,7 @@
   "_comment": "Funnel copy checks for UCL Dec '26. Each fact has one approved value. Patterns are regexes with one capture group (more groups are joined with a space); a captured value that differs from the approved value is a contradiction (red). required_on pages must show the fact at least once (red if missing). Change a value here only once Frederick and the copy owner agree. See README 'Funnel copy checks'.",
   "id": "ucl-dec26",
   "label": "UCL Dec '26",
+  "order": 1,
   "copy_owner": "Nick Muscolino",
   "enabled": true,
   "apis": {

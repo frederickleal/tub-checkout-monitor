@@ -152,6 +152,30 @@
   .section-title { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 34px 0 10px; display: flex; align-items: center; gap: 10px; }
   .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .paused { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px 14px; color: var(--ink-2); font-size: 13.5px; }
+  /* accordion: one line per funnel, opens to its grid */
+  .accbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 26px 0 10px; }
+  .accbar .section-title { margin: 0; flex: 1; }
+  .accbar .hint { font-size: 13px; color: var(--muted); }
+  .accbar button { font: 600 12.5px/1 var(--sans); color: var(--ink); background: transparent; border: 1px solid var(--line-strong); border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .accbar button:hover { background: var(--na-bg); }
+  .acc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 0 0 10px; box-shadow: 0 2px 8px rgba(35, 57, 47, 0.06); }
+  .acc > summary { list-style: none; display: flex; align-items: center; gap: 12px; padding: 13px 16px; cursor: pointer; border-radius: 12px; }
+  .acc > summary::-webkit-details-marker { display: none; }
+  .acc > summary:hover { background: var(--na-bg); }
+  .acc[open] > summary { border-bottom: 1px solid var(--line); border-radius: 12px 12px 0 0; }
+  .acc .sdot { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--good); }
+  .acc .sdot.amber { background: var(--forest); box-shadow: 0 0 0 3px var(--highlight); }
+  .acc .sdot.red { background: var(--crit); }
+  .acc .sname { flex: 1; min-width: 0; }
+  .acc .sname b { display: block; font: 500 19px/1.25 var(--serif); color: var(--ink); letter-spacing: -0.01em; }
+  .acc .sname small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .acc .sname small .issue { color: var(--ink-2); }
+  .acc .stally { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .acc .chev { width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .2s ease; }
+  .acc[open] .chev { transform: rotate(90deg); }
+  .acc .accbody { padding: 14px 16px 16px; }
+  .acc .accbody .group { margin-top: 0; }
+  @media (max-width: 700px) { .acc > summary { flex-wrap: wrap; } .acc .stally { width: 100%; justify-content: flex-start; padding-left: 22px; } }
   footer { margin-top: 24px; font-size: 12.5px; color: var(--muted); }
   #tip { position: fixed; pointer-events: none; background: var(--forest); color: var(--stone); font: 12.5px/1.4 var(--sans); padding: 6px 8px; border-radius: 6px; z-index: 9; max-width: 260px; }
   @media (max-width: 560px) { .wrap, .band-in { padding-inline: 16px; } h1 { font-size: 26px; } .kpi .val { font-size: 22px; } }
@@ -171,12 +195,17 @@
 
   <div class="banner" id="banner" hidden></div>
 
+  <div class="accbar"><div class="section-title" id="acc-title">Funnels</div><span class="hint">Tap a funnel to see every check.</span><button type="button" id="acc-all">Open all</button></div>
   <div id="copy" class="copy"></div>
 
-  <div class="section-title">Checkout payment forms</div>
-  <div id="paused" class="paused" hidden></div>
-  <div class="kpis" id="kpis"></div>
-  <div id="groups"></div>
+  <details class="acc" id="acc-pay" data-id="__payments">
+    <summary><span class="sdot" id="pay-dot"></span><span class="sname"><b>Checkout payment forms</b><small id="pay-sub">Whether each checkout's payment form shows up</small></span><span class="stally" id="pay-tally"></span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></summary>
+    <div class="accbody">
+      <div id="paused" class="paused" hidden></div>
+      <div class="kpis" id="kpis"></div>
+      <div id="groups"></div>
+    </div>
+  </details>
 
   <section class="explain">
     <div>
@@ -262,6 +291,7 @@
       $("#paused").hidden = false;
       $("#paused").textContent = "Checkout render checks are paused (every checkout is off in pages.json).";
       $("#kpis").hidden = true; $("#groups").hidden = true;
+      $("#pay-dot").className = "sdot"; $("#pay-sub").textContent = "Paused: every checkout is off in pages.json";
       $("#foot").textContent = "Times are your local time zone.";
       return;
     }
@@ -293,6 +323,9 @@
         <thead><tr><th>Checkout</th><th>Status</th><th>Result</th><th>Payment render</th><th>elements.js</th><th>Last ${recent.length} checks</th></tr></thead>
         <tbody>${rows.map((r) => row(r, recent)).join("")}</tbody></table></div></section>`).join("");
 
+    $("#pay-dot").className = "sdot" + (s.fail ? " red" : s.warn ? " amber" : "");
+    $("#pay-sub").textContent = `${s.total} checkout${s.total === 1 ? "" : "s"} · checked ${fmtT(status.updatedAt)} (${ago(status.updatedAt)})`;
+    $("#pay-tally").innerHTML = `<span class="chip PASS">${ICON.PASS}${s.pass} healthy</span>` + (s.warn ? `<span class="chip WARN">${ICON.WARN}${s.warn} slow</span>` : "") + (s.fail ? `<span class="chip FAIL">${ICON.FAIL}${s.fail} down</span>` : "");
     $("#foot").textContent = `Pages checked: ${s.total}. History kept 7 days. Times are your local time zone.`;
   }
 
@@ -324,8 +357,38 @@
   }
   function renderCopy(cs) {
     if (!cs || !cs.funnels || !cs.funnels.length) return;
-    $("#copy").innerHTML = cs.funnels.map((f) => f.grid ? funnelGrid(f, cs) : "").join("");
+    const list = cs.funnels.filter((f) => f.grid);
+    const bad = list.filter((f) => f.status === "red").length, warn = list.filter((f) => f.status === "amber").length;
+    $("#acc-title").textContent = `Funnels · ${list.length}` + (bad ? ` · ${bad} with a problem` : "") + (warn ? ` · ${warn} to look at` : "");
+    $("#copy").innerHTML = list.map((f) => funnelGrid(f, cs)).join("");
+    restoreOpen();
   }
+  // Keep open funnels open across the 5-minute refresh.
+  const OPEN_KEY = "funnel-monitor-open";
+  function restoreOpen() {
+    let open = []; try { open = JSON.parse(localStorage.getItem(OPEN_KEY) || "[]"); } catch {}
+    document.querySelectorAll("details.acc").forEach((d) => {
+      if (open.includes(d.dataset.id)) d.open = true;
+      if (!d.dataset.bound) { d.dataset.bound = "1"; d.addEventListener("toggle", saveOpen); }
+    });
+    syncAllBtn();
+  }
+  function saveOpen() {
+    const ids = [...document.querySelectorAll("details.acc")].filter((d) => d.open).map((d) => d.dataset.id);
+    try { localStorage.setItem(OPEN_KEY, JSON.stringify(ids)); } catch {}
+    syncAllBtn();
+  }
+  function syncAllBtn() {
+    const all = [...document.querySelectorAll("details.acc")];
+    $("#acc-all").textContent = all.length && all.every((d) => d.open) ? "Close all" : "Open all";
+  }
+  $("#acc-all").addEventListener("click", () => {
+    const all = [...document.querySelectorAll("details.acc")];
+    const openAll = !all.every((d) => d.open);
+    all.forEach((d) => { d.open = openAll; });
+    saveOpen();
+  });
+  restoreOpen();
   function funnelGrid(f, cs) {
     const g = f.grid;
     const pageRow = Object.fromEntries(f.pages.map((p) => [p.id, p]));
@@ -344,13 +407,18 @@
     const diffs = f.pages.filter((p) => p.diff && (p.diff.added.length || p.diff.removed.length)).map((p) =>
       `<details><summary>What changed on ${esc(p.label)}</summary><pre>${p.diff.removed.map((l) => "− " + esc(l)).join("\n")}${p.diff.removed.length && p.diff.added.length ? "\n" : ""}${p.diff.added.map((l) => "+ " + esc(l)).join("\n")}</pre></details>`).join("");
     const notes = f.notes && f.notes.length ? `<p class="notes">${f.notes.map((n) => esc(n.message)).join("<br>")}</p>` : "";
-    return `<section class="funnel">
-      <div class="fhead"><h2>${esc(f.label)}</h2><span class="tally">${tallyChips(g.counts)}</span><span class="when">checked ${esc(fmtT(cs.updatedAt))} (${esc(ago(cs.updatedAt))})</span></div>
+    const first = look[0];
+    const firstText = first ? first.html.replace(/<[^>]+>/g, "") : "";
+    const sub = `${g.pages.length} page${g.pages.length === 1 ? "" : "s"} · checked ${esc(fmtT(cs.updatedAt))}` + (first ? ` · <span class="issue">${esc(firstText.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'"))}</span>` : " · nothing to fix");
+    return `<details class="acc funnel-acc" data-id="${esc(f.id)}">
+      <summary><span class="sdot ${f.status === "red" ? "red" : f.status === "amber" ? "amber" : ""}"></span><span class="sname"><b>${esc(f.label)}</b><small>${sub}</small></span><span class="stally">${tallyChips(g.counts)}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></summary>
+      <div class="accbody">
       ${notes}
       <div class="legend"><span class="k"><span class="cell ok">${ICON.PASS}OK</span></span><span class="k"><span class="cell warn">${ICON.WARN}Look</span></span><span class="k"><span class="cell bad">${ICON.FAIL}Missing / Wrong</span> needs fixing</span><span class="k"><span class="cell na">Not needed</span> not on that page by design</span></div>
       <div class="tablewrap"><table class="grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>
       ${look.length || diffs ? `<div class="look"><h3>To look at</h3>${look.length ? `<ul>${look.map((x) => `<li class="${x.s}">${x.html}</li>`).join("")}</ul>` : ""}${diffs}</div>` : ""}
-    </section>`;
+      </div>
+    </details>`;
   }
   function headerFromFunnels(cs) {
     if (!cs || !cs.funnels) return;

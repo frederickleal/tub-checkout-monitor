@@ -1,0 +1,111 @@
+{
+  "_comment": "Checks with no approved prices or dates yet: page loads, tracking (SOP), links to the next step, banned copy and a copy baseline (first run approves the live copy). Add facts once Frederick and the copy owner confirm the values.",
+  "id": "calchat",
+  "label": "CalChat founding offer",
+  "order": 2,
+  "copy_owner": "Nick Muscolino",
+  "enabled": true,
+  "pages": [
+    {
+      "id": "sales",
+      "label": "Sales page",
+      "url": "https://go.theuncommonbusiness.co/calchat"
+    },
+    {
+      "id": "checkout",
+      "label": "Monthly checkout",
+      "url": "https://go.theuncommonbusiness.co/calchat-pay-monthly"
+    },
+    {
+      "id": "terms",
+      "label": "Terms",
+      "url": "https://go.theuncommonbusiness.co/calchat-terms-of-service"
+    },
+    {
+      "id": "welcome",
+      "label": "Welcome page",
+      "url": "https://go.theuncommonbusiness.co/calchat-welcome"
+    }
+  ],
+  "ignore_patterns": [
+    "\\b\\d+d \\d+h \\d+m \\d+s\\b",
+    "Closes in\\s*",
+    "\\b\\d{1,2}\\s*(?:Days|Hours|Mins|Secs)\\b"
+  ],
+  "facts": [],
+  "links": [
+    {
+      "id": "buy_link",
+      "label": "Buy button",
+      "match": "calchat-pay|calchat-checkout",
+      "allowed": [
+        "https://go.theuncommonbusiness.co/calchat-pay-monthly"
+      ],
+      "pages": [
+        "sales"
+      ],
+      "required_on": [
+        "sales"
+      ],
+      "not_needed": "Only the sales page has a buy button."
+    },
+    {
+      "id": "terms_link",
+      "label": "Terms link",
+      "match": "calchat-terms",
+      "allowed": [
+        "https://go.theuncommonbusiness.co/calchat-terms-of-service"
+      ],
+      "pages": [
+        "sales",
+        "checkout"
+      ],
+      "required_on": [
+        "sales",
+        "checkout"
+      ],
+      "not_needed": {
+        "terms": "This is the terms page itself.",
+        "welcome": "The welcome page comes after purchase."
+      }
+    }
+  ],
+  "tracking": {
+    "tags": {
+      "meta_pixel": "all",
+      "ga4": "all",
+      "google_ads": "all",
+      "hotjar": "all",
+      "lp_tracker": [
+        "sales"
+      ]
+    },
+    "not_needed": {
+      "lp_tracker": "The LP tracker only goes on landing pages (tracking SOP)."
+    }
+  },
+  "banned": [
+    {
+      "pattern": "lorem ipsum",
+      "why": "placeholder text"
+    },
+    {
+      "pattern": "\\bTODO\\b|\\bTBD\\b|\\bXXX\\b",
+      "why": "placeholder text",
+      "case_sensitive": true
+    },
+    {
+      "pattern": "\\{\\{[^}]*\\}\\}",
+      "why": "unfilled merge field"
+    },
+    {
+      "pattern": "\\$NaN|\\bNaN\\b|\\bundefined\\b|\\$null",
+      "why": "broken number on the page",
+      "case_sensitive": true
+    },
+    {
+      "pattern": "\\$\\s*/\\s*mo",
+      "why": "price with no number"
+    }
+  ]
+}

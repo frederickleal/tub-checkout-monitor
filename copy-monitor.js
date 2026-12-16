@@ -57,6 +57,7 @@ const BLOCKED_HOSTS = [
   "cloudflareinsights.com", "hotjar.com", "clarity.ms", "contentsquare.net",
 ];
 const BLOCKED_PATHS = [/\/api\/[^/]*\/?contact/, /\/api\/[^/]*\/?pay\b/, /\/api\/a2a\/claritypay/, /\/track(\.js)?\b/];
+const PARALLEL = Number(process.env.COPY_PARALLEL || 3);
 const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0.0.0 Safari/537.36";
 
 function shouldBlock(url) {
@@ -68,7 +69,8 @@ function shouldBlock(url) {
 function loadFunnels(dir = path.join(__dirname, "funnels")) {
   return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))
-    .filter((f) => f.enabled !== false && (!ONLY_FUNNEL || f.id === ONLY_FUNNEL));
+    .filter((f) => f.enabled !== false && (!ONLY_FUNNEL || f.id === ONLY_FUNNEL))
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 }
 
 async function fetchApis(funnel) {
@@ -307,7 +309,12 @@ async function main() {
   const baselines = readJson(BASELINE_FILE, {});
   const funnels = loadFunnels();
   const out = { updatedAt: now(), runUrl: RUN_URL, funnels: [] };
-  for (const f of funnels) out.funnels.push(await runFunnel(f, baselines));
+  // A few funnels at a time (each opens its own browser), so the run stays short as funnels are added.
+  const results = new Array(funnels.length);
+  let next = 0;
+  const worker = async () => { while (next < funnels.length) { const i = next++; results[i] = await runFunnel(funnels[i], baselines); } };
+  await Promise.all(Array.from({ length: Math.min(PARALLEL, funnels.length) }, worker));
+  out.funnels.push(...results);
   // Keep funnels that weren't checked this run (--funnel) on the page.
   for (const f of (prev && prev.funnels) || []) if (!out.funnels.some((x) => x.id === f.id)) out.funnels.push(f);
   out.summary = {

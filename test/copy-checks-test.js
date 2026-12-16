@@ -237,7 +237,7 @@ test("a wrong price and a missing tag show as bad cells", () => {
 console.log("copy monitor (end to end on fixtures)");
 
 function runMonitor(stateDir, extra = [], fixtures = path.join(__dirname, "fixtures")) {
-  return execFileSync(process.execPath, [path.join(ROOT, "copy-monitor.js"), "--state", stateDir, "--from-fixtures", fixtures, ...extra], { encoding: "utf8", env: { ...process.env, COPY_SLACK_WEBHOOK_URL: "" } });
+  return execFileSync(process.execPath, [path.join(ROOT, "copy-monitor.js"), "--state", stateDir, "--from-fixtures", fixtures, "--funnel", "ucl-dec26", ...extra], { encoding: "utf8", env: { ...process.env, COPY_SLACK_WEBHOOK_URL: "" } });
 }
 
 test("first run takes a baseline, a copy change turns amber, approval clears it", () => {
@@ -296,6 +296,25 @@ test("a page that won't load is red", () => {
   const out = runMonitor(fs.mkdtempSync(path.join(os.tmpdir(), "copy-state-")), [], fx);
   assert.match(out, /Terms: red/);
   assert.match(out, /Page didn't load/);
+});
+
+test("every funnel config is valid and its grid has no blank spot", () => {
+  const dir = path.join(ROOT, "funnels");
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json"));
+  assert.ok(files.length >= 9, "all active funnels are configured");
+  const { buildGrid } = require("../copy/grid");
+  for (const file of files) {
+    const f = JSON.parse(fs.readFileSync(path.join(dir, file), "utf8"));
+    assert.strictEqual(file, `${f.id}.json`, `${file}: id matches the file name`);
+    const ids = f.pages.map((p) => p.id);
+    assert.strictEqual(new Set(ids).size, ids.length, `${f.id}: page ids are unique`);
+    for (const p of f.pages) assert.match(p.url, /^https:\/\//, `${f.id}/${p.id}: https url`);
+    for (const x of [...(f.facts || []), ...(f.links || [])]) for (const pid of [...(x.pages || []), ...(x.required_on || [])]) assert.ok(ids.includes(pid), `${f.id}/${x.id}: page ${pid} exists`);
+    for (const re of [...(f.ignore_patterns || []), ...(f.links || []).map((l) => l.match), ...(f.banned || []).map((b) => b.pattern)]) new RegExp(re);
+    const rows = f.pages.map((p) => ({ id: p.id, label: p.label, url: p.url, problems: [], facts: {}, tracking: [] }));
+    const g = buildGrid(f, rows);
+    for (const grp of g.groups) { assert.ok(grp.rows.length, `${f.id}: no empty group (${grp.label})`); for (const r of grp.rows) for (const p of f.pages) assert.ok(r.cells[p.id], `${f.id}: ${r.label} has a cell for ${p.label}`); }
+  }
 });
 
 console.log(`\n${passed} copy tests passed${process.exitCode ? ", some FAILED" : ""}.`);

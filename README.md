@@ -96,10 +96,17 @@ tell the build team, and add an exclusion for that email in the W2 abandoned-car
 
 The same workflow also checks that each funnel's pages agree with each other and with the approved
 facts: prices, dates, the minimum term, seat limits and where the terms and buy links go. Funnels live
-in `funnels/<id>.json` (UCL Dec '26 is `funnels/ucl-dec26.json`). For now it runs only when started by hand
+in `funnels/<id>.json`, one file per funnel that gets traffic (picked from LP views in TUB Data,
+`web.v_lp_views_daily`, Dec 16 2026): UCL Dec '26, CalChat, A2A Spring '27 waitlist, Newsletter opt-in,
+AI Quick Start Lab, A2A Fall '26, Bootcamp 2026, AI Org Chart Masterclass and the Founder of the Future
+waitlist. `order` sets the order on the page. Only UCL has approved prices and dates so far; the others
+check page loads, tracking, links to the next step, banned copy and a copy baseline (the first run
+approves the live copy). Funnels run three at a time (`COPY_PARALLEL`). For now it runs only when started by hand
 (Actions → Checkout monitor → Run workflow, tick `copy`); the schedule is commented out in the workflow.
 
-The status page shows each funnel as a grid: the funnel's pages across the top, every check down the side
+The status page shows one line per funnel (status, page count, tallies and the first thing to look at);
+tap it to open the funnel's grid. "Open all" opens every funnel, and open funnels stay open when the page
+refreshes. Checkout payment forms are one more line at the bottom. Each funnel's grid has the funnel's pages across the top, every check down the side
 (prices and dates, links, tracking, copy). Every cell says one of: OK, Look (worth a look), Missing or
 Wrong (needs fixing), Not needed (that page doesn't carry the item by design), Optional (allowed but not
 there) or Not checked (the page didn't load). Hover a cell for the detail. A check covers the pages in its

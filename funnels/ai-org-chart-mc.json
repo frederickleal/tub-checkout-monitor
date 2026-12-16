@@ -1,0 +1,102 @@
+{
+  "_comment": "Checks with no approved prices or dates yet: page loads, tracking (SOP), links to the next step, banned copy and a copy baseline (first run approves the live copy). Add facts once Frederick and the copy owner confirm the values.",
+  "id": "ai-org-chart-mc",
+  "label": "AI Org Chart Masterclass",
+  "order": 8,
+  "copy_owner": "",
+  "enabled": true,
+  "pages": [
+    {
+      "id": "register",
+      "label": "Sign-up page",
+      "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026"
+    },
+    {
+      "id": "ads",
+      "label": "Ads sign-up page",
+      "url": "https://go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026"
+    },
+    {
+      "id": "replay",
+      "label": "Replay page",
+      "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026-replay-page"
+    }
+  ],
+  "ignore_patterns": [
+    "\\b\\d+d \\d+h \\d+m \\d+s\\b",
+    "Closes in\\s*",
+    "\\b\\d{1,2}\\s*(?:Days|Hours|Mins|Secs)\\b"
+  ],
+  "facts": [],
+  "links": [
+    {
+      "id": "a2a_link",
+      "label": "A2A link",
+      "match": "go\\.theuncommonbusiness\\.co/a2a-(fall-)?2026",
+      "allowed": [
+        "https://go.theuncommonbusiness.co/a2a-fall-2026",
+        "https://go.theuncommonbusiness.co/a2a-2026"
+      ],
+      "pages": [
+        "replay"
+      ],
+      "required_on": [
+        "replay"
+      ],
+      "not_needed": "Only the replay page sends people to A2A."
+    },
+    {
+      "id": "waitlist_link",
+      "label": "Waitlist link",
+      "match": "waitlist",
+      "allowed": [
+        "https://go.theuncommonbusiness.co/a2a-waitlist-form"
+      ],
+      "pages": [
+        "register",
+        "ads"
+      ],
+      "not_needed": "Only the sign-up pages link to the waitlist."
+    }
+  ],
+  "tracking": {
+    "tags": {
+      "meta_pixel": "all",
+      "ga4": "all",
+      "google_ads": "all",
+      "hotjar": "all",
+      "lp_tracker": [
+        "register",
+        "ads",
+        "replay"
+      ]
+    },
+    "not_needed": {
+      "lp_tracker": "The LP tracker only goes on landing pages (tracking SOP)."
+    }
+  },
+  "banned": [
+    {
+      "pattern": "lorem ipsum",
+      "why": "placeholder text"
+    },
+    {
+      "pattern": "\\bTODO\\b|\\bTBD\\b|\\bXXX\\b",
+      "why": "placeholder text",
+      "case_sensitive": true
+    },
+    {
+      "pattern": "\\{\\{[^}]*\\}\\}",
+      "why": "unfilled merge field"
+    },
+    {
+      "pattern": "\\$NaN|\\bNaN\\b|\\bundefined\\b|\\$null",
+      "why": "broken number on the page",
+      "case_sensitive": true
+    },
+    {
+      "pattern": "\\$\\s*/\\s*mo",
+      "why": "price with no number"
+    }
+  ]
+}

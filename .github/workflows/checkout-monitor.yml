@@ -44,7 +44,7 @@ jobs:
   check:
     # Pinned: ubuntu-latest is 26.04 now, which Playwright 1.56 can't install Chromium on.
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
       STATUS_PAGE_URL: ${{ vars.STATUS_PAGE_URL }}
