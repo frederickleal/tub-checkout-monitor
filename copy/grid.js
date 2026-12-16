@@ -86,7 +86,11 @@ function buildGrid(funnel, rows) {
   const changed = { id: "unchanged", label: "Same as approved copy", cells: {} };
   for (const r of rows) {
     const load = r.problems.find((p) => p.kind === "load");
-    loads.cells[r.id] = load ? { s: "bad", t: "Down", d: load.message } : { s: "ok", t: "Loads", d: "The page loaded." };
+    const redir = r.problems.find((p) => p.kind === "redirect");
+    loads.cells[r.id] = load ? { s: "bad", t: "Down", d: load.message }
+      : redir ? { s: "warn", t: "Sends away", d: redir.message }
+      : r.redirect ? { s: "ok", t: "Sends to next", d: `The page loaded, then sends people to ${r.redirect.replace(/^https?:\/\//, "")} after a few seconds, as expected. The checks read this page before it moves on.` }
+      : { s: "ok", t: "Loads", d: "The page loaded." };
     if (load) { banned.cells[r.id] = notChecked; changed.cells[r.id] = notChecked; continue; }
     const b = r.problems.filter((p) => p.kind === "banned");
     banned.cells[r.id] = b.length ? { s: "bad", t: `${b.length} found`, d: b.map((x) => x.message).join(" ") } : { s: "ok", t: "Clean", d: "No placeholder or banned copy." };

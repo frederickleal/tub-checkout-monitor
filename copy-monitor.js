@@ -86,17 +86,34 @@ async function fetchApis(funnel) {
 }
 
 // ------------------------------------------------------------------ page reading
+// Some closed-launch pages send people to another page on their own after a few seconds (e.g. the
+// A2A waitlist). Once the page has loaded, the monitor stops that and records where it was going,
+// so the copy and tags it checks are this page's own, read the same way every run.
+function holdRedirects(ctx, tab, startUrl) {
+  const state = { hold: false, to: "" };
+  const sameDoc = (u) => { try { const a = new URL(u), b = new URL(startUrl); return a.host === b.host && a.pathname.replace(/\/$/, "") === b.pathname.replace(/\/$/, ""); } catch { return false; } };
+  const check = (req) => state.hold && req.isNavigationRequest() && req.frame() === tab.mainFrame() && !sameDoc(req.url());
+  return { state, check, record: (req) => { if (!state.to) state.to = req.url().split(/[?#]/)[0]; } };
+}
+
 async function readPage(browser, page) {
   const ctx = await browser.newContext({ userAgent: UA, viewport: { width: 1280, height: 900 }, locale: "en-US", timezoneId: "America/Chicago" });
-  await ctx.route("**/*", (route) => (shouldBlock(route.request().url()) ? route.abort("blockedbyclient") : route.continue()));
   const tab = await ctx.newPage();
+  const hold = holdRedirects(ctx, tab, page.url);
+  await ctx.route("**/*", (route) => {
+    const req = route.request();
+    if (hold.check(req)) { hold.record(req); return route.abort("blockedbyclient"); }
+    return shouldBlock(req.url()) ? route.abort("blockedbyclient") : route.continue();
+  });
   try {
     const res = await tab.goto(page.url, { waitUntil: "domcontentloaded", timeout: 45000 });
     if (!res || res.status() >= 400) throw new Error(`HTTP ${res ? res.status() : "no response"}`);
+    hold.state.hold = true;
     if (page.wait_for) await tab.waitForSelector(page.wait_for, { state: "attached", timeout: 30000 });
     await tab.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await tab.waitForTimeout(1500);
-    return await tab.evaluate(extractInBrowser);
+    const content = await tab.evaluate(extractInBrowser);
+    return hold.state.to ? { ...content, redirect: hold.state.to } : content;
   } finally {
     await ctx.close();
   }
@@ -142,17 +159,20 @@ async function readTrackingPage(browser, funnel, page) {
   const ctx = await browser.newContext({ userAgent: UA, viewport: { width: 1280, height: 900 }, locale: "en-US", timezoneId: "America/Chicago" });
   const requests = [];
   const navigations = [];
+  const tab = await ctx.newPage();
+  const hold = holdRedirects(ctx, tab, page.url);
   await ctx.route("**/*", (route) => {
     const req = route.request();
+    if (hold.check(req)) { hold.record(req); return route.abort("blockedbyclient"); }
     // A hit can carry its ids in a POST body (Pixel, GA4 batches), so keep the start of it too.
     const body = req.method() !== "GET" ? T.bodyPairs((req.postData() || "").slice(0, 4000)).slice(0, 600) : "";
     requests.push(body ? `${req.url()} #post ${body}` : req.url());
     return T.trackingRoute(req.url(), req.resourceType(), req.method()) === "abort" ? route.abort("blockedbyclient") : route.continue();
   });
-  const tab = await ctx.newPage();
   try {
     const res = await tab.goto(useUtm ? withUtm(page.url, utm.params) : page.url, { waitUntil: "domcontentloaded", timeout: 45000 });
     if (!res || res.status() >= 400) throw new Error(`HTTP ${res ? res.status() : "no response"}`);
+    hold.state.hold = true;
     const raw = await res.text().catch(() => "");
     if (page.wait_for) await tab.waitForSelector(page.wait_for, { state: "attached", timeout: 30000 }).catch(() => {});
     await tab.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
@@ -168,6 +188,7 @@ async function readTrackingPage(browser, funnel, page) {
       const re = new RegExp(utm.match, "i");
       const carries = links.filter((h) => re.test(h)).some((h) => Object.entries(utm.params).every(([k, v]) => { try { return new URL(h).searchParams.get(k) === v; } catch { return false; } }));
       if (!carries) {
+        hold.state.hold = false;
         ctx.on("request", (r) => { if (r.isNavigationRequest() && re.test(r.url())) navigations.push(r.url()); });
         const handles = await tab.$$("a[href]");
         for (const h of handles) {
@@ -241,6 +262,11 @@ async function runFunnel(funnel, baselines) {
       row.status = "red";
       pages.push(row);
       continue;
+    }
+    if (content.redirect) {
+      row.redirect = content.redirect;
+      const expected = p.redirects_to && content.redirect.replace(/\/$/, "") === p.redirects_to.replace(/\/$/, "");
+      if (!expected) row.problems.push({ level: "amber", kind: "redirect", message: `The page sends people to ${content.redirect.replace(/^https?:\/\//, "")} on its own a few seconds after it loads.` });
     }
     const r = C.checkPage(funnel, resolved, p, content);
     row.problems.push(...r.problems);
