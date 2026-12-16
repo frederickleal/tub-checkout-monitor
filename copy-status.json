@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-16T19:40:02.314Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49886951362",
+  "updatedAt": "2026-12-16T22:52:32.665Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49925277469",
   "funnels": [
     {
       "id": "ucl-dec26",
@@ -13,7 +13,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-16T19:40:51.663Z",
+          "checkedAt": "2026-12-16T22:53:22.539Z",
           "problems": [
             {
               "level": "amber",
@@ -92,7 +92,7 @@
               "label": "Google Ads",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Ads loaded and sent 8 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
@@ -113,7 +113,7 @@
               "label": "UTM passthrough",
               "status": "ok",
               "text": "Kept",
-              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*14i6xfa*_ga*MTE4NDg1OTA2NC4xNzk3NDUwMDE3*_ga_JCL3ECYLJ5*czE3OTc0NTAwMTYkbzEkZzAkdDE3OTc0NTAwMTYkajYwJGwwJGgw"
+              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*805kqw*_ga*MTc2ODkwODIxOC4xNzk3NDYxNTY4*_ga_JCL3ECYLJ5*czE3OTc0NjE1NjckbzEkZzAkdDE3OTc0NjE1NjckajYwJGwwJGgw"
             }
           ],
           "diff": {
@@ -132,7 +132,7 @@
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-16T19:40:51.677Z",
+          "checkedAt": "2026-12-16T22:53:22.549Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -230,7 +230,7 @@
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-16T19:40:51.678Z",
+          "checkedAt": "2026-12-16T22:53:22.550Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -321,7 +321,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-16T19:40:51.679Z",
+          "checkedAt": "2026-12-16T22:53:22.551Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -810,7 +810,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Ads loaded and sent 8 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
@@ -888,7 +888,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Kept",
-                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*14i6xfa*_ga*MTE4NDg1OTA2NC4xNzk3NDUwMDE3*_ga_JCL3ECYLJ5*czE3OTc0NTAwMTYkbzEkZzAkdDE3OTc0NTAwMTYkajYwJGwwJGgw"
+                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*805kqw*_ga*MTc2ODkwODIxOC4xNzk3NDYxNTY4*_ga_JCL3ECYLJ5*czE3OTc0NjE1NjckbzEkZzAkdDE3OTc0NjE1NjckajYwJGwwJGgw"
                   },
                   "checkout": {
                     "s": "na",
@@ -1053,11 +1053,3382 @@
           "na": 26
         }
       }
+    },
+    {
+      "id": "calchat",
+      "label": "CalChat founding offer",
+      "copyOwner": "Nick Muscolino",
+      "status": "green",
+      "notes": [],
+      "pages": [
+        {
+          "id": "sales",
+          "label": "Sales page",
+          "url": "https://go.theuncommonbusiness.co/calchat",
+          "checkedAt": "2026-12-16T22:53:15.379Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:15.384Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "checkout",
+          "label": "Monthly checkout",
+          "url": "https://go.theuncommonbusiness.co/calchat-pay-monthly",
+          "checkedAt": "2026-12-16T22:53:15.384Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:15.385Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "terms",
+          "label": "Terms",
+          "url": "https://go.theuncommonbusiness.co/calchat-terms-of-service",
+          "checkedAt": "2026-12-16T22:53:15.385Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:15.387Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "welcome",
+          "label": "Welcome page",
+          "url": "https://go.theuncommonbusiness.co/calchat-welcome",
+          "checkedAt": "2026-12-16T22:53:15.387Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:15.388Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        }
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "sales",
+            "label": "Sales page",
+            "url": "https://go.theuncommonbusiness.co/calchat"
+          },
+          {
+            "id": "checkout",
+            "label": "Monthly checkout",
+            "url": "https://go.theuncommonbusiness.co/calchat-pay-monthly"
+          },
+          {
+            "id": "terms",
+            "label": "Terms",
+            "url": "https://go.theuncommonbusiness.co/calchat-terms-of-service"
+          },
+          {
+            "id": "welcome",
+            "label": "Welcome page",
+            "url": "https://go.theuncommonbusiness.co/calchat-welcome"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Links",
+            "rows": [
+              {
+                "id": "buy_link",
+                "label": "Buy button",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Buy button goes to the approved page."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page has a buy button."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page has a buy button."
+                  },
+                  "welcome": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page has a buy button."
+                  }
+                }
+              },
+              {
+                "id": "terms_link",
+                "label": "Terms link",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Terms link goes to the approved page."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Terms link goes to the approved page."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "This is the terms page itself."
+                  },
+                  "welcome": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The welcome page comes after purchase."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "welcome": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  },
+                  "welcome": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "welcome": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "welcome": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "welcome": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "welcome": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "welcome": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "welcome": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 32,
+          "warn": 0,
+          "bad": 0,
+          "none": 0,
+          "na": 8
+        }
+      }
+    },
+    {
+      "id": "a2a-waitlist",
+      "label": "A2A Spring '27 waitlist",
+      "copyOwner": "",
+      "status": "amber",
+      "notes": [],
+      "pages": [
+        {
+          "id": "form",
+          "label": "Waitlist form",
+          "url": "https://go.theuncommonbusiness.co/a2a-waitlist-form",
+          "checkedAt": "2026-12-16T22:53:07.545Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:07.550Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "confirm",
+          "label": "Confirmation",
+          "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553",
+          "checkedAt": "2026-12-16T22:53:07.550Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553?wl_src=a2a-waitlist | go.theuncommonbusiness.co/ai-quick-start-lab-evergreen?wl_src=a2a-waitlist"
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "warn",
+              "text": "Fires 2×",
+              "detail": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553?wl_src=a2a-waitlist | go.theuncommonbusiness.co/ai-quick-start-lab-evergreen?wl_src=a2a-waitlist"
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 16 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 6 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:07.553Z",
+          "approvedBy": "first run (auto)",
+          "status": "amber"
+        },
+        {
+          "id": "confirm2",
+          "label": "Confirmation (2nd page)",
+          "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation",
+          "checkedAt": "2026-12-16T22:53:07.553Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:07.554Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        }
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "form",
+            "label": "Waitlist form",
+            "url": "https://go.theuncommonbusiness.co/a2a-waitlist-form"
+          },
+          {
+            "id": "confirm",
+            "label": "Confirmation",
+            "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553"
+          },
+          {
+            "id": "confirm2",
+            "label": "Confirmation (2nd page)",
+            "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "warn",
+                    "t": "Fires 2×",
+                    "d": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553?wl_src=a2a-waitlist | go.theuncommonbusiness.co/ai-quick-start-lab-evergreen?wl_src=a2a-waitlist"
+                  },
+                  "confirm2": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm2": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 16 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm2": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm2": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "confirm": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "confirm2": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "confirm2": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "confirm2": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "confirm2": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 21,
+          "warn": 1,
+          "bad": 0,
+          "none": 0,
+          "na": 2
+        }
+      }
+    },
+    {
+      "id": "newsletter",
+      "label": "Newsletter opt-in",
+      "copyOwner": "",
+      "status": "green",
+      "notes": [],
+      "pages": [
+        {
+          "id": "optin",
+          "label": "Opt-in page",
+          "url": "https://optin.theuncommonbusiness.co/newsletter-page",
+          "checkedAt": "2026-12-16T22:53:33.996Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:34.000Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "ty",
+          "label": "Thank-you page",
+          "url": "https://optin.theuncommonbusiness.co/newsletter-ty",
+          "checkedAt": "2026-12-16T22:53:34.000Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 18 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:53:34.001Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        }
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "optin",
+            "label": "Opt-in page",
+            "url": "https://optin.theuncommonbusiness.co/newsletter-page"
+          },
+          {
+            "id": "ty",
+            "label": "Thank-you page",
+            "url": "https://optin.theuncommonbusiness.co/newsletter-ty"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "optin": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "ty": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "optin": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+                  },
+                  "ty": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "optin": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "ty": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 18 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "optin": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "ty": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "optin": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "ty": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "optin": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "ty": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "optin": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "ty": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "optin": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "ty": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 15,
+          "warn": 0,
+          "bad": 0,
+          "none": 0,
+          "na": 1
+        }
+      }
+    },
+    {
+      "id": "ai-quick-start-lab",
+      "label": "AI Quick Start Lab",
+      "copyOwner": "",
+      "status": "green",
+      "notes": [],
+      "pages": [
+        {
+          "id": "sales",
+          "label": "Sales page",
+          "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab",
+          "checkedAt": "2026-12-16T22:54:19.581Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:19.584Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "evergreen",
+          "label": "Evergreen sales page",
+          "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-evergreen",
+          "checkedAt": "2026-12-16T22:54:19.584Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:19.586Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "checkout",
+          "label": "Checkout (pay in full)",
+          "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout",
+          "checkedAt": "2026-12-16T22:54:19.586Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:19.587Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "checkout3",
+          "label": "Checkout (3 payments)",
+          "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout-3pay",
+          "checkedAt": "2026-12-16T22:54:19.587Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:19.588Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "terms",
+          "label": "Terms",
+          "url": "https://go.theuncommonbusiness.co/quickstart-lab-terms",
+          "checkedAt": "2026-12-16T22:54:19.588Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:19.589Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "thanks",
+          "label": "Thank-you page",
+          "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-thank-you",
+          "checkedAt": "2026-12-16T22:54:19.589Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:19.590Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        }
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "sales",
+            "label": "Sales page",
+            "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab"
+          },
+          {
+            "id": "evergreen",
+            "label": "Evergreen sales page",
+            "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-evergreen"
+          },
+          {
+            "id": "checkout",
+            "label": "Checkout (pay in full)",
+            "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout"
+          },
+          {
+            "id": "checkout3",
+            "label": "Checkout (3 payments)",
+            "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout-3pay"
+          },
+          {
+            "id": "terms",
+            "label": "Terms",
+            "url": "https://go.theuncommonbusiness.co/quickstart-lab-terms"
+          },
+          {
+            "id": "thanks",
+            "label": "Thank-you page",
+            "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-thank-you"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Links",
+            "rows": [
+              {
+                "id": "buy_link",
+                "label": "Buy buttons",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Buy buttons goes to the approved page."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Buy buttons goes to the approved page."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales pages have buy buttons."
+                  },
+                  "checkout3": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales pages have buy buttons."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales pages have buy buttons."
+                  },
+                  "thanks": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales pages have buy buttons."
+                  }
+                }
+              },
+              {
+                "id": "terms_link",
+                "label": "Terms link",
+                "cells": {
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Terms link goes to the approved page."
+                  },
+                  "checkout3": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Terms link goes to the approved page."
+                  },
+                  "sales": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The terms link sits on the checkouts."
+                  },
+                  "evergreen": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The terms link sits on the checkouts."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "This is the terms page itself."
+                  },
+                  "thanks": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The thank-you page comes after purchase."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout3": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "thanks": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout3": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "thanks": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout3": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "thanks": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout3": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "thanks": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "checkout3": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "thanks": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "checkout3": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "thanks": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "checkout3": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "thanks": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "evergreen": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "checkout": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "checkout3": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "thanks": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 48,
+          "warn": 0,
+          "bad": 0,
+          "none": 0,
+          "na": 12
+        }
+      }
+    },
+    {
+      "id": "a2a-fall26",
+      "label": "A2A Fall '26 (enrollment closed)",
+      "copyOwner": "",
+      "status": "red",
+      "notes": [],
+      "pages": [
+        {
+          "id": "sales",
+          "label": "Sales page",
+          "url": "https://go.theuncommonbusiness.co/a2a-fall-2026",
+          "checkedAt": "2026-12-16T22:54:12.213Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/a2a-fall-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "warn",
+              "text": "Fires 2×",
+              "detail": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/a2a-fall-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:12.218Z",
+          "approvedBy": "first run (auto)",
+          "status": "amber"
+        },
+        {
+          "id": "terms",
+          "label": "Terms",
+          "url": "https://go.theuncommonbusiness.co/a2a-fall26-terms",
+          "checkedAt": "2026-12-16T22:54:12.219Z",
+          "problems": [
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "hotjar",
+              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:12.221Z",
+          "approvedBy": "first run (auto)",
+          "status": "red"
+        },
+        {
+          "id": "confirm",
+          "label": "Confirmation",
+          "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-confirmation",
+          "checkedAt": "2026-12-16T22:54:12.221Z",
+          "problems": [
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "hotjar",
+              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:12.222Z",
+          "approvedBy": "first run (auto)",
+          "status": "red"
+        }
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "sales",
+            "label": "Sales page",
+            "url": "https://go.theuncommonbusiness.co/a2a-fall-2026"
+          },
+          {
+            "id": "terms",
+            "label": "Terms",
+            "url": "https://go.theuncommonbusiness.co/a2a-fall26-terms"
+          },
+          {
+            "id": "confirm",
+            "label": "Confirmation",
+            "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-confirmation"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Links",
+            "rows": [
+              {
+                "id": "waitlist_link",
+                "label": "Waitlist link",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Waitlist link goes to the approved page."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page sends people to the waitlist."
+                  },
+                  "confirm": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page sends people to the waitlist."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "sales": {
+                    "s": "warn",
+                    "t": "Fires 2×",
+                    "d": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/a2a-fall-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "terms": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Hotjar (Contentsquare) isn't on this page."
+                  },
+                  "confirm": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Hotjar (Contentsquare) isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "confirm": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "terms": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 20,
+          "warn": 1,
+          "bad": 2,
+          "none": 0,
+          "na": 4
+        }
+      }
+    },
+    {
+      "id": "bootcamp-2026",
+      "label": "AI Employee Bootcamp 2026",
+      "copyOwner": "",
+      "status": "red",
+      "notes": [],
+      "pages": [
+        {
+          "id": "sales",
+          "label": "Sales page",
+          "url": "https://go.theuncommonbusiness.co/bootcamp-2026",
+          "checkedAt": "2026-12-16T22:54:24.802Z",
+          "problems": [],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:24.809Z",
+          "approvedBy": "first run (auto)",
+          "status": "green"
+        },
+        {
+          "id": "ads",
+          "label": "Ads sales page",
+          "url": "https://go.theuncommonbusiness.co/ads-bootcamp-2026",
+          "checkedAt": "2026-12-16T22:54:24.809Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ads-bootcamp-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+            },
+            {
+              "level": "red",
+              "kind": "link",
+              "fact": "buy_link",
+              "message": "Ticket buttons goes to https://go.theuncommonbusiness.co/ads-platinum-admission-2026, approved https://go.theuncommonbusiness.co/general-admission-2026 or https://go.theuncommonbusiness.co/vip-admission-2026 or https://go.theuncommonbusiness.co/platinum-admission-2026."
+            },
+            {
+              "level": "red",
+              "kind": "link",
+              "fact": "buy_link",
+              "message": "Ticket buttons goes to https://go.theuncommonbusiness.co/ads-vip-admission-2026, approved https://go.theuncommonbusiness.co/general-admission-2026 or https://go.theuncommonbusiness.co/vip-admission-2026 or https://go.theuncommonbusiness.co/platinum-admission-2026."
+            },
+            {
+              "level": "red",
+              "kind": "link",
+              "fact": "buy_link",
+              "message": "Ticket buttons goes to https://go.theuncommonbusiness.co/ads-general-admission-2026, approved https://go.theuncommonbusiness.co/general-admission-2026 or https://go.theuncommonbusiness.co/vip-admission-2026 or https://go.theuncommonbusiness.co/platinum-admission-2026."
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "warn",
+              "text": "Fires 2×",
+              "detail": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ads-bootcamp-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:24.816Z",
+          "approvedBy": "first run (auto)",
+          "status": "red"
+        },
+        {
+          "id": "confirm",
+          "label": "Confirmation",
+          "url": "https://go.theuncommonbusiness.co/bootcamp-2026-confirmation",
+          "checkedAt": "2026-12-16T22:54:24.816Z",
+          "problems": [
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel isn't on this page."
+            },
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "ga4",
+              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page."
+            },
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "google_ads",
+              "message": "Google Ads: Google Ads isn't on this page."
+            },
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "hotjar",
+              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Meta Pixel isn't on this page."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Google Analytics (GA4) isn't on this page."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Google Ads isn't on this page."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:24.818Z",
+          "approvedBy": "first run (auto)",
+          "status": "red"
+        }
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "sales",
+            "label": "Sales page",
+            "url": "https://go.theuncommonbusiness.co/bootcamp-2026"
+          },
+          {
+            "id": "ads",
+            "label": "Ads sales page",
+            "url": "https://go.theuncommonbusiness.co/ads-bootcamp-2026"
+          },
+          {
+            "id": "confirm",
+            "label": "Confirmation",
+            "url": "https://go.theuncommonbusiness.co/bootcamp-2026-confirmation"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Links",
+            "rows": [
+              {
+                "id": "buy_link",
+                "label": "Ticket buttons",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Ticket buttons goes to the approved page."
+                  },
+                  "ads": {
+                    "s": "bad",
+                    "t": "Wrong",
+                    "d": "Ticket buttons goes to https://go.theuncommonbusiness.co/ads-platinum-admission-2026, approved https://go.theuncommonbusiness.co/general-admission-2026 or https://go.theuncommonbusiness.co/vip-admission-2026 or https://go.theuncommonbusiness.co/platinum-admission-2026."
+                  },
+                  "confirm": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales pages sell tickets."
+                  }
+                }
+              },
+              {
+                "id": "waitlist_link",
+                "label": "Waitlist link",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Waitlist link goes to the approved page."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Waitlist link goes to the approved page."
+                  },
+                  "confirm": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales pages link to the waitlist."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "ads": {
+                    "s": "warn",
+                    "t": "Fires 2×",
+                    "d": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ads-bootcamp-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+                  },
+                  "confirm": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Meta Pixel isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Google Analytics (GA4) isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Google Ads isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Hotjar (Contentsquare) isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "confirm": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "sales": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 21,
+          "warn": 1,
+          "bad": 5,
+          "none": 0,
+          "na": 3
+        }
+      }
+    },
+    {
+      "id": "ai-org-chart-mc",
+      "label": "AI Org Chart Masterclass",
+      "copyOwner": "",
+      "status": "red",
+      "notes": [],
+      "pages": [
+        {
+          "id": "register",
+          "label": "Sign-up page",
+          "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026",
+          "checkedAt": "2026-12-16T22:54:44.366Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ai-org-chart-masterclass-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "warn",
+              "text": "Fires 2×",
+              "detail": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ai-org-chart-masterclass-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 7 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:44.371Z",
+          "approvedBy": "first run (auto)",
+          "status": "amber"
+        },
+        {
+          "id": "ads",
+          "label": "Ads sign-up page",
+          "url": "https://go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026",
+          "checkedAt": "2026-12-16T22:54:44.371Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "tracking",
+              "fact": "meta_pixel",
+              "message": "Meta Pixel: Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "warn",
+              "text": "Fires 2×",
+              "detail": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 7 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:44.374Z",
+          "approvedBy": "first run (auto)",
+          "status": "amber"
+        },
+        {
+          "id": "replay",
+          "label": "Replay page",
+          "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026-replay-page",
+          "checkedAt": "2026-12-16T22:54:44.374Z",
+          "problems": [
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "ga4",
+              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page."
+            },
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "google_ads",
+              "message": "Google Ads: Google Ads isn't on this page."
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Google Analytics (GA4) isn't on this page."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Google Ads isn't on this page."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:44.376Z",
+          "approvedBy": "first run (auto)",
+          "status": "red"
+        }
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "register",
+            "label": "Sign-up page",
+            "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026"
+          },
+          {
+            "id": "ads",
+            "label": "Ads sign-up page",
+            "url": "https://go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026"
+          },
+          {
+            "id": "replay",
+            "label": "Replay page",
+            "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026-replay-page"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Links",
+            "rows": [
+              {
+                "id": "a2a_link",
+                "label": "A2A link",
+                "cells": {
+                  "replay": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "A2A link goes to the approved page."
+                  },
+                  "register": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the replay page sends people to A2A."
+                  },
+                  "ads": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the replay page sends people to A2A."
+                  }
+                }
+              },
+              {
+                "id": "waitlist_link",
+                "label": "Waitlist link",
+                "cells": {
+                  "register": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Waitlist link goes to the approved page."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Right",
+                    "d": "Waitlist link goes to the approved page."
+                  },
+                  "replay": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sign-up pages link to the waitlist."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "register": {
+                    "s": "warn",
+                    "t": "Fires 2×",
+                    "d": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ai-org-chart-masterclass-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+                  },
+                  "ads": {
+                    "s": "warn",
+                    "t": "Fires 2×",
+                    "d": "Meta Pixel sent 2 PageView hits on one load, so it's probably installed twice (GTM and hardcoded). Pages: go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026 | go.theuncommonbusiness.co/a2a-waitlist-form"
+                  },
+                  "replay": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "register": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                  },
+                  "replay": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Google Analytics (GA4) isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "register": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "replay": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Google Ads isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "register": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 7 hits (blocked by the monitor before leaving)."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 7 hits (blocked by the monitor before leaving)."
+                  },
+                  "replay": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "register": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "replay": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "register": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "replay": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "register": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "replay": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "register": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "ads": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "replay": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 23,
+          "warn": 2,
+          "bad": 2,
+          "none": 0,
+          "na": 3
+        }
+      }
+    },
+    {
+      "id": "fotf-waitlist",
+      "label": "Founder of the Future waitlist",
+      "copyOwner": "",
+      "status": "red",
+      "notes": [],
+      "pages": [
+        {
+          "id": "form",
+          "label": "Waitlist form",
+          "url": "https://go.theuncommonbusiness.co/fotf-waitlist",
+          "checkedAt": "2026-12-16T22:54:49.348Z",
+          "problems": [
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "ga4",
+              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page."
+            },
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "hotjar",
+              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Google Analytics (GA4) isn't on this page."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Hotjar (Contentsquare) isn't on this page."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:49.350Z",
+          "approvedBy": "first run (auto)",
+          "status": "red"
+        },
+        {
+          "id": "confirm",
+          "label": "Confirmation",
+          "url": "https://go.theuncommonbusiness.co/fotf-waitlist-confirmation",
+          "checkedAt": "2026-12-16T22:54:49.350Z",
+          "problems": [
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "ga4",
+              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page."
+            },
+            {
+              "level": "red",
+              "kind": "tracking",
+              "fact": "hotjar",
+              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Google Analytics (GA4) isn't on this page."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "bad",
+              "text": "Missing",
+              "detail": "Hotjar (Contentsquare) isn't on this page."
+            }
+          ],
+          "baseline": "taken",
+          "approvedAt": "2026-12-16T22:54:49.351Z",
+          "approvedBy": "first run (auto)",
+          "status": "red"
+        }
+      ],
+      "grid": {
+        "pages": [
+          {
+            "id": "form",
+            "label": "Waitlist form",
+            "url": "https://go.theuncommonbusiness.co/fotf-waitlist"
+          },
+          {
+            "id": "confirm",
+            "label": "Confirmation",
+            "url": "https://go.theuncommonbusiness.co/fotf-waitlist-confirmation"
+          }
+        ],
+        "groups": [
+          {
+            "label": "Tracking",
+            "rows": [
+              {
+                "id": "meta_pixel",
+                "label": "Meta Pixel",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "ga4",
+                "label": "Google Analytics (GA4)",
+                "cells": {
+                  "form": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Google Analytics (GA4) isn't on this page."
+                  },
+                  "confirm": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Google Analytics (GA4) isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "google_ads",
+                "label": "Google Ads",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  }
+                }
+              },
+              {
+                "id": "hotjar",
+                "label": "Hotjar (Contentsquare)",
+                "cells": {
+                  "form": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Hotjar (Contentsquare) isn't on this page."
+                  },
+                  "confirm": {
+                    "s": "bad",
+                    "t": "Missing",
+                    "d": "Hotjar (Contentsquare) isn't on this page."
+                  }
+                }
+              },
+              {
+                "id": "lp_tracker",
+                "label": "TUB LP tracker",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "TUB LP tracker script loaded."
+                  },
+                  "confirm": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "label": "Copy",
+            "rows": [
+              {
+                "id": "loads",
+                "label": "Page loads",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Loads",
+                    "d": "The page loaded."
+                  }
+                }
+              },
+              {
+                "id": "banned",
+                "label": "No banned or placeholder copy",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Clean",
+                    "d": "No placeholder or banned copy."
+                  }
+                }
+              },
+              {
+                "id": "unchanged",
+                "label": "Same as approved copy",
+                "cells": {
+                  "form": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  },
+                  "confirm": {
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "ok": 11,
+          "warn": 0,
+          "bad": 4,
+          "none": 0,
+          "na": 1
+        }
+      }
     }
   ],
   "summary": {
-    "pages": 4,
-    "red": 0,
-    "amber": 1
+    "pages": 30,
+    "red": 7,
+    "amber": 5
   }
 }
