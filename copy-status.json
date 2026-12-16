@@ -1,20 +1,26 @@
 {
-  "updatedAt": "2026-12-14T19:56:58.973Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49378638072",
+  "updatedAt": "2026-12-16T19:40:02.314Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/49886951362",
   "funnels": [
     {
       "id": "ucl-dec26",
       "label": "UCL Dec '26",
       "copyOwner": "Nick Muscolino",
-      "status": "green",
+      "status": "amber",
       "notes": [],
       "pages": [
         {
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-14T19:57:49.736Z",
-          "problems": [],
+          "checkedAt": "2026-12-16T19:40:51.663Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "changed",
+              "message": "Copy changed since it was approved on 2026-12-14: 1 line added, 0 removed."
+            }
+          ],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -107,18 +113,26 @@
               "label": "UTM passthrough",
               "status": "ok",
               "text": "Kept",
-              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*8ooo63*_ga*MTgyOTk3MDYzNy4xNzk3Mjc4MjM0*_ga_JCL3ECYLJ5*czE3OTcyNzgyMzMkbzEkZzAkdDE3OTcyNzgyMzMkajYwJGwwJGgw"
+              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*14i6xfa*_ga*MTE4NDg1OTA2NC4xNzk3NDUwMDE3*_ga_JCL3ECYLJ5*czE3OTc0NTAwMTYkbzEkZzAkdDE3OTc0NTAwMTYkajYwJGwwJGgw"
             }
           ],
+          "diff": {
+            "added": [
+              "Anyone who prefers replays and just wants to stay current on their own time. CalChat is the right fit for you →"
+            ],
+            "removed": [],
+            "addedCount": 1,
+            "removedCount": 0
+          },
           "approvedAt": "2026-12-14T15:28:56.557Z",
           "approvedBy": "first run (auto)",
-          "status": "green"
+          "status": "amber"
         },
         {
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-14T19:57:49.746Z",
+          "checkedAt": "2026-12-16T19:40:51.677Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -216,7 +230,7 @@
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-14T19:57:49.747Z",
+          "checkedAt": "2026-12-16T19:40:51.678Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -307,7 +321,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-14T19:57:49.749Z",
+          "checkedAt": "2026-12-16T19:40:51.679Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -506,6 +520,16 @@
                     "s": "ok",
                     "t": "Dec 17",
                     "d": "Cart close date: Dec 17 (2× on the page)."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Cart close date isn't part of the Alumni checkout page, so it isn't checked there."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Cart close date isn't part of the Terms page, so it isn't checked there."
                   }
                 }
               },
@@ -522,6 +546,16 @@
                     "s": "ok",
                     "t": "Dec 8 to 17",
                     "d": "Activation-waiver window: Dec 8 to 17 (1× on the page)."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Activation-waiver window isn't part of the Checkout page, so it isn't checked there."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Activation-waiver window isn't part of the Alumni checkout page, so it isn't checked there."
                   }
                 }
               },
@@ -564,6 +598,16 @@
                     "s": "ok",
                     "t": "5",
                     "d": "Seats bookable on the checkout: 5 (1× on the page)."
+                  },
+                  "sales": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the checkouts have a seat picker."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the checkouts have a seat picker."
                   }
                 }
               },
@@ -585,6 +629,11 @@
                     "s": "ok",
                     "t": "Dec 1, 2026",
                     "d": "Terms effective date: Dec 1, 2026 (1× on the page)."
+                  },
+                  "sales": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Terms effective date isn't part of the Sales page page, so it isn't checked there."
                   }
                 }
               },
@@ -596,6 +645,21 @@
                     "s": "ok",
                     "t": "Jun 2027",
                     "d": "Next enrollment opens: Jun 2027 (2× on the page)."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page says when enrollment opens again."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page says when enrollment opens again."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page says when enrollment opens again."
                   }
                 }
               },
@@ -612,6 +676,16 @@
                     "s": "ok",
                     "t": "$7,994",
                     "d": "Due today (no seats): $7,994 (1× on the page)."
+                  },
+                  "sales": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the checkouts show what is charged today."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the checkouts show what is charged today."
                   }
                 }
               }
@@ -638,6 +712,11 @@
                     "s": "ok",
                     "t": "Right",
                     "d": "Terms link goes to the approved page."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "This is the terms page itself."
                   }
                 }
               },
@@ -649,6 +728,21 @@
                     "s": "ok",
                     "t": "Right",
                     "d": "Buy button target goes to the approved page."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page has a buy button."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page has a buy button."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page has a buy button."
                   }
                 }
               }
@@ -769,6 +863,21 @@
                     "s": "ok",
                     "t": "Loads",
                     "d": "TUB LP tracker script loaded."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
                   }
                 }
               },
@@ -779,7 +888,22 @@
                   "sales": {
                     "s": "ok",
                     "t": "Kept",
-                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*8ooo63*_ga*MTgyOTk3MDYzNy4xNzk3Mjc4MjM0*_ga_JCL3ECYLJ5*czE3OTcyNzgyMzMkbzEkZzAkdDE3OTcyNzgyMzMkajYwJGwwJGgw"
+                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*14i6xfa*_ga*MTE4NDg1OTA2NC4xNzk3NDUwMDE3*_ga_JCL3ECYLJ5*czE3OTc0NTAwMTYkbzEkZzAkdDE3OTc0NTAwMTYkajYwJGwwJGgw"
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page sends people to checkout, so only it has UTMs to carry."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page sends people to checkout, so only it has UTMs to carry."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the sales page sends people to checkout, so only it has UTMs to carry."
                   }
                 }
               }
@@ -827,6 +951,16 @@
                     "s": "ok",
                     "t": "Same",
                     "d": "Seat picker copy reads the same as on the other pages."
+                  },
+                  "sales": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the two checkouts have this block."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the two checkouts have this block."
                   }
                 }
               },
@@ -843,6 +977,16 @@
                     "s": "ok",
                     "t": "Same",
                     "d": "Terms line under the pay button reads the same as on the other pages."
+                  },
+                  "sales": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the two checkouts have this block."
+                  },
+                  "terms": {
+                    "s": "na",
+                    "t": "Not needed",
+                    "d": "Only the two checkouts have this block."
                   }
                 }
               },
@@ -877,9 +1021,9 @@
                 "label": "Same as approved copy",
                 "cells": {
                   "sales": {
-                    "s": "ok",
-                    "t": "Same",
-                    "d": "Matches the copy approved 2026-12-14 (first run (auto))."
+                    "s": "warn",
+                    "t": "Changed",
+                    "d": "Copy changed since it was approved on 2026-12-14: 1 line added, 0 removed."
                   },
                   "checkout": {
                     "s": "ok",
@@ -902,10 +1046,11 @@
           }
         ],
         "counts": {
-          "ok": 66,
-          "warn": 0,
+          "ok": 65,
+          "warn": 1,
           "bad": 0,
-          "none": 0
+          "none": 0,
+          "na": 26
         }
       }
     }
@@ -913,6 +1058,6 @@
   "summary": {
     "pages": 4,
     "red": 0,
-    "amber": 0
+    "amber": 1
   }
 }

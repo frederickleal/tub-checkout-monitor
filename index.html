@@ -4,55 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Funnel Monitor</title>
+<title>Funnel Monitor · The Uncommon Business</title>
 <meta name="description" content="TUB funnels at a glance: prices, dates, links, tracking and copy on every page, plus whether each checkout's payment form renders.">
+<link rel="icon" type="image/png" href="./brand/tub-monogram.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <style>
+  /* TUB brand (2026): Evergreen, Deep Forest and Stone carry the page; Sage and Highlight are accents.
+     Status colors keep their meaning: green = OK, Highlight = worth a look, red = wrong. */
   :root {
-    --ground: #F5F7F2;
+    --evergreen: #23392F; --forest: #192520; --stone: #FDFFF2; --sage: #9EAF9F; --highlight: #F0FE91;
+    --ground: var(--stone);
     --surface: #FFFFFF;
-    --ink: #17352B;
-    --ink-2: #3E554B;
-    --muted: #6B7C73;
-    --line: #DCE3DC;
-    --line-strong: #B9C6BC;
-    --accent: #17352B;
-    --accent-soft: #E6F5A0;
-    --good: #1E7A46;      --good-bg: #E6F4EA;
-    --warn: #A8650F;      --warn-bg: #FBF0DA;
-    --crit: #B42318;      --crit-bg: #FCE8E6;
-    --none: #C9D2CB;
-    --bar: #3F7F63;
-    --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --ink: var(--evergreen);
+    --ink-2: var(--forest);
+    --muted: #5E6E64;
+    --line: #E4EADF;
+    --line-strong: var(--sage);
+    --band: var(--evergreen); --band-ink: var(--stone);
+    --good: #2B5D40;      --good-bg: #E3EFDB;
+    --warn: var(--forest); --warn-bg: var(--highlight);
+    --crit: #9A2E1E;      --crit-bg: #F7E2DB;
+    --na: #6E7D73;        --na-bg: #EEF1E8;
+    --none: #C9D3C8;
+    --bar: var(--evergreen);
+    --serif: "Season Mix", Georgia, "Times New Roman", serif;
+    --sans: Inter, -apple-system, "Segoe UI", system-ui, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --ground: #101715; --surface: #171F1C; --ink: #E7EFE9; --ink-2: #C3D0C8; --muted: #8FA097;
-      --line: #263029; --line-strong: #3A4841; --accent: #CFE68A; --accent-soft: #2B3A1F;
-      --good: #4FBF7A; --good-bg: #16302A; --warn: #E0A54A; --warn-bg: #33291A; --crit: #F0705F; --crit-bg: #3A1F1C;
-      --none: #3A4841; --bar: #5FA987;
+      --ground: #192520; --surface: #1F3028; --ink: #FDFFF2; --ink-2: #E4EADF; --muted: #A9B8AA;
+      --line: #2C4137; --line-strong: #4F6558; --band: #23392F;
+      --good: #B9DDB0; --good-bg: #26442F; --warn: #192520; --warn-bg: #F0FE91; --crit: #F3A08F; --crit-bg: #4A2520;
+      --na: #A9B8AA; --na-bg: #243830; --none: #3E5348; --bar: #9EAF9F;
     }
   }
   :root[data-theme="dark"] {
-    --ground: #101715; --surface: #171F1C; --ink: #E7EFE9; --ink-2: #C3D0C8; --muted: #8FA097;
-    --line: #263029; --line-strong: #3A4841; --accent: #CFE68A; --accent-soft: #2B3A1F;
-    --good: #4FBF7A; --good-bg: #16302A; --warn: #E0A54A; --warn-bg: #33291A; --crit: #F0705F; --crit-bg: #3A1F1C;
-    --none: #3A4841; --bar: #5FA987;
+    --ground: #192520; --surface: #1F3028; --ink: #FDFFF2; --ink-2: #E4EADF; --muted: #A9B8AA;
+    --line: #2C4137; --line-strong: #4F6558; --band: #23392F;
+    --good: #B9DDB0; --good-bg: #26442F; --warn: #192520; --warn-bg: #F0FE91; --crit: #F3A08F; --crit-bg: #4A2520;
+    --na: #A9B8AA; --na-bg: #243830; --none: #3E5348; --bar: #9EAF9F;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink); font: 15px/1.5 var(--sans); }
-  .wrap { max-width: 1100px; margin: 0 auto; padding-block: 28px 56px; padding-inline: 20px; }
-  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 20px; }
-  h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 4px; text-wrap: balance; }
-  .sub { color: var(--muted); font-size: 14px; margin: 0; }
-  .sub b { color: var(--ink-2); font-weight: 500; }
+  body { margin: 0; background: var(--ground); color: var(--ink-2); font: 400 15px/1.6 var(--sans); }
+  .band { background: var(--band); color: var(--band-ink); }
+  .band-in { max-width: 1100px; margin: 0 auto; padding: 22px 20px 26px; }
+  .band .logo { display: block; height: 22px; width: auto; margin-bottom: 22px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-block: 26px 56px; padding-inline: 20px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; }
+  h1 { font: 500 34px/1.15 var(--serif); letter-spacing: -0.015em; margin: 0 0 6px; text-wrap: balance; color: var(--band-ink); }
+  h1 em { font-style: italic; color: var(--highlight); }
+  .sub { color: rgba(253, 255, 242, .78); font-size: 14px; font-weight: 300; margin: 0; }
+  .sub b { color: var(--band-ink); font-weight: 500; }
+  .sub a { color: var(--highlight); }
   .verdict { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; font-weight: 600; font-size: 15px; border: 1px solid transparent; }
   .verdict .dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
-  .verdict.ok   { color: var(--good); background: var(--good-bg); }
-  .verdict.warn { color: var(--warn); background: var(--warn-bg); }
-  .verdict.crit { color: var(--crit); background: var(--crit-bg); }
+  .verdict.ok   { color: var(--forest); background: var(--highlight); }
+  .verdict.warn { color: var(--forest); background: var(--highlight); }
+  .verdict.crit { color: #FFFFFF; background: #9A2E1E; }
   .verdict.crit .dot { animation: pulse 1.4s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) { .verdict.crit .dot { animation: none; } }
@@ -68,9 +78,9 @@
   .kpi.good .val { color: var(--good); } .kpi.warn .val { color: var(--warn); } .kpi.crit .val { color: var(--crit); }
 
   .group { margin-top: 26px; }
-  .group h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
+  .group h2 { font-family: var(--sans); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
   .group h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-  .tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+  .tablewrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 8px rgba(35, 57, 47, .08); }
   table { width: 100%; border-collapse: collapse; min-width: 1040px; }
   th, td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
   tr:first-child td { border-top: 0; }
@@ -100,8 +110,8 @@
   .stripcap { font-size: 11px; color: var(--muted); margin-top: 3px; white-space: nowrap; }
 
   .explain { margin-top: 34px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-  .explain > div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); }
-  .explain h3 { margin: 0 0 6px; font-size: 13px; color: var(--ink); font-weight: 600; }
+  .explain > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); }
+  .explain h3 { margin: 0 0 6px; font: 500 17px/1.3 var(--serif); color: var(--ink); }
   .explain p { margin: 0 0 6px; }
   .explain ul { margin: 0; padding-left: 18px; }
   .explain li { margin: 2px 0; }
@@ -116,7 +126,7 @@
   /* funnel grid */
   .funnel { margin-top: 8px; margin-bottom: 30px; }
   .fhead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 10px; }
-  .fhead h2 { font-size: 18px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .fhead h2 { font: 500 26px/1.2 var(--serif); margin: 0; letter-spacing: -0.01em; color: var(--ink); }
   .fhead .tally { display: inline-flex; gap: 6px; flex-wrap: wrap; }
   .fhead .when { color: var(--muted); font-size: 13px; }
   .grid { min-width: 760px; table-layout: fixed; }
@@ -127,7 +137,7 @@
   .grid thead th .pstat { display: block; margin-top: 6px; }
   .grid th.ccol, .grid td.clabel { width: 210px; position: sticky; left: 0; background: var(--surface); z-index: 1; }
   .grid td.clabel { font-size: 13.5px; color: var(--ink-2); }
-  .grid tr.gh td { background: var(--ground); font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-block: 6px; position: static; }
+  .grid tr.gh td { background: var(--na-bg); color: var(--ink) !important; font-size: 11.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-block: 6px; position: static; }
   .grid tr.gh td:first-child { position: sticky; left: 0; }
   .cell { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 6px; border-radius: 6px; font-size: 12.5px; font-weight: 500; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; cursor: default; }
   .cell svg { width: 11px; height: 11px; flex: none; }
@@ -135,33 +145,38 @@
   .cell.warn { color: var(--warn); background: var(--warn-bg); }
   .cell.bad  { color: var(--crit); background: var(--crit-bg); font-weight: 600; }
   .cell.none { color: var(--muted); background: transparent; border: 1px dashed var(--line-strong); }
-  .dash { color: var(--line-strong); }
-  .look { margin: 10px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 13.5px; }
+  .cell.na   { color: var(--na); background: var(--na-bg); font-weight: 400; }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+  .legend span.k { display: inline-flex; align-items: center; gap: 6px; }
+  .look { margin: 10px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; }
   .look h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
   .look ul { margin: 0; padding-left: 18px; }
   .look li { margin: 3px 0; color: var(--ink-2); }
-  .look li.bad b { color: var(--crit); } .look li.warn b { color: var(--warn); }
+  .look li.bad b { color: var(--crit); } .look li.warn b { color: var(--ink); background: var(--highlight); padding: 0 3px; border-radius: 3px; }
   .look details { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
   .look details pre { white-space: pre-wrap; font: 12px/1.4 var(--mono); margin: 4px 0 0; }
   .section-title { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 34px 0 10px; display: flex; align-items: center; gap: 10px; }
   .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .paused { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px 14px; color: var(--ink-2); font-size: 13.5px; }
   footer { margin-top: 24px; font-size: 12.5px; color: var(--muted); }
-  #tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--ground); font: 12px/1.35 var(--mono); padding: 6px 8px; border-radius: 6px; z-index: 9; max-width: 260px; }
-  @media (max-width: 560px) { .wrap { padding-inline: 16px; } h1 { font-size: 19px; } .kpi .val { font-size: 22px; } }
+  #tip { position: fixed; pointer-events: none; background: var(--forest); color: var(--stone); font: 12.5px/1.4 var(--sans); padding: 6px 8px; border-radius: 6px; z-index: 9; max-width: 260px; }
+  @media (max-width: 560px) { .wrap, .band-in { padding-inline: 16px; } h1 { font-size: 26px; } .kpi .val { font-size: 22px; } }
 </style>
 </head>
 <body>
 
 
-<div class="wrap">
+<div class="band"><div class="band-in">
+  <img class="logo" src="./brand/tub-logo-horizontal-stone.png" alt="The Uncommon Business">
   <header>
     <div>
-      <h1>Funnel Monitor</h1>
+      <h1>Funnel <em>Monitor</em></h1>
       <p class="sub" id="meta">Loading…</p>
     </div>
     <div class="verdict ok" id="verdict"><span class="dot"></span><span id="verdict-text">Checking…</span></div>
   </header>
+</div></div>
+<div class="wrap">
 
   <div class="banner" id="banner" hidden></div>
 
@@ -186,12 +201,13 @@
     <div>
       <h3>How to read a cell</h3>
       <ul>
-        <li><b style="color:var(--good)">Green</b>: OK.</li>
-        <li><b style="color:var(--warn)">Amber</b>: worth a look (copy changed, a tag loaded but sent nothing).</li>
-        <li><b style="color:var(--crit)">Red</b>: wrong or missing (a price that contradicts the approved one, a missing tag, UTMs dropped).</li>
-        <li><b>Dashed</b>: not shown on that page, or the page didn't load. A dash means the check doesn't apply there.</li>
+        <li><span class="cell ok">OK</span> the item is there and right.</li>
+        <li><span class="cell warn">Look</span> worth a look (copy changed, a tag loaded but sent nothing).</li>
+        <li><span class="cell bad">Missing</span> or <span class="cell bad">Wrong</span> needs fixing: the item should be on that page and isn't, or contradicts the approved one.</li>
+        <li><span class="cell na">Not needed</span> that page doesn't carry the item by design, so nothing is checked there. Hover it to see why.</li>
+        <li><span class="cell none">Optional</span> allowed on that page but not there, which is fine. <span class="cell none">Not checked</span> means the page didn't load.</li>
       </ul>
-      <p>Hover a cell for the detail. Everything that isn't green is also listed under the table.</p>
+      <p>Hover any cell for the detail. Anything that needs fixing or a look is also listed under the table.</p>
     </div>
     <div>
       <h3>Tracking checks add no data</h3>
@@ -305,14 +321,14 @@
   }
 
   // ------------------------------------------------------------ funnel grid (copy-status.json)
-  const CICON = { ok: ICON.PASS, warn: ICON.WARN, bad: ICON.FAIL, none: "" };
+  const CICON = { ok: ICON.PASS, warn: ICON.WARN, bad: ICON.FAIL, none: "", na: "" };
   const PWORD = { green: "All OK", amber: "Look", red: "Problem" };
   const PCHIP = { green: "PASS", amber: "WARN", red: "FAIL" };
   function tallyChips(c) {
     const out = [`<span class="chip PASS">${ICON.PASS}${c.ok || 0} OK</span>`];
     if (c.warn) out.push(`<span class="chip WARN">${ICON.WARN}${c.warn} to look at</span>`);
     if (c.bad) out.push(`<span class="chip FAIL">${ICON.FAIL}${c.bad} wrong</span>`);
-    if (c.none) out.push(`<span class="chip" style="color:var(--muted)">${c.none} not shown</span>`);
+    if (c.none) out.push(`<span class="chip" style="color:var(--muted)">${c.none} optional or not checked</span>`);
     return out.join("");
   }
   function renderCopy(cs) {
@@ -325,7 +341,7 @@
     const head = `<tr><th class="ccol">Check</th>${g.pages.map((p) => { const r = pageRow[p.id] || {}; return `<th><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)}</a><span class="path">${esc(p.url.replace(/^https?:\/\/[^/]+/, ""))}</span>${r.status ? `<span class="pstat"><span class="chip ${PCHIP[r.status]}">${ICON[PCHIP[r.status]]}${PWORD[r.status]}</span></span>` : ""}</th>`; }).join("")}</tr>`;
     const body = g.groups.map((grp) => `<tr class="gh"><td>${esc(grp.label)}</td><td colspan="${g.pages.length}"></td></tr>` + grp.rows.map((row) => `<tr><td class="clabel">${esc(row.label)}</td>${g.pages.map((p) => {
       const c = row.cells[p.id];
-      if (!c) return `<td><span class="dash" data-tip="Doesn't apply to this page">—</span></td>`;
+      if (!c) return `<td><span class="cell na" data-tip="This check isn't set up for this page.">Not needed</span></td>`;
       return `<td><span class="cell ${c.s}" data-tip="${esc(c.d || c.t)}">${CICON[c.s] || ""}${esc(c.t)}</span></td>`;
     }).join("")}</tr>`).join("")).join("");
     const look = [];
@@ -340,13 +356,14 @@
     return `<section class="funnel">
       <div class="fhead"><h2>${esc(f.label)}</h2><span class="tally">${tallyChips(g.counts)}</span><span class="when">checked ${esc(fmtT(cs.updatedAt))} (${esc(ago(cs.updatedAt))})</span></div>
       ${notes}
+      <div class="legend"><span class="k"><span class="cell ok">${ICON.PASS}OK</span></span><span class="k"><span class="cell warn">${ICON.WARN}Look</span></span><span class="k"><span class="cell bad">${ICON.FAIL}Missing / Wrong</span> needs fixing</span><span class="k"><span class="cell na">Not needed</span> not on that page by design</span></div>
       <div class="tablewrap"><table class="grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>
       ${look.length || diffs ? `<div class="look"><h3>To look at</h3>${look.length ? `<ul>${look.map((x) => `<li class="${x.s}">${x.html}</li>`).join("")}</ul>` : ""}${diffs}</div>` : ""}
     </section>`;
   }
   function headerFromFunnels(cs) {
     if (!cs || !cs.funnels) return;
-    const c = { ok: 0, warn: 0, bad: 0, none: 0 };
+    const c = { ok: 0, warn: 0, bad: 0, none: 0, na: 0 };
     for (const f of cs.funnels) if (f.grid) for (const k in c) c[k] += f.grid.counts[k] || 0;
     const v = $("#verdict");
     v.className = "verdict " + (c.bad ? "crit" : c.warn ? "warn" : "ok");
