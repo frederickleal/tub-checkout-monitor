@@ -210,7 +210,13 @@ test("the grid has one column per page and a row per check, grouped", () => {
   assert.strictEqual(fee.cells.sales.s, "ok");
   assert.strictEqual(fee.cells.sales.t, "$1,997");
   assert.strictEqual(g.counts.bad, 0);
-  assert.ok(g.groups[2].rows.find((r) => r.id === "lp_tracker").cells.terms === undefined, "no cell where a check doesn't apply");
+  const lp = g.groups[2].rows.find((r) => r.id === "lp_tracker").cells.terms;
+  assert.strictEqual(lp.s, "na", "a check that isn't needed on a page says so");
+  assert.strictEqual(lp.t, "Not needed");
+  assert.match(lp.d, /landing pages/);
+  assert.strictEqual(g.groups[1].rows.find((r) => r.id === "terms_link").cells.terms.d, "This is the terms page itself.");
+  for (const grp of g.groups) for (const r of grp.rows) assert.deepStrictEqual(Object.keys(r.cells).sort(), ["alumni", "checkout", "sales", "terms"], "no blank spots: " + r.id);
+  assert.strictEqual(g.counts.ok + g.counts.warn + g.counts.bad + g.counts.none, 66);
 });
 
 test("a wrong price and a missing tag show as bad cells", () => {

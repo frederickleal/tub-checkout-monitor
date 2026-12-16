@@ -1,8 +1,10 @@
 // Turns one funnel's results into the at-a-glance grid on the status page:
 // columns = the funnel's pages, rows = every check, grouped. Pure, so tests run without a browser.
 //
-// Cell: { s, t, d }  s = ok | warn | bad | none (not shown / not checked) ; t = short text ; d = detail
-// A page that isn't part of a check has no cell (drawn as a dash).
+// Cell: { s, t, d }  s = ok | warn | bad | none | na ; t = short text ; d = detail
+//   none = optional here and not on the page, or the page didn't load (nothing to fix)
+//   na   = this check isn't needed on this page by design (the funnel config doesn't list the page);
+//          d says why. Config can give the reason per check with "not_needed": "…" (or per page: { page: "…" }).
 "use strict";
 const { show } = require("./checks");
 
@@ -15,7 +17,23 @@ function factCell(f, row) {
   if (red) return { s: "bad", t: red.kind === "missing" ? "Missing" : (r && r.found.find((v) => v !== r.approved) ? show(f.type, r.found.find((v) => v !== r.approved)) : "Wrong"), d: red.message + (red.context ? ` «${red.context}»` : "") };
   if (amber) return { s: "warn", t: approved || "Check", d: amber.message };
   if (r && r.count) return { s: "ok", t: approved, d: `${f.label}: ${approved} (${r.count}× on the page).` };
-  return { s: "none", t: "Not shown", d: `${f.label} isn't mentioned on this page (not required here).` };
+  return { s: "none", t: "Optional", d: `${f.label} isn't on this page. That's fine: it's optional here.` };
+}
+
+// Why a check isn't needed on a page: config text first, then a plain default.
+function whyNot(item, page, fallback) {
+  const n = item && item.not_needed;
+  if (typeof n === "string") return n;
+  if (n && typeof n === "object" && n[page.id]) return n[page.id];
+  return fallback;
+}
+function naCell(item, page, fallback) {
+  return { s: "na", t: "Not needed", d: whyNot(item, page, fallback) };
+}
+// Fill every page a row doesn't cover with a "Not needed" cell, so no spot is left blank.
+function fillNa(row, pages, item, fallback) {
+  for (const p of pages) if (!row.cells[p.id]) row.cells[p.id] = naCell(item, p, fallback(p));
+  return row;
 }
 
 function linkCell(l, row) {
@@ -37,7 +55,7 @@ function buildGrid(funnel, rows) {
   for (const f of funnel.facts || []) {
     const cells = {};
     for (const pid of f.pages || []) if (byId[pid]) cells[pid] = loaded(pid) ? factCell(f, byId[pid]) : notChecked;
-    facts.rows.push({ id: f.id, label: f.label, cells });
+    facts.rows.push(fillNa({ id: f.id, label: f.label, cells }, pages, f, (p) => `${f.label} isn't part of the ${p.label} page, so it isn't checked there.`));
   }
   groups.push(facts);
 
@@ -45,7 +63,7 @@ function buildGrid(funnel, rows) {
   for (const l of funnel.links || []) {
     const cells = {};
     for (const pid of l.pages || []) if (byId[pid]) cells[pid] = loaded(pid) ? linkCell(l, byId[pid]) : notChecked;
-    links.rows.push({ id: l.id, label: l.label, cells });
+    links.rows.push(fillNa({ id: l.id, label: l.label, cells }, pages, l, (p) => `The ${p.label} page has no ${l.label.toLowerCase()}, so it isn't checked there.`));
   }
   if (links.rows.length) groups.push(links);
 
@@ -55,7 +73,11 @@ function buildGrid(funnel, rows) {
     if (!trackRows.has(t.id)) trackRows.set(t.id, { id: t.id, label: t.label, cells: {} });
     trackRows.get(t.id).cells[r.id] = { s: t.status, t: t.text, d: t.detail };
   }
-  tracking.rows = [...trackRows.values()];
+  const tcfg = funnel.tracking || {};
+  const tNot = tcfg.not_needed || {};
+  tracking.rows = [...trackRows.values()].map((row) => fillNa(row, pages, { not_needed: tNot[row.id] },
+    (p) => row.id === "utm" ? `The ${p.label} page doesn't send people to checkout, so there are no UTMs to carry.`
+      : `The tracking SOP doesn't call for ${row.label} on the ${p.label} page.`));
   if (tracking.rows.length) groups.push(tracking);
 
   const copy = { label: "Copy", rows: [] };
@@ -80,12 +102,12 @@ function buildGrid(funnel, rows) {
       const p = byId[pid].problems.find((x) => x.kind === "shared" && x.fact === sb.id);
       cells[pid] = p ? { s: "warn", t: "Differs", d: p.message + (p.context ? ` «${p.context}»` : "") } : { s: "ok", t: "Same", d: `${sb.label} reads the same as on the other pages.` };
     }
-    copy.rows.push({ id: sb.id, label: sb.label, cells });
+    copy.rows.push(fillNa({ id: sb.id, label: sb.label, cells }, pages, sb, (p) => `The ${p.label} page doesn't have this block, so it isn't compared there.`));
   }
   copy.rows.push(banned, changed);
   groups.push(copy);
 
-  const counts = { ok: 0, warn: 0, bad: 0, none: 0 };
+  const counts = { ok: 0, warn: 0, bad: 0, none: 0, na: 0 };
   for (const g of groups) for (const r of g.rows) for (const c of Object.values(r.cells)) counts[c.s] = (counts[c.s] || 0) + 1;
   return { pages, groups, counts };
 }

@@ -126,6 +126,7 @@ jobs:
           cp state/status.json state/history.json /tmp/pub/ 2>/dev/null || true
           cp state/copy-status.json state/copy-baselines.json /tmp/pub/ 2>/dev/null || true
           cp docs/index.html /tmp/pub/index.html
+          cp -r docs/brand /tmp/pub/brand
           [ -d state/screenshots ] && cp -r state/screenshots /tmp/pub/ || true
           touch /tmp/pub/.nojekyll
           git worktree add -B monitor-state /tmp/wt origin/monitor-state 2>/dev/null || git worktree add --orphan -b monitor-state /tmp/wt

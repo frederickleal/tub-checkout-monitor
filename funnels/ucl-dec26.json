@@ -102,7 +102,8 @@
       },
       "patterns": ["Up to (\\d+) seats"],
       "pages": ["checkout", "alumni"],
-      "required_on": ["checkout", "alumni"]
+      "required_on": ["checkout", "alumni"],
+      "not_needed": "Only the checkouts have a seat picker."
     },
     {
       "id": "terms_effective",
@@ -120,7 +121,8 @@
       "value": "June 2027",
       "patterns": ["open again until (\\w+ 20\\d\\d)"],
       "pages": ["sales"],
-      "required_on": ["sales"]
+      "required_on": ["sales"],
+      "not_needed": "Only the sales page says when enrollment opens again."
     },
     {
       "id": "due_today",
@@ -134,7 +136,8 @@
       "_why": "Intended difference: the alumni checkout bills the activation fee today, the main checkout waives it.",
       "patterns": ["Due today\\s*\\$([\\d,]+)"],
       "pages": ["checkout", "alumni"],
-      "required_on": ["checkout", "alumni"]
+      "required_on": ["checkout", "alumni"],
+      "not_needed": "Only the checkouts show what is charged today."
     }
   ],
   "links": [
@@ -146,7 +149,8 @@
       "allowed": ["https://go.theuncommonbusiness.co/ucl-dec-2026-terms"],
       "source": { "api": "quote", "field": "checkout.termsUrl" },
       "pages": ["sales", "checkout", "alumni"],
-      "required_on": ["checkout", "alumni"]
+      "required_on": ["checkout", "alumni"],
+      "not_needed": { "terms": "This is the terms page itself." }
     },
     {
       "id": "buy_link",
@@ -154,7 +158,8 @@
       "match": "checkout",
       "allowed": ["https://go.theuncommonbusiness.co/ucl-dec-2026-checkout"],
       "pages": ["sales"],
-      "required_on": ["sales"]
+      "required_on": ["sales"],
+      "not_needed": "Only the sales page has a buy button."
     }
   ],
   "tracking": {
@@ -164,6 +169,10 @@
       "pages": ["sales"],
       "match": "ucl-dec-2026-checkout",
       "params": { "utm_source": "funnel_qc", "utm_medium": "monitor", "utm_campaign": "ucl_dec26_check" }
+    },
+    "not_needed": {
+      "lp_tracker": "The LP tracker only goes on landing pages (tracking SOP).",
+      "utm": "Only the sales page sends people to checkout, so only it has UTMs to carry."
     }
   },
   "shared_blocks": [
@@ -171,13 +180,15 @@
       "id": "seat_block",
       "label": "Seat picker copy",
       "pattern": "Add team seats:.*?added to your monthly total\\.",
-      "pages": ["checkout", "alumni"]
+      "pages": ["checkout", "alumni"],
+      "not_needed": "Only the two checkouts have this block."
     },
     {
       "id": "terms_line",
       "label": "Terms line under the pay button",
       "pattern": "By completing your purchase.*?renews month to month\\.",
-      "pages": ["checkout", "alumni"]
+      "pages": ["checkout", "alumni"],
+      "not_needed": "Only the two checkouts have this block."
     }
   ],
   "banned": [

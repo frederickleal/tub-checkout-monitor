@@ -100,7 +100,12 @@ in `funnels/<id>.json` (UCL Dec '26 is `funnels/ucl-dec26.json`). For now it run
 (Actions → Checkout monitor → Run workflow, tick `copy`); the schedule is commented out in the workflow.
 
 The status page shows each funnel as a grid: the funnel's pages across the top, every check down the side
-(prices and dates, links, tracking, copy), each cell green, amber or red. Hover a cell for the detail.
+(prices and dates, links, tracking, copy). Every cell says one of: OK, Look (worth a look), Missing or
+Wrong (needs fixing), Not needed (that page doesn't carry the item by design), Optional (allowed but not
+there) or Not checked (the page didn't load). Hover a cell for the detail. A check covers the pages in its
+`pages` list; every other page shows "Not needed" with the reason from the check's `not_needed` field
+(a string, or `{ "<page id>": "…" }`; `tracking.not_needed` keys by tag id), or a plain default.
+The page uses the TUB brand palette, Georgia/Inter type and the logo in `docs/brand/`.
 
 ### Tracking checks
 
