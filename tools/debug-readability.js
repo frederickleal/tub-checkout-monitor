@@ -16,13 +16,7 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
     await tab.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
     await tab.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await tab.waitForTimeout(1500);
-    await tab.evaluate(() => window.scrollTo(0, 0));
-    const items = await tab.evaluate(R.collectInBrowser);
-    await tab.screenshot({ path: `debug/${n}-full.png`, fullPage: true });
-    await tab.addStyleTag({ content: "*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}" });
-    const png = await tab.screenshot({ fullPage: true, animations: "disabled" });
-    fs.writeFileSync(`debug/${n}-notext.png`, png);
-    const r = R.findBlended(items, png);
+    const r = await R.checkReadability(tab);
     const details = await tab.evaluate((texts) => texts.map((t) => {
       const el = [...document.body.querySelectorAll("*")].find((e) => [...e.childNodes].some((c) => c.nodeType === 3 && c.nodeValue.replace(/\s+/g, " ").trim().startsWith(t.slice(0, 30))));
       if (!el) return { t, missing: true };

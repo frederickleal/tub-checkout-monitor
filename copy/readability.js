@@ -1,9 +1,12 @@
 // Text that blends into what's behind it (e.g. a dark headline on a dark hero, Dec 17 2026 on /ucl).
 // The copy checks read the words, which are still there, so this check looks at the page itself:
 //   1. read each visible piece of text: where it sits and its color (collectInBrowser),
-//   2. hide all text and take one full-page screenshot, so only the backgrounds are left,
+//   2. hide all text, then scroll down the page one screen at a time and take a screenshot of each
+//      screen, so only the backgrounds are left (one screen at a time, not one tall screenshot,
+//      because a tall window can change the layout and move sticky boxes),
 //   3. per piece of text, take the main color of the screenshot inside its box (what's behind it)
-//      and compare it with the text color (contrast ratio, as in WCAG).
+//      and compare it with the text color (contrast ratio, as in WCAG). Text covered by
+//      something else at that moment (a sticky header, a pop-up) is skipped.
 // Ratio 1 means the same color; WCAG asks 4.5 for body text. Below BLEND the text is close to
 // invisible, which is the case this check is for (hard-to-read but visible text isn't flagged).
 "use strict";
@@ -26,8 +29,10 @@ function collectInBrowser() {
     }
     return false;
   };
+  let idx = 0;
   for (const el of document.body.querySelectorAll("*")) {
     if (SKIP.has(el.tagName.toUpperCase()) || el.closest("svg")) continue;
+    if (el.closest('[style*="clip"], [aria-hidden="true"]')) continue;
     const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join(" ").replace(/\s+/g, " ").trim();
     if (own.length < 2 || !/[A-Za-z0-9$]/.test(own)) continue;
     const cs = getComputedStyle(el);
@@ -35,6 +40,9 @@ function collectInBrowser() {
     const fill = cs.webkitTextFillColor || cs.color;
     if (/rgba\([^)]*,\s*0\)$/.test(fill) || fill === "transparent") continue; // gradient or image text
     if (opacityOf(el) < 0.2) continue;                                          // hidden or not faded in yet
+    const own_r = el.getBoundingClientRect();
+    if (own_r.width <= 2 || own_r.height <= 2) continue;                        // screen-reader-only text
+    if ((cs.clip && cs.clip !== "auto") || (cs.clipPath && cs.clipPath !== "none")) continue;
     // The box around this element's own text (not its children).
     const range = document.createRange();
     let r = null;
@@ -48,7 +56,9 @@ function collectInBrowser() {
     }
     if (!r || r.right - r.left < 4 || r.bottom - r.top < 6) continue;
     if (r.right < 0 || r.left > document.documentElement.scrollWidth || clipped(el, r)) continue;
+    el.setAttribute("data-tub-rb", String(idx));
     out.push({
+      i: idx++,
       text: own.slice(0, 80),
       tag: el.tagName.toLowerCase(),
       color: fill,
@@ -129,13 +139,42 @@ function mainColor(img, box) {
   return { color: { r: best.r / best.n, g: best.g / best.n, b: best.b / best.n }, share: best.n / n };
 }
 
-// items from collectInBrowser + the text-free screenshot -> the pieces of text that blend in.
-function findBlended(items, png) {
+// Runs in the page after the text is hidden and the page is scrolled: the pieces of text fully
+// on screen now, with their box on the screen and whether something else covers them.
+function onScreenInBrowser(done) {
+  const H = window.innerHeight, W = window.innerWidth;
+  const out = [];
+  for (const el of document.querySelectorAll("[data-tub-rb]")) {
+    const i = Number(el.getAttribute("data-tub-rb"));
+    if (done.includes(i)) continue;
+    const range = document.createRange();
+    let r = null;
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+      range.selectNodeContents(n);
+      for (const b of range.getClientRects()) {
+        if (b.width < 2 || b.height < 6) continue;
+        r = r ? { left: Math.min(r.left, b.left), top: Math.min(r.top, b.top), right: Math.max(r.right, b.right), bottom: Math.max(r.bottom, b.bottom) } : { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
+      }
+    }
+    if (!r || r.top < 0 || r.bottom > H || r.left < 0 || r.right > W) continue;
+    // Covered? Look at a few points across the text: the top element there must be this one.
+    const pts = [[0.5, 0.5], [0.2, 0.5], [0.8, 0.5]];
+    const covered = pts.some(([fx, fy]) => {
+      const t = document.elementFromPoint(r.left + (r.right - r.left) * fx, r.top + (r.bottom - r.top) * fy);
+      return t && t !== el && !el.contains(t) && !t.contains(el);
+    });
+    out.push({ i, covered, box: { x: r.left, y: r.top, w: r.right - r.left, h: r.bottom - r.top } });
+  }
+  return out;
+}
+
+// One screen: items (with their box on this screen) + that screen's text-free screenshot.
+function measure(items, png) {
   const img = decodePng(png);
   const found = [];
   let checked = 0;
   for (const it of items) {
-    if (it.box.y + it.box.h > img.height) continue;
     const t = parseColor(it.color);
     const bg = mainColor(img, it.box);
     if (!t || !bg) continue;
@@ -143,27 +182,54 @@ function findBlended(items, png) {
     // Semi-transparent text shows the background through it.
     const fg = { r: t.r * t.a + bg.color.r * (1 - t.a), g: t.g * t.a + bg.color.g * (1 - t.a), b: t.b * t.a + bg.color.b * (1 - t.a) };
     const ratio = contrast(fg, bg.color);
-    if (ratio < BLEND && bg.share >= 0.35) found.push({ text: it.text, tag: it.tag, ratio: Math.round(ratio * 100) / 100, text_color: hex(fg), background: hex(bg.color), y: Math.round(it.box.y) });
+    if (ratio < BLEND && bg.share >= 0.35) found.push({ text: it.text, tag: it.tag, ratio: Math.round(ratio * 100) / 100, text_color: hex(fg), background: hex(bg.color), y: Math.round(it.pageY != null ? it.pageY : it.box.y) });
   }
-  // One line per piece of text, top of the page first.
+  return { checked, found };
+}
+
+// items + one text-free screenshot -> the pieces of text that blend in (also used by the tests).
+function findBlended(items, png) {
+  const r = measure(items, png);
+  return { checked: r.checked, blended: tidy(r.found) };
+}
+
+// One line per piece of text, top of the page first.
+function tidy(found) {
   const seen = new Set();
-  return { checked, blended: found.sort((a, b) => a.y - b.y).filter((f) => !seen.has(f.text) && seen.add(f.text)) };
+  return found.sort((a, b) => a.y - b.y).filter((f) => !seen.has(f.text) && seen.add(f.text));
 }
 
 // Runs the whole check on an open Playwright tab. Leaves the page with its text hidden, so run
 // it after the copy has been read.
-async function checkReadability(tab) {
+async function checkReadability(tab, { maxScreens = 30 } = {}) {
   await tab.evaluate(() => window.scrollTo(0, 0));
   const items = await tab.evaluate(collectInBrowser);
   if (!items.length) return { checked: 0, blended: [] };
+  const byId = new Map(items.map((it) => [it.i, it]));
   await tab.addStyleTag({ content: "*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important}" });
-  const png = await tab.screenshot({
-    fullPage: true,
-    animations: "disabled",
-    caret: "hide",
-    timeout: 30000,
-  });
-  return findBlended(items, png);
+  const H = await tab.evaluate(() => window.innerHeight);
+  const done = [];
+  const found = [];
+  let checked = 0;
+  for (let s = 0; s < maxScreens; s++) {
+    const y = s * Math.round(H * 0.8);
+    const at = await tab.evaluate((y) => { window.scrollTo(0, y); return { y: window.scrollY, end: document.documentElement.scrollHeight }; }, y);
+    await tab.waitForTimeout(250);
+    const here = await tab.evaluate(onScreenInBrowser, done);
+    const png = await tab.screenshot({ animations: "disabled", caret: "hide", timeout: 30000 });
+    const list = [];
+    for (const h of here) {
+      done.push(h.i);
+      if (h.covered) continue;
+      const it = byId.get(h.i);
+      if (it) list.push({ ...it, box: h.box, pageY: at.y + h.box.y });
+    }
+    const m = measure(list, png);
+    checked += m.checked;
+    found.push(...m.found);
+    if (at.y < y - 1 || y + H >= at.end) break; // reached the bottom
+  }
+  return { checked, blended: tidy(found) };
 }
 
-module.exports = { checkReadability, findBlended, collectInBrowser, decodePng, contrast, parseColor, BLEND };
+module.exports = { checkReadability, findBlended, collectInBrowser, onScreenInBrowser, decodePng, contrast, parseColor, BLEND };
