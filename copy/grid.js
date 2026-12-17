@@ -98,7 +98,7 @@ function buildGrid(funnel, rows) {
     readable.cells[r.id] = bl.length ? { s: "bad", t: `${bl.length} blend${bl.length === 1 ? "s" : ""} in`, d: bl.map((x) => x.message).join(" ") }
       : !r.readability ? { s: "none", t: "Not checked", d: "This run didn't look at the page's colors." }
       : r.readability.error ? { s: "none", t: "Not checked", d: `Couldn't check the colors: ${r.readability.error}` }
-      : !r.readability.checked ? { s: "na", t: "Not needed", d: "This page shows no text of its own; it only sends people on to the next page." }
+      : !r.readability.checked ? { s: "na", t: "Not needed", d: r.redirect ? "No text shows on this page to check: it sends people on to the next page." : "No text shows on this page to check." }
       : { s: "ok", t: "Readable", d: `Checked ${r.readability.checked} pieces of text against what's behind them; none blend in.` };
     const b = r.problems.filter((p) => p.kind === "banned");
     banned.cells[r.id] = b.length ? { s: "bad", t: `${b.length} found`, d: b.map((x) => x.message).join(" ") } : { s: "ok", t: "Clean", d: "No placeholder or banned copy." };
