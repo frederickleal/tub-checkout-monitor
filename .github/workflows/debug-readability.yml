@@ -1,0 +1,28 @@
+name: Debug text-blending check
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "Comma-separated page URLs"
+        type: string
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/debug-readability.js
+        env:
+          URLS: ${{ inputs.urls }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debug
+          path: debug/
