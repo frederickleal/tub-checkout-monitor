@@ -6,7 +6,7 @@ on:
         description: "Comma-separated page URLs"
         type: string
 permissions:
-  contents: read
+  contents: write
 jobs:
   look:
     runs-on: ubuntu-24.04
@@ -22,7 +22,12 @@ jobs:
       - run: node tools/debug-readability.js
         env:
           URLS: ${{ inputs.urls }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: debug
-          path: debug/
+      - name: Save the result to the debug-readability branch
+        run: |
+          rm -f debug/*-full.png debug/*-notext.png
+          git config user.name "debug bot"; git config user.email "debug@users.noreply.github.com"
+          git checkout --orphan debug-readability
+          git rm -rq --cached . 
+          git add -f debug/
+          git commit -qm "debug output"
+          git push -fq origin debug-readability

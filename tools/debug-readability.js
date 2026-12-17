@@ -30,6 +30,11 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
       const chain = []; for (let e = el; e && e !== document.body && chain.length < 6; e = e.parentElement) { const s = getComputedStyle(e); chain.push(`${e.tagName.toLowerCase()}.${(e.className && e.className.baseVal === undefined ? e.className : "").toString().slice(0, 40)} bg=${s.backgroundColor} img=${s.backgroundImage.slice(0, 40)} pos=${s.position} ov=${s.overflow} op=${s.opacity} disp=${s.display} vis=${s.visibility} clip=${s.clip}/${s.clipPath} tf=${s.transform.slice(0, 30)} h=${Math.round(e.getBoundingClientRect().height)}`); }
       return { t, html: el.outerHTML.slice(0, 300), color: cs.color, fill: cs.webkitTextFillColor, rect: [b.x, b.y + scrollY, b.width, b.height].map(Math.round), chain };
     }), r.blended.map((b) => b.text));
+    // Cut-outs of each flagged spot as a visitor sees it (text shown again).
+    await tab.evaluate(() => document.querySelectorAll("style").forEach((s) => { if (s.textContent.includes("-webkit-text-fill-color:transparent!important")) s.remove(); }));
+    for (const [i, d] of details.entries()) if (d.rect && d.rect[2] > 0) {
+      await tab.screenshot({ path: `debug/${n}-spot${i}.png`, fullPage: true, clip: { x: Math.max(0, d.rect[0] - 40), y: Math.max(0, d.rect[1] - 40), width: Math.min(700, d.rect[2] + 80), height: Math.min(300, d.rect[3] + 80) } }).catch(() => {});
+    }
     report.push({ url, checked: r.checked, blended: r.blended, details });
   }
   fs.writeFileSync("debug/report.json", JSON.stringify(report, null, 2));
