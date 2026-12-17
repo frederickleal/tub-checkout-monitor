@@ -103,7 +103,9 @@ async function readPage(browser, page) {
   const hold = holdRedirects(ctx, tab, page.url);
   await ctx.route("**/*", (route) => {
     const req = route.request();
-    if (hold.check(req)) { hold.record(req); return route.abort("blockedbyclient"); }
+    // A 204 answer cancels the move and leaves this page in place. (An aborted move would swap the
+    // page for a blank error page, and the copy read after it would come back empty.)
+    if (hold.check(req)) { hold.record(req); return route.fulfill({ status: 204, body: "" }); }
     return shouldBlock(req.url()) ? route.abort("blockedbyclient") : route.continue();
   });
   try {
@@ -166,7 +168,9 @@ async function readTrackingPage(browser, funnel, page) {
   const hold = holdRedirects(ctx, tab, page.url);
   await ctx.route("**/*", (route) => {
     const req = route.request();
-    if (hold.check(req)) { hold.record(req); return route.abort("blockedbyclient"); }
+    // A 204 answer cancels the move and leaves this page in place. (An aborted move would swap the
+    // page for a blank error page, and the copy read after it would come back empty.)
+    if (hold.check(req)) { hold.record(req); return route.fulfill({ status: 204, body: "" }); }
     // A hit can carry its ids in a POST body (Pixel, GA4 batches), so keep the start of it too.
     const body = req.method() !== "GET" ? T.bodyPairs((req.postData() || "").slice(0, 4000)).slice(0, 600) : "";
     requests.push(body ? `${req.url()} #post ${body}` : req.url());
