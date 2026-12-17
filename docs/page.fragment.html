@@ -381,7 +381,7 @@
     const parts = [];
     parts.push(a.views.n7 ? `${n(a.views.n7)} visits in the last 7 days (${n(a.views.n30)} in 30), last visit ${a.views.last ? dayWord(a.views.last) : "unknown"}` : `No visits in the last 7 days${a.views.last ? `; last visit ${dayWord(a.views.last)}` : ""}`);
     if (st) parts.push(st.n7 ? `${many(st.n7, st.label)} in 7 days (${n(st.n30)} in 30), last one ${since(st.last)}` : st.last ? `No ${PLURAL[st.label]} in 7 days; the last one was ${since(st.last)}` : `No ${PLURAL[st.label]} yet`);
-    if (a.closed) parts.push(a.closed);
+    if (a.closed) parts.push(a.closed.replace(/\.$/, ""));
     return { pill, short, long: parts.join(". ") + "." };
   }
   function actTip(state) {
