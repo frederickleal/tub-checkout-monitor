@@ -83,6 +83,7 @@ function buildGrid(funnel, rows) {
 
   const copy = { label: "Copy", rows: [] };
   const loads = { id: "loads", label: "Page loads", cells: {} };
+  const readable = { id: "readable", label: "Text stands out from the background", cells: {} };
   const banned = { id: "banned", label: "No banned or placeholder copy", cells: {} };
   const changed = { id: "unchanged", label: "Same as approved copy", cells: {} };
   for (const r of rows) {
@@ -92,13 +93,18 @@ function buildGrid(funnel, rows) {
       : redir ? { s: "warn", t: "Sends away", d: redir.message }
       : r.redirect ? { s: "ok", t: "Sends to next", d: `The page loaded, then sends people to ${r.redirect.replace(/^https?:\/\//, "")} after a few seconds, as expected. The checks read this page before it moves on.` }
       : { s: "ok", t: "Loads", d: "The page loaded." };
-    if (load) { banned.cells[r.id] = notChecked; changed.cells[r.id] = notChecked; continue; }
+    if (load) { banned.cells[r.id] = notChecked; changed.cells[r.id] = notChecked; readable.cells[r.id] = notChecked; continue; }
+    const bl = r.problems.filter((p) => p.kind === "blend");
+    readable.cells[r.id] = bl.length ? { s: "bad", t: `${bl.length} blend${bl.length === 1 ? "s" : ""} in`, d: bl.map((x) => x.message).join(" ") }
+      : !r.readability ? { s: "none", t: "Not checked", d: "This run didn't look at the page's colors." }
+      : r.readability.error ? { s: "none", t: "Not checked", d: `Couldn't check the colors: ${r.readability.error}` }
+      : { s: "ok", t: "Readable", d: `Checked ${r.readability.checked} pieces of text against what's behind them; none blend in.` };
     const b = r.problems.filter((p) => p.kind === "banned");
     banned.cells[r.id] = b.length ? { s: "bad", t: `${b.length} found`, d: b.map((x) => x.message).join(" ") } : { s: "ok", t: "Clean", d: "No placeholder or banned copy." };
     const c = r.problems.find((p) => p.kind === "changed");
     changed.cells[r.id] = c ? { s: "warn", t: "Changed", d: c.message } : { s: "ok", t: "Same", d: r.approvedAt ? `Matches the copy approved ${r.approvedAt.slice(0, 10)} (${r.approvedBy || "not recorded"}).` : "Matches the approved copy." };
   }
-  copy.rows.push(loads);
+  copy.rows.push(loads, readable);
   for (const sb of funnel.shared_blocks || []) {
     const cells = {};
     for (const pid of sb.pages || []) {

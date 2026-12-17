@@ -1,0 +1,169 @@
+// Text that blends into what's behind it (e.g. a dark headline on a dark hero, Dec 17 2026 on /ucl).
+// The copy checks read the words, which are still there, so this check looks at the page itself:
+//   1. read each visible piece of text: where it sits and its color (collectInBrowser),
+//   2. hide all text and take one full-page screenshot, so only the backgrounds are left,
+//   3. per piece of text, take the main color of the screenshot inside its box (what's behind it)
+//      and compare it with the text color (contrast ratio, as in WCAG).
+// Ratio 1 means the same color; WCAG asks 4.5 for body text. Below BLEND the text is close to
+// invisible, which is the case this check is for (hard-to-read but visible text isn't flagged).
+"use strict";
+const zlib = require("zlib");
+
+const BLEND = 1.6;
+
+// Runs in the page. Every element with its own text that a visitor could see.
+function collectInBrowser() {
+  const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "SELECT", "OPTION", "DATALIST", "SVG", "IFRAME", "TITLE", "HEAD"]);
+  const out = [];
+  const sx = window.scrollX, sy = window.scrollY;
+  const opacityOf = (el) => { let o = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= Number(getComputedStyle(e).opacity || 1); return o; };
+  const clipped = (el, r) => {
+    for (let e = el.parentElement; e && e !== document.body; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.overflow === "visible" && cs.overflowX === "visible" && cs.overflowY === "visible") continue;
+      const b = e.getBoundingClientRect();
+      if (r.right <= b.left + 1 || r.left >= b.right - 1 || r.bottom <= b.top + 1 || r.top >= b.bottom - 1) return true;
+    }
+    return false;
+  };
+  for (const el of document.body.querySelectorAll("*")) {
+    if (SKIP.has(el.tagName.toUpperCase()) || el.closest("svg")) continue;
+    const own = [...el.childNodes].filter((n) => n.nodeType === 3).map((n) => n.nodeValue).join(" ").replace(/\s+/g, " ").trim();
+    if (own.length < 2 || !/[A-Za-z0-9$]/.test(own)) continue;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility !== "visible") continue;
+    const fill = cs.webkitTextFillColor || cs.color;
+    if (/rgba\([^)]*,\s*0\)$/.test(fill) || fill === "transparent") continue; // gradient or image text
+    if (opacityOf(el) < 0.2) continue;                                          // hidden or not faded in yet
+    // The box around this element's own text (not its children).
+    const range = document.createRange();
+    let r = null;
+    for (const n of el.childNodes) {
+      if (n.nodeType !== 3 || !n.nodeValue.trim()) continue;
+      range.selectNodeContents(n);
+      for (const b of range.getClientRects()) {
+        if (b.width < 2 || b.height < 6) continue;
+        r = r ? { left: Math.min(r.left, b.left), top: Math.min(r.top, b.top), right: Math.max(r.right, b.right), bottom: Math.max(r.bottom, b.bottom) } : { left: b.left, top: b.top, right: b.right, bottom: b.bottom };
+      }
+    }
+    if (!r || r.right - r.left < 4 || r.bottom - r.top < 6) continue;
+    if (r.right < 0 || r.left > document.documentElement.scrollWidth || clipped(el, r)) continue;
+    out.push({
+      text: own.slice(0, 80),
+      tag: el.tagName.toLowerCase(),
+      color: fill,
+      size: parseFloat(cs.fontSize) || 16,
+      box: { x: r.left + sx, y: r.top + sy, w: r.right - r.left, h: r.bottom - r.top },
+    });
+    if (out.length >= 600) break;
+  }
+  return out;
+}
+
+// ---- color helpers
+function parseColor(s) {
+  const m = /rgba?\(([^)]+)\)/.exec(s || "");
+  if (!m) return null;
+  const p = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+  return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+}
+function lum({ r, g, b }) {
+  const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+function contrast(a, b) {
+  const l1 = lum(a), l2 = lum(b);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+const hex = ({ r, g, b }) => "#" + [r, g, b].map((v) => Math.round(v).toString(16).padStart(2, "0")).join("");
+
+// ---- minimal PNG reader (8-bit RGB/RGBA, not interlaced: what Chrome screenshots are)
+function decodePng(buf) {
+  let pos = 8, width = 0, height = 0, ctype = 0, depth = 0, inter = 0;
+  const idat = [];
+  while (pos < buf.length) {
+    const len = buf.readUInt32BE(pos), type = buf.toString("ascii", pos + 4, pos + 8);
+    const data = buf.subarray(pos + 8, pos + 8 + len);
+    if (type === "IHDR") { width = data.readUInt32BE(0); height = data.readUInt32BE(4); depth = data[8]; ctype = data[9]; inter = data[12]; }
+    else if (type === "IDAT") idat.push(data);
+    else if (type === "IEND") break;
+    pos += 12 + len;
+  }
+  if (depth !== 8 || (ctype !== 2 && ctype !== 6) || inter) throw new Error(`unsupported PNG (depth ${depth}, type ${ctype})`);
+  const bpp = ctype === 6 ? 4 : 3, stride = width * bpp;
+  const raw = zlib.inflateSync(Buffer.concat(idat));
+  const px = Buffer.alloc(height * stride);
+  for (let y = 0; y < height; y++) {
+    const f = raw[y * (stride + 1)], src = y * (stride + 1) + 1, dst = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const a = x >= bpp ? px[dst + x - bpp] : 0, b = y ? px[dst - stride + x] : 0, c = x >= bpp && y ? px[dst - stride + x - bpp] : 0;
+      let v = raw[src + x];
+      if (f === 1) v += a; else if (f === 2) v += b; else if (f === 3) v += (a + b) >> 1;
+      else if (f === 4) { const p = a + b - c, pa = Math.abs(p - a), pb = Math.abs(p - b), pc = Math.abs(p - c); v += pa <= pb && pa <= pc ? a : pb <= pc ? b : c; }
+      px[dst + x] = v & 255;
+    }
+  }
+  return { width, height, bpp, px };
+}
+
+// The main color inside a box: colors are grouped coarsely and the biggest group wins, so a
+// photo or a stray line doesn't pull the answer toward the average. Also returns how much of the
+// box that color covers (low = busy background such as a photo, where the result is less sure).
+function mainColor(img, box) {
+  const x0 = Math.max(0, Math.floor(box.x)), y0 = Math.max(0, Math.floor(box.y));
+  const x1 = Math.min(img.width, Math.ceil(box.x + box.w)), y1 = Math.min(img.height, Math.ceil(box.y + box.h));
+  if (x1 - x0 < 2 || y1 - y0 < 2) return null;
+  const step = Math.max(1, Math.floor(Math.sqrt(((x1 - x0) * (y1 - y0)) / 900)));
+  const groups = new Map();
+  let n = 0;
+  for (let y = y0; y < y1; y += step) for (let x = x0; x < x1; x += step) {
+    const i = y * img.width * img.bpp + x * img.bpp;
+    const r = img.px[i], g = img.px[i + 1], b = img.px[i + 2];
+    const k = (r >> 4) * 256 + (g >> 4) * 16 + (b >> 4);
+    const e = groups.get(k) || { n: 0, r: 0, g: 0, b: 0 };
+    e.n++; e.r += r; e.g += g; e.b += b; groups.set(k, e);
+    n++;
+  }
+  let best = null;
+  for (const e of groups.values()) if (!best || e.n > best.n) best = e;
+  return { color: { r: best.r / best.n, g: best.g / best.n, b: best.b / best.n }, share: best.n / n };
+}
+
+// items from collectInBrowser + the text-free screenshot -> the pieces of text that blend in.
+function findBlended(items, png) {
+  const img = decodePng(png);
+  const found = [];
+  let checked = 0;
+  for (const it of items) {
+    if (it.box.y + it.box.h > img.height) continue;
+    const t = parseColor(it.color);
+    const bg = mainColor(img, it.box);
+    if (!t || !bg) continue;
+    checked++;
+    // Semi-transparent text shows the background through it.
+    const fg = { r: t.r * t.a + bg.color.r * (1 - t.a), g: t.g * t.a + bg.color.g * (1 - t.a), b: t.b * t.a + bg.color.b * (1 - t.a) };
+    const ratio = contrast(fg, bg.color);
+    if (ratio < BLEND && bg.share >= 0.35) found.push({ text: it.text, tag: it.tag, ratio: Math.round(ratio * 100) / 100, text_color: hex(fg), background: hex(bg.color), y: Math.round(it.box.y) });
+  }
+  // One line per piece of text, top of the page first.
+  const seen = new Set();
+  return { checked, blended: found.sort((a, b) => a.y - b.y).filter((f) => !seen.has(f.text) && seen.add(f.text)) };
+}
+
+// Runs the whole check on an open Playwright tab. Leaves the page with its text hidden, so run
+// it after the copy has been read.
+async function checkReadability(tab) {
+  await tab.evaluate(() => window.scrollTo(0, 0));
+  const items = await tab.evaluate(collectInBrowser);
+  if (!items.length) return { checked: 0, blended: [] };
+  await tab.addStyleTag({ content: "*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;caret-color:transparent!important}" });
+  const png = await tab.screenshot({
+    fullPage: true,
+    animations: "disabled",
+    caret: "hide",
+    timeout: 30000,
+  });
+  return findBlended(items, png);
+}
+
+module.exports = { checkReadability, findBlended, collectInBrowser, decodePng, contrast, parseColor, BLEND };

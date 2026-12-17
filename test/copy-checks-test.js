@@ -216,7 +216,7 @@ test("the grid has one column per page and a row per check, grouped", () => {
   assert.match(lp.d, /landing pages/);
   assert.strictEqual(g.groups[1].rows.find((r) => r.id === "terms_link").cells.terms.d, "This is the terms page itself.");
   for (const grp of g.groups) for (const r of grp.rows) assert.deepStrictEqual(Object.keys(r.cells).sort(), ["alumni", "checkout", "sales", "terms"], "no blank spots: " + r.id);
-  assert.strictEqual(g.counts.ok + g.counts.warn + g.counts.bad + g.counts.none, 66);
+  assert.strictEqual(g.counts.ok + g.counts.warn + g.counts.bad + g.counts.none, 70); // 66 checks + text-blending on 4 pages
 });
 
 test("a wrong price and a missing tag show as bad cells", () => {
@@ -233,6 +233,50 @@ test("a wrong price and a missing tag show as bad cells", () => {
   const ads = g.groups[2].rows.find((r) => r.id === "google_ads").cells.terms;
   assert.deepStrictEqual([ads.s, ads.t], ["bad", "Missing"]);
 });
+
+console.log("text that blends into the background");
+{
+  const R = require("../copy/readability");
+  const zlib = require("zlib");
+  // A 200x100 RGB picture: dark green top half (#23392f), light bottom half (#fdfff2).
+  const png = (() => {
+    const w = 200, h = 100, rows = [];
+    for (let y = 0; y < h; y++) {
+      const row = Buffer.alloc(1 + w * 3);
+      for (let x = 0; x < w; x++) row.set(y < 50 ? [0x23, 0x39, 0x2f] : [0xfd, 0xff, 0xf2], 1 + x * 3);
+      row[0] = y % 2 ? 2 : 0; // mix filters: "up" filter on odd rows
+      if (row[0] === 2 && y !== 50) for (let i = 1; i < row.length; i++) row[i] = 0; // same as the row above
+      rows.push(row);
+    }
+    const chunk = (type, data) => { const b = Buffer.alloc(12 + data.length); b.writeUInt32BE(data.length, 0); b.write(type, 4, "ascii"); data.copy(b, 8); return b; };
+    const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4); ihdr[8] = 8; ihdr[9] = 2;
+    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("IDAT", zlib.deflateSync(Buffer.concat(rows))), chunk("IEND", Buffer.alloc(0))]);
+  })();
+  test("the PNG reader reads both halves", () => {
+    const img = R.decodePng(png);
+    assert.deepStrictEqual([img.width, img.height, img.px[0], img.px[(70 * 200) * 3 + 1]], [200, 100, 0x23, 0xff]);
+  });
+  test("dark text on the dark hero is flagged; light text there and dark text on light are not", () => {
+    const items = [
+      { text: "Lead with AI", tag: "h1", color: "rgb(25, 37, 32)", box: { x: 10, y: 5, w: 150, h: 30 } },
+      { text: "Secure my seat", tag: "a", color: "rgb(240, 254, 145)", box: { x: 10, y: 10, w: 100, h: 20 } },
+      { text: "Build alongside leaders", tag: "p", color: "rgb(25, 37, 32)", box: { x: 10, y: 60, w: 150, h: 30 } },
+      { text: "Faded caption", tag: "p", color: "rgba(25, 37, 32, 0.05)", box: { x: 10, y: 60, w: 150, h: 30 } },
+    ];
+    const r = R.findBlended(items, png);
+    assert.strictEqual(r.checked, 4);
+    assert.deepStrictEqual(r.blended.map((b) => b.text), ["Lead with AI", "Faded caption"]);
+    assert.ok(r.blended[0].ratio < R.BLEND && r.blended[0].background === "#23392f");
+  });
+  test("blended text is red in the grid, with the text named", () => {
+    const f = { id: "x", label: "X", pages: [{ id: "a", label: "A", url: "https://example.com/a" }] };
+    const row = { id: "a", label: "A", url: "https://example.com/a", readability: { checked: 3 }, problems: [{ level: "red", kind: "blend", message: '"Lead with AI" blends into the background.' }] };
+    const g = buildGrid(f, [row]);
+    const cell = g.groups.flatMap((x) => x.rows).find((x) => x.id === "readable").cells.a;
+    assert.strictEqual(cell.s, "bad");
+    assert.ok(cell.d.includes("Lead with AI"));
+  });
+}
 
 console.log("copy monitor (end to end on fixtures)");
 

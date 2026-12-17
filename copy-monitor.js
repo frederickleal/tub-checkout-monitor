@@ -28,6 +28,7 @@ const fs = require("fs");
 const path = require("path");
 const C = require("./copy/checks");
 const { extractInBrowser, fromMarkdown } = require("./copy/extract");
+const { checkReadability } = require("./copy/readability");
 const T = require("./copy/tracking");
 const { buildGrid } = require("./copy/grid");
 
@@ -113,6 +114,8 @@ async function readPage(browser, page) {
     await tab.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await tab.waitForTimeout(1500);
     const content = await tab.evaluate(extractInBrowser);
+    // After the copy is read: this hides the page's text to see what's behind it.
+    content.readability = await checkReadability(tab).catch((e) => ({ error: e.message.split("\n")[0] }));
     return hold.state.to ? { ...content, redirect: hold.state.to } : content;
   } finally {
     await ctx.close();
@@ -275,6 +278,11 @@ async function runFunnel(funnel, baselines) {
     if (redirect) {
       row.redirect = redirect;
       if (!expectedRedirect) row.problems.push({ level: "amber", kind: "redirect", message: `The page sends people to ${short(redirect)} on its own a few seconds after it loads.` });
+    }
+    if (content.readability) {
+      row.readability = { checked: content.readability.checked || 0, error: content.readability.error || "" };
+      for (const b of (content.readability.blended || []).slice(0, 8))
+        row.problems.push({ level: "red", kind: "blend", message: `"${b.text}" blends into the background: ${b.text_color} text on ${b.background} (contrast ${b.ratio}:1).` });
     }
     const r = C.checkPage(funnel, resolved, p, content);
     // A link the page doesn't show still counts when the page itself sends people there.
