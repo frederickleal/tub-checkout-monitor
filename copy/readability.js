@@ -182,7 +182,7 @@ function measure(items, png) {
     // Semi-transparent text shows the background through it.
     const fg = { r: t.r * t.a + bg.color.r * (1 - t.a), g: t.g * t.a + bg.color.g * (1 - t.a), b: t.b * t.a + bg.color.b * (1 - t.a) };
     const ratio = contrast(fg, bg.color);
-    if (ratio < BLEND && bg.share >= 0.35) found.push({ text: it.text, tag: it.tag, ratio: Math.round(ratio * 100) / 100, text_color: hex(fg), background: hex(bg.color), y: Math.round(it.pageY != null ? it.pageY : it.box.y) });
+    if (ratio < BLEND && bg.share >= 0.35) found.push({ i: it.i, text: it.text, tag: it.tag, ratio: Math.round(ratio * 100) / 100, text_color: hex(fg), background: hex(bg.color), y: Math.round(it.pageY != null ? it.pageY : it.box.y) });
   }
   return { checked, found };
 }
@@ -196,7 +196,7 @@ function findBlended(items, png) {
 // One line per piece of text, top of the page first.
 function tidy(found) {
   const seen = new Set();
-  return found.sort((a, b) => a.y - b.y).filter((f) => !seen.has(f.text) && seen.add(f.text));
+  return found.sort((a, b) => a.y - b.y).filter((f) => !seen.has(f.text) && seen.add(f.text)).map(({ i, ...f }) => f);
 }
 
 // Runs the whole check on an open Playwright tab. Leaves the page with its text hidden, so run
@@ -229,7 +229,20 @@ async function checkReadability(tab, { maxScreens = 30 } = {}) {
     found.push(...m.found);
     if (at.y < y - 1 || y + H >= at.end) break; // reached the bottom
   }
-  return { checked, blended: tidy(found) };
+  // Look again at each flagged piece of text on its own, after a longer wait, so a box that was
+  // still fading in when the page scrolled past it isn't reported.
+  const sure = [];
+  for (const f of found.slice(0, 12)) {
+    const it = byId.get(f.i);
+    if (!it) continue;
+    const at = await tab.evaluate((y) => { window.scrollTo(0, Math.max(0, y - window.innerHeight / 2)); return window.scrollY; }, f.y);
+    await tab.waitForTimeout(1500);
+    const here = (await tab.evaluate(onScreenInBrowser, [...byId.keys()].filter((k) => k !== f.i))).find((h) => h.i === f.i);
+    if (!here || here.covered) continue;
+    const png = await tab.screenshot({ animations: "disabled", caret: "hide", timeout: 30000 });
+    sure.push(...measure([{ ...it, box: here.box, pageY: at + here.box.y }], png).found);
+  }
+  return { checked, blended: tidy(sure) };
 }
 
 module.exports = { checkReadability, findBlended, collectInBrowser, onScreenInBrowser, decodePng, contrast, parseColor, BLEND };
