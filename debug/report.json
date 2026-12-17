@@ -1,0 +1,58 @@
+[
+  {
+    "url": "html:%3Chtml%3E%3Cbody%20style%3D%22margin%3A0%3Bbackground%3A%23FDFFF2%3Bfont-family%3AArial%22%3E%3Cheader%20style%3D%22position%3Asticky%3Btop%3A0%3Bbackground%3A%2323392F%3Bcolor%3A%23FDFFF2%3Bpadding%3A10px%22%3ETop%20bar%3C%2Fheader%3E%3Csection%20style%3D%22background%3A%2323392F%3Bpadding%3A60px%22%3E%3Ch1%20style%3D%22color%3A%23192520%22%3ELead%20with%20AI%3C%2Fh1%3E%3Cp%20style%3D%22color%3A%23FDFFF2%22%3EReadable%20line%3C%2Fp%3E%3C%2Fsection%3E%3Cdiv%20style%3D%22height%3A2500px%22%3E%3Cp%3ENormal%20dark%20text%20on%20light%3C%2Fp%3E%3C%2Fdiv%3E%3Csection%20style%3D%22background%3A%23192520%3Bpadding%3A40px%22%3E%3Cp%20style%3D%22color%3A%2323392F%22%3EHidden%20far%20down%3C%2Fp%3E%3C%2Fsection%3E%3Cspan%20style%3D%22position%3Aabsolute%3Bwidth%3A1px%3Bheight%3A1px%3Boverflow%3Ahidden%3Bclip%3Arect%280%2C0%2C0%2C0%29%22%3Esr%20only%20text%3C%2Fspan%3E%3C%2Fbody%3E%3C%2Fhtml%3E%0A",
+    "checked": 5,
+    "blended": [
+      {
+        "text": "Lead with AI",
+        "tag": "h1",
+        "ratio": 1.28,
+        "text_color": "#192520",
+        "background": "#23392f",
+        "y": 119
+      },
+      {
+        "text": "Hidden far down",
+        "tag": "p",
+        "ratio": 1.28,
+        "text_color": "#23392f",
+        "background": "#192520",
+        "y": 2844
+      }
+    ],
+    "details": [
+      {
+        "t": "Lead with AI",
+        "html": "<h1 style=\"color:#192520\" data-tub-rb=\"1\">Lead with AI</h1>",
+        "color": "rgba(0, 0, 0, 0)",
+        "fill": "rgba(0, 0, 0, 0)",
+        "rect": [
+          60,
+          119,
+          1160,
+          37
+        ],
+        "chain": [
+          "h1. bg=rgba(0, 0, 0, 0) img=none pos=static ov=visible op=1 disp=block vis=visible clip=auto/none tf=none h=37",
+          "section. bg=rgb(35, 57, 47) img=none pos=static ov=visible op=1 disp=block vis=visible clip=auto/none tf=none h=234"
+        ]
+      },
+      {
+        "t": "Hidden far down",
+        "html": "<p style=\"color:#23392F\" data-tub-rb=\"4\">Hidden far down</p>",
+        "color": "rgba(0, 0, 0, 0)",
+        "fill": "rgba(0, 0, 0, 0)",
+        "rect": [
+          40,
+          2844,
+          1200,
+          18
+        ],
+        "chain": [
+          "p. bg=rgba(0, 0, 0, 0) img=none pos=static ov=visible op=1 disp=block vis=visible clip=auto/none tf=none h=18",
+          "section. bg=rgb(25, 37, 32) img=none pos=static ov=visible op=1 disp=block vis=visible clip=auto/none tf=none h=130"
+        ]
+      }
+    ]
+  }
+]
