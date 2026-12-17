@@ -1,0 +1,12 @@
+{
+  "_about": "Where each funnel's activity comes from in TUB Data. views: landing pages counted in web.v_lp_views_daily (host + path). action: the thing people do there. sale = new buyers of the offer (first payment on it, from any page or sales call); signup = people joining the GHL list in ops.v_ghl_signup_touch; registration = Masterclass registrants.",
+  "ucl-dec26":          { "views": ["theuncommonleader.co/ucl"], "action": { "kind": "sale", "offer": "ucl", "label": "new member" } },
+  "calchat":            { "views": ["go.theuncommonbusiness.co/calchat"], "action": { "kind": "sale", "offer": "calchat", "label": "new buyer" } },
+  "a2a-waitlist":       { "views": ["go.theuncommonbusiness.co/a2a-waitlist-form"], "action": { "kind": "signup", "list": "a2a_spring27_waitlist", "label": "sign-up" } },
+  "newsletter":         { "views": ["optin.theuncommonbusiness.co/newsletter-page"], "action": { "kind": "signup", "list": "newsletter_optin", "label": "sign-up" } },
+  "ai-quick-start-lab": { "views": ["go.theuncommonbusiness.co/ai-quick-start-lab", "go.theuncommonbusiness.co/ai-quick-start-lab-evergreen"], "action": { "kind": "sale", "offer": "ai-qsl", "label": "new buyer" } },
+  "a2a-fall26":         { "views": ["go.theuncommonbusiness.co/a2a-fall-2026"], "action": null, "closed": "Enrollment is closed; the sales page sends people to the A2A waitlist." },
+  "bootcamp-2026":      { "views": ["go.theuncommonbusiness.co/bootcamp-2026", "go.theuncommonbusiness.co/ads-bootcamp-2026"], "action": { "kind": "sale", "offer": "aieb", "label": "new buyer" } },
+  "ai-org-chart-mc":    { "views": ["go.theuncommonbusiness.co/ai-org-chart-masterclass-2026", "go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026"], "action": { "kind": "registration", "label": "registration" } },
+  "fotf-waitlist":      { "views": ["go.theuncommonbusiness.co/fotf-waitlist"], "action": { "kind": "signup", "list": "fotf_waitlist", "label": "sign-up" } }
+}

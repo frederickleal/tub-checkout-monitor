@@ -176,6 +176,14 @@
   .acc .accbody { padding: 14px 16px 16px; }
   .acc .accbody .group { margin-top: 0; }
   @media (max-width: 700px) { .acc > summary { flex-wrap: wrap; } .acc .stally { width: 100%; justify-content: flex-start; padding-left: 22px; } }
+  /* activity: is the funnel still getting people? */
+  .act { display: inline-flex; align-items: center; gap: 5px; vertical-align: 3px; margin-left: 8px; font: 600 11.5px/1 var(--sans); letter-spacing: .02em; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+  .act::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .act.active { color: var(--good); background: var(--good-bg); }
+  .act.visits { color: var(--warn); background: var(--warn-bg); }
+  .act.quiet { color: var(--na); background: var(--na-bg); }
+  .actline { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-2); }
+  .actline small { color: var(--muted); }
   footer { margin-top: 24px; font-size: 12.5px; color: var(--muted); }
   #tip { position: fixed; pointer-events: none; background: var(--forest); color: var(--stone); font: 12.5px/1.4 var(--sans); padding: 6px 8px; border-radius: 6px; z-index: 9; max-width: 260px; }
   @media (max-width: 560px) { .wrap, .band-in { padding-inline: 16px; } h1 { font-size: 26px; } .kpi .val { font-size: 22px; } }
@@ -344,6 +352,44 @@
     </tr>`;
   }
 
+  // ------------------------------------------------------------ activity (activity.json, from TUB Data)
+  const ACT_WORD = { active: "Active", visits: "Visits only", quiet: "Quiet" };
+  const PLURAL = { "new member": "new members", "new buyer": "new buyers", "sign-up": "sign-ups", "registration": "registrations" };
+  const n = (x) => Number(x || 0).toLocaleString("en-US");
+  const many = (k, label) => `${n(k)} ${k === 1 ? label : PLURAL[label] || label + "s"}`;
+  const since = (iso) => {
+    const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (m < 60) return m < 1 ? "just now" : `${m} min ago`;
+    if (m < 48 * 60) return `${Math.round(m / 60)} h ago`;
+    return `on ${new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
+  };
+  const dayWord = (d) => {
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+    if (d === today) return "today";
+    return new Date(d + "T12:00:00Z").toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" });
+  };
+  // Short line for the funnel's collapsed row, and the full line inside it.
+  function actText(a) {
+    if (!a) return { pill: "", short: "", long: "" };
+    const pill = `<span class="act ${a.state}" data-tip="${esc(actTip(a.state))}">${ACT_WORD[a.state]}</span>`;
+    const st = a.action;
+    let short;
+    if (st && st.n7 > 0) short = `last ${st.label} ${since(st.last)}`;
+    else if (st) short = st.last ? `no ${PLURAL[st.label]} since ${new Date(st.last).toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : `no ${PLURAL[st.label]} yet`;
+    else short = a.closed ? "closed, sends people on" : "";
+    if (!st || st.n7 === 0) short += a.views.n7 ? ` · ${n(a.views.n7)} visits in 7 days` : " · no visits in 7 days";
+    const parts = [];
+    parts.push(a.views.n7 ? `${n(a.views.n7)} visits in the last 7 days (${n(a.views.n30)} in 30), last visit ${a.views.last ? dayWord(a.views.last) : "unknown"}` : `No visits in the last 7 days${a.views.last ? `; last visit ${dayWord(a.views.last)}` : ""}`);
+    if (st) parts.push(st.n7 ? `${many(st.n7, st.label)} in 7 days (${n(st.n30)} in 30), last one ${since(st.last)}` : st.last ? `No ${PLURAL[st.label]} in 7 days; the last one was ${since(st.last)}` : `No ${PLURAL[st.label]} yet`);
+    if (a.closed) parts.push(a.closed);
+    return { pill, short, long: parts.join(". ") + "." };
+  }
+  function actTip(state) {
+    return state === "active" ? "People took this funnel's step (bought, signed up or registered) in the last 7 days."
+      : state === "visits" ? "People still land on this funnel, but nobody took its step in the last 7 days."
+      : "No visits and nobody took its step in the last 7 days.";
+  }
+
   // ------------------------------------------------------------ funnel grid (copy-status.json)
   const CICON = { ok: ICON.PASS, warn: ICON.WARN, bad: ICON.FAIL, none: "", na: "" };
   const PWORD = { green: "All OK", amber: "Look", red: "Problem" };
@@ -355,12 +401,12 @@
     if (c.none) out.push(`<span class="chip" style="color:var(--muted)">${c.none} optional or not checked</span>`);
     return out.join("");
   }
-  function renderCopy(cs) {
+  function renderCopy(cs, act) {
     if (!cs || !cs.funnels || !cs.funnels.length) return;
     const list = cs.funnels.filter((f) => f.grid);
     const bad = list.filter((f) => f.status === "red").length, warn = list.filter((f) => f.status === "amber").length;
     $("#acc-title").textContent = `Funnels · ${list.length}` + (bad ? ` · ${bad} with a problem` : "") + (warn ? ` · ${warn} to look at` : "");
-    $("#copy").innerHTML = list.map((f) => funnelGrid(f, cs)).join("");
+    $("#copy").innerHTML = list.map((f) => funnelGrid(f, cs, act)).join("");
     restoreOpen();
   }
   // Keep open funnels open across the 5-minute refresh.
@@ -389,8 +435,9 @@
     saveOpen();
   });
   restoreOpen();
-  function funnelGrid(f, cs) {
+  function funnelGrid(f, cs, act) {
     const g = f.grid;
+    const A = actText(act && act.funnels && act.funnels[f.id]);
     const pageRow = Object.fromEntries(f.pages.map((p) => [p.id, p]));
     const head = `<tr><th class="ccol">Check</th>${g.pages.map((p) => { const r = pageRow[p.id] || {}; return `<th><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.label)}</a><span class="path">${esc(p.url.replace(/^https?:\/\/[^/]+/, ""))}</span>${r.status ? `<span class="pstat"><span class="chip ${PCHIP[r.status]}">${ICON[PCHIP[r.status]]}${PWORD[r.status]}</span></span>` : ""}</th>`; }).join("")}</tr>`;
     const body = g.groups.map((grp) => `<tr class="gh"><td>${esc(grp.label)}</td><td colspan="${g.pages.length}"></td></tr>` + grp.rows.map((row) => `<tr><td class="clabel">${esc(row.label)}</td>${g.pages.map((p) => {
@@ -409,10 +456,11 @@
     const notes = f.notes && f.notes.length ? `<p class="notes">${f.notes.map((n) => esc(n.message)).join("<br>")}</p>` : "";
     const first = look[0];
     const firstText = first ? first.html.replace(/<[^>]+>/g, "") : "";
-    const sub = `${g.pages.length} page${g.pages.length === 1 ? "" : "s"} · checked ${esc(fmtT(cs.updatedAt))}` + (first ? ` · <span class="issue">${esc(firstText.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'"))}</span>` : " · nothing to fix");
+    const sub = (A.short ? `${esc(A.short)} · ` : "") + `${g.pages.length} page${g.pages.length === 1 ? "" : "s"} · checked ${esc(fmtT(cs.updatedAt))}` + (first ? ` · <span class="issue">${esc(firstText.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'"))}</span>` : " · nothing to fix");
     return `<details class="acc funnel-acc" data-id="${esc(f.id)}">
-      <summary><span class="sdot ${f.status === "red" ? "red" : f.status === "amber" ? "amber" : ""}"></span><span class="sname"><b>${esc(f.label)}</b><small>${sub}</small></span><span class="stally">${tallyChips(g.counts)}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></summary>
+      <summary><span class="sdot ${f.status === "red" ? "red" : f.status === "amber" ? "amber" : ""}"></span><span class="sname"><b>${esc(f.label)}${A.pill}</b><small>${sub}</small></span><span class="stally">${tallyChips(g.counts)}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></summary>
       <div class="accbody">
+      ${A.long ? `<p class="actline"><b>People:</b> ${esc(A.long)} <small>From TUB Data, ${esc(fmtT(act.updatedAt))}.</small></p>` : ""}
       ${notes}
       <div class="legend"><span class="k"><span class="cell ok">${ICON.PASS}OK</span></span><span class="k"><span class="cell warn">${ICON.WARN}Look</span></span><span class="k"><span class="cell bad">${ICON.FAIL}Missing / Wrong</span> needs fixing</span><span class="k"><span class="cell na">Not needed</span> not on that page by design</span></div>
       <div class="tablewrap"><table class="grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>
@@ -448,7 +496,8 @@
       if (!s.ok) throw new Error("no status.json");
       const status = await s.json(); const history = h.ok ? await h.json() : [];
       render(status, history, false);
-      fetch("./copy-status.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).then((cs) => { renderCopy(cs); if (!status.summary.total) headerFromFunnels(cs); }).catch(() => {});
+      const get = (u) => fetch(u, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      Promise.all([get("./copy-status.json"), get("./activity.json")]).then(([cs, act]) => { renderCopy(cs, act); if (!status.summary.total) headerFromFunnels(cs); }).catch(() => {});
       setTimeout(() => location.reload(), 5 * 60000);   // keep an open tab current
     } catch {
       render(SAMPLE, sampleHistory(SAMPLE), true);

@@ -75,6 +75,7 @@ jobs:
             git show monitor-state:history.json > state/history.json 2>/dev/null || true
             git show monitor-state:copy-status.json    > state/copy-status.json    2>/dev/null || rm -f state/copy-status.json
             git show monitor-state:copy-baselines.json > state/copy-baselines.json 2>/dev/null || rm -f state/copy-baselines.json
+            git show monitor-state:activity.json > state/activity.json 2>/dev/null || rm -f state/activity.json
           fi
 
       - name: Run monitor
@@ -125,6 +126,7 @@ jobs:
           rm -rf /tmp/pub && mkdir -p /tmp/pub
           cp state/status.json state/history.json /tmp/pub/ 2>/dev/null || true
           cp state/copy-status.json state/copy-baselines.json /tmp/pub/ 2>/dev/null || true
+          cp state/activity.json /tmp/pub/ 2>/dev/null || true
           cp docs/index.html /tmp/pub/index.html
           cp -r docs/brand /tmp/pub/brand
           [ -d state/screenshots ] && cp -r state/screenshots /tmp/pub/ || true
