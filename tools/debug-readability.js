@@ -13,7 +13,8 @@ const UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML,
   for (const [n, url] of urls.entries()) {
     const ctx = await browser.newContext({ userAgent: UA, viewport: { width: 1280, height: 900 } });
     const tab = await ctx.newPage();
-    await tab.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    if (url.startsWith("html:")) await tab.setContent(decodeURIComponent(url.slice(5)));
+    else await tab.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
     await tab.waitForLoadState("networkidle", { timeout: 15000 }).catch(() => {});
     await tab.waitForTimeout(1500);
     const r = await R.checkReadability(tab);
