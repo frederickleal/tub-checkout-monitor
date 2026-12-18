@@ -2,7 +2,7 @@
 <meta name="description" content="TUB funnels at a glance: prices, dates, links, tracking and copy on every page, plus whether each checkout's payment form renders.">
 <link rel="icon" type="image/png" href="./brand/tub-monogram.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
 <style>
   /* TUB brand (2026): Evergreen, Deep Forest and Stone carry the page; Sage and Highlight are accents.
      Status colors keep their meaning: green = OK, Highlight = worth a look, red = wrong. */
@@ -22,26 +22,13 @@
     --na: #6E7D73;        --na-bg: #EEF1E8;
     --none: #C9D3C8;
     --bar: var(--evergreen);
-    --serif: "Season Mix", Georgia, "Times New Roman", serif;
+    --serif: "Season Mix", "Playfair Display", Georgia, serif;
     --sans: Inter, -apple-system, "Segoe UI", system-ui, sans-serif;
-    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground: #192520; --surface: #1F3028; --ink: #FDFFF2; --ink-2: #E4EADF; --muted: #A9B8AA;
-      --line: #2C4137; --line-strong: #4F6558; --band: #23392F;
-      --good: #B9DDB0; --good-bg: #26442F; --warn: #192520; --warn-bg: #F0FE91; --crit: #F3A08F; --crit-bg: #4A2520;
-      --na: #A9B8AA; --na-bg: #243830; --none: #3E5348; --bar: #9EAF9F;
-    }
-  }
-  :root[data-theme="dark"] {
-    --ground: #192520; --surface: #1F3028; --ink: #FDFFF2; --ink-2: #E4EADF; --muted: #A9B8AA;
-    --line: #2C4137; --line-strong: #4F6558; --band: #23392F;
-    --good: #B9DDB0; --good-bg: #26442F; --warn: #192520; --warn-bg: #F0FE91; --crit: #F3A08F; --crit-bg: #4A2520;
-    --na: #A9B8AA; --na-bg: #243830; --none: #3E5348; --bar: #9EAF9F;
+    --mono: Inter, -apple-system, "Segoe UI", system-ui, sans-serif;
+    --code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink-2); font: 400 15px/1.6 var(--sans); }
+  body { margin: 0; background: var(--ground); color: var(--ink-2); font: 400 15px/1.6 var(--sans); font-feature-settings: "tnum", "cv11"; -webkit-font-smoothing: antialiased; }
   .band { background: var(--band); color: var(--band-ink); }
   .band-in { max-width: 1100px; margin: 0 auto; padding: 22px 20px 26px; }
   .band .logo { display: block; height: 22px; width: auto; margin-bottom: 22px; }
@@ -62,7 +49,7 @@
   @media (prefers-reduced-motion: reduce) { .verdict.crit .dot { animation: none; } }
 
   .banner { margin: 0 0 18px; padding: 10px 14px; border: 1px dashed var(--line-strong); border-radius: 8px; color: var(--ink-2); font-size: 13.5px; background: var(--surface); }
-  .banner code { font-family: var(--mono); font-size: 12.5px; }
+  .banner code { font-family: var(--code); font-size: 12.5px; }
 
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 22px; }
   .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
@@ -109,7 +96,7 @@
   .explain p { margin: 0 0 6px; }
   .explain ul { margin: 0; padding-left: 18px; }
   .explain li { margin: 2px 0; }
-  .explain code { font-family: var(--mono); font-size: 12.5px; background: var(--ground); padding: 1px 5px; border-radius: 4px; }
+  .explain code { font-family: var(--code); font-size: 12.5px; background: var(--ground); padding: 1px 5px; border-radius: 4px; }
   .copy ul.probs { margin: 0; padding-left: 16px; }
   .copy ul.probs li { margin: 1px 0; }
   .copy ul.probs li.red { color: var(--crit); }
@@ -167,7 +154,7 @@
   .acc .sdot.amber { background: var(--forest); box-shadow: 0 0 0 3px var(--highlight); }
   .acc .sdot.red { background: var(--crit); }
   .acc .sname { flex: 1; min-width: 0; }
-  .acc .sname b { display: block; font: 500 19px/1.25 var(--serif); color: var(--ink); letter-spacing: -0.01em; }
+  .acc .sname b { display: block; font: 600 17px/1.3 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
   .acc .sname small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .acc .sname small .issue { color: var(--ink-2); }
   .acc .stally { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
