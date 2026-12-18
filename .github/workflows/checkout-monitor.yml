@@ -1,11 +1,11 @@
 name: Checkout monitor
 
 on:
-  # Schedule off (Dec 14, 2026): Frederick wants to review the funnel grid layout before
-  # anything runs on its own. Runs only when started by hand (Actions > Checkout monitor > Run workflow).
-  # To turn it back on, uncomment the two lines below.
-  # schedule:
-  #   - cron: "*/15 * * * *"
+  # Runs on its own 4 times a day (Frederick, Dec 18 2026): 8 AM, 12 PM, 4 PM and 8 PM
+  # Buenos Aires time (UTC-3), i.e. 11:00, 15:00, 19:00 and 23:00 UTC. GitHub can start
+  # scheduled runs some minutes late. Can still be started by hand any time.
+  schedule:
+    - cron: "0 11,15,19,23 * * *"
     # No scheduled daily summary: Slack only hears from the monitor when something is wrong
     # (down, still down, recovered, slow, or the monitor itself crashed). Run manually with
     # summary=true if you want one.
