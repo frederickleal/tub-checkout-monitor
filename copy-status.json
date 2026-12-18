@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T11:41:45.312Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/50287873784",
+  "updatedAt": "2026-12-18T12:11:30.710Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/50292429448",
   "funnels": [
     {
       "id": "ucl-dec26",
@@ -8,12 +8,18 @@
       "copyOwner": "Nick Muscolino",
       "status": "red",
       "notes": [],
+      "closed": {
+        "state": "closed",
+        "at": "2026-12-18T05:59:00.000Z",
+        "day": "Dec 17",
+        "text": "Enrollment closed Dec 17"
+      },
       "pages": [
         {
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-18T11:45:46.517Z",
+          "checkedAt": "2026-12-18T12:15:30.159Z",
           "problems": [
             {
               "level": "red",
@@ -26,71 +32,6 @@
               "kind": "tracking",
               "fact": "utm",
               "message": "UTM passthrough: Couldn't find the buy link to check."
-            },
-            {
-              "level": "red",
-              "kind": "missing",
-              "fact": "monthly_fee",
-              "message": "Monthly fee ($1,997) isn't on the page."
-            },
-            {
-              "level": "red",
-              "kind": "missing",
-              "fact": "seat_fee",
-              "message": "Team seat price ($500) isn't on the page."
-            },
-            {
-              "level": "red",
-              "kind": "missing",
-              "fact": "activation_fee",
-              "message": "Activation fee ($5,997) isn't on the page."
-            },
-            {
-              "level": "red",
-              "kind": "missing",
-              "fact": "cart_close",
-              "message": "Cart close date (Dec 17) isn't on the page."
-            },
-            {
-              "level": "red",
-              "kind": "missing",
-              "fact": "cart_window",
-              "message": "Activation-waiver window (Dec 8 to 17) isn't on the page."
-            },
-            {
-              "level": "red",
-              "kind": "missing",
-              "fact": "minimum_term",
-              "message": "Minimum commitment (months) (6) isn't on the page."
-            },
-            {
-              "level": "red",
-              "kind": "missing",
-              "fact": "reopen",
-              "message": "Next enrollment opens (Jun 2027) isn't on the page."
-            },
-            {
-              "level": "red",
-              "kind": "link",
-              "fact": "terms_link",
-              "message": "Terms link goes to https://theuncommonbusiness.co/terms, approved https://go.theuncommonbusiness.co/ucl-dec-2026-terms."
-            },
-            {
-              "level": "red",
-              "kind": "link",
-              "fact": "terms_link",
-              "message": "Terms link goes to https://theuncommonbusiness.co/affiliates/terms, approved https://go.theuncommonbusiness.co/ucl-dec-2026-terms."
-            },
-            {
-              "level": "red",
-              "kind": "missing",
-              "fact": "buy_link",
-              "message": "Buy button target isn't on the page."
-            },
-            {
-              "level": "amber",
-              "kind": "changed",
-              "message": "Copy changed since it was approved on 2026-12-14: 118 lines added, 418 removed."
             }
           ],
           "facts": {
@@ -178,129 +119,44 @@
             "checked": 15,
             "error": ""
           },
-          "diff": {
-            "added": [
-              "The next A2A cohort opens spring 2027.",
-              "Join the waitlist. →",
-              "Home",
-              "About",
-              "About UsSpeaking & Press",
-              "Programs",
-              "Case Studies",
-              "Articles"
-            ],
-            "removed": [
-              "Cart closes in · $5,997 activation fee waived until Dec 17",
-              "Text us",
-              "Text our team at",
-              "+1 (763) 206-2266",
-              "Copy number",
-              "Secure my seat",
-              "Uncommon Leaders · The Uncommon Business",
-              "Stay ahead with AI."
-            ],
-            "addedCount": 118,
-            "removedCount": 418
-          },
-          "approvedAt": "2026-12-14T15:28:56.557Z",
-          "approvedBy": "first run (auto)",
+          "baseline": "taken",
+          "approvedAt": "2026-12-18T12:15:30.166Z",
+          "approvedBy": "first run after enrollment closed (auto)",
           "status": "red"
         },
         {
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-18T11:45:46.794Z",
-          "problems": [
-            {
-              "level": "red",
-              "kind": "load",
-              "message": "Page didn't load (page.waitForSelector: Timeout 30000ms exceeded.)."
-            }
-          ],
+          "checkedAt": "2026-12-18T12:15:30.166Z",
+          "problems": [],
           "facts": {},
-          "tracking": [
-            {
-              "id": "meta_pixel",
-              "label": "Meta Pixel",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
-            },
-            {
-              "id": "ga4",
-              "label": "Google Analytics (GA4)",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
-            },
-            {
-              "id": "google_ads",
-              "label": "Google Ads",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
-            },
-            {
-              "id": "hotjar",
-              "label": "Hotjar (Contentsquare)",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
-            }
-          ],
-          "status": "red"
+          "closedGone": {
+            "how": "down",
+            "redirect": "",
+            "text": "Enrollment closed Dec 17"
+          },
+          "status": "green"
         },
         {
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-18T11:45:46.795Z",
-          "problems": [
-            {
-              "level": "red",
-              "kind": "load",
-              "message": "Page didn't load (page.waitForSelector: Timeout 30000ms exceeded.)."
-            }
-          ],
+          "checkedAt": "2026-12-18T12:15:30.166Z",
+          "problems": [],
           "facts": {},
-          "tracking": [
-            {
-              "id": "meta_pixel",
-              "label": "Meta Pixel",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
-            },
-            {
-              "id": "ga4",
-              "label": "Google Analytics (GA4)",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
-            },
-            {
-              "id": "google_ads",
-              "label": "Google Ads",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
-            },
-            {
-              "id": "hotjar",
-              "label": "Hotjar (Contentsquare)",
-              "status": "ok",
-              "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
-            }
-          ],
-          "status": "red"
+          "closedGone": {
+            "how": "down",
+            "redirect": "",
+            "text": "Enrollment closed Dec 17"
+          },
+          "status": "green"
         },
         {
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-18T11:45:46.796Z",
+          "checkedAt": "2026-12-18T12:15:30.166Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -373,11 +229,11 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
-            "checked": 32,
+            "checked": 30,
             "error": ""
           },
           "approvedAt": "2026-12-14T15:28:56.559Z",
@@ -417,24 +273,24 @@
                 "label": "Monthly fee",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Monthly fee ($1,997) isn't on the page."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
-                    "s": "ok",
-                    "t": "$1,997",
-                    "d": "Monthly fee: $1,997 (2× on the page)."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   }
                 }
               },
@@ -443,24 +299,24 @@
                 "label": "Team seat price",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Team seat price ($500) isn't on the page."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
-                    "s": "ok",
-                    "t": "$500",
-                    "d": "Team seat price: $500 (4× on the page)."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   }
                 }
               },
@@ -469,24 +325,24 @@
                 "label": "Activation fee",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Activation fee ($5,997) isn't on the page."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
-                    "s": "ok",
-                    "t": "$5,997",
-                    "d": "Activation fee: $5,997 (2× on the page)."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   }
                 }
               },
@@ -495,19 +351,19 @@
                 "label": "Cart close date",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Cart close date (Dec 17) isn't on the page."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Cart close date isn't part of the Alumni checkout page, so it isn't checked there."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "na",
@@ -521,24 +377,24 @@
                 "label": "Activation-waiver window",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Activation-waiver window (Dec 8 to 17) isn't on the page."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "terms": {
-                    "s": "ok",
-                    "t": "Dec 8 to 17",
-                    "d": "Activation-waiver window: Dec 8 to 17 (1× on the page)."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "checkout": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Activation-waiver window isn't part of the Checkout page, so it isn't checked there."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Activation-waiver window isn't part of the Alumni checkout page, so it isn't checked there."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   }
                 }
               },
@@ -547,24 +403,24 @@
                 "label": "Minimum commitment (months)",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Minimum commitment (months) (6) isn't on the page."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
-                    "s": "ok",
-                    "t": "6",
-                    "d": "Minimum commitment (months): 6 (1× on the page)."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   }
                 }
               },
@@ -573,14 +429,14 @@
                 "label": "Seats bookable on the checkout",
                 "cells": {
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "sales": {
                     "s": "na",
@@ -599,19 +455,19 @@
                 "label": "Terms effective date",
                 "cells": {
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
-                    "s": "ok",
-                    "t": "Dec 1, 2026",
-                    "d": "Terms effective date: Dec 1, 2026 (1× on the page)."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "sales": {
                     "s": "na",
@@ -625,19 +481,19 @@
                 "label": "Next enrollment opens",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Next enrollment opens (Jun 2027) isn't on the page."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "checkout": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Only the sales page says when enrollment opens again."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Only the sales page says when enrollment opens again."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "na",
@@ -651,14 +507,14 @@
                 "label": "Due today (no seats)",
                 "cells": {
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "sales": {
                     "s": "na",
@@ -682,19 +538,19 @@
                 "label": "Terms link",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Wrong",
-                    "d": "Terms link goes to https://theuncommonbusiness.co/terms, approved https://go.theuncommonbusiness.co/ucl-dec-2026-terms."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17. This is only checked while enrollment is open."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "na",
@@ -708,19 +564,19 @@
                 "label": "Buy button target",
                 "cells": {
                   "sales": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Buy button target isn't on the page."
+                    "s": "ok",
+                    "t": "Gone",
+                    "d": "Buy button target is off the page, as it should be: enrollment closed Dec 17."
                   },
                   "checkout": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Only the sales page has a buy button."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Only the sales page has a buy button."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "na",
@@ -743,20 +599,20 @@
                     "t": "Fires",
                     "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
                   },
-                  "checkout": {
-                    "s": "ok",
-                    "t": "Fires",
-                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
-                  },
-                  "alumni": {
-                    "s": "ok",
-                    "t": "Fires",
-                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
-                  },
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
                     "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   }
                 }
               },
@@ -769,20 +625,20 @@
                     "t": "Fires",
                     "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
-                  "checkout": {
-                    "s": "ok",
-                    "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
-                  },
-                  "alumni": {
-                    "s": "ok",
-                    "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
-                  },
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
                     "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   }
                 }
               },
@@ -795,20 +651,20 @@
                     "t": "Fires",
                     "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   },
-                  "checkout": {
-                    "s": "ok",
-                    "t": "Fires",
-                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
-                  },
-                  "alumni": {
-                    "s": "ok",
-                    "t": "Fires",
-                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
-                  },
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
                     "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   }
                 }
               },
@@ -821,20 +677,20 @@
                     "t": "Fires",
                     "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   },
-                  "checkout": {
-                    "s": "ok",
-                    "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
-                  },
-                  "alumni": {
-                    "s": "ok",
-                    "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
-                  },
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                  },
+                  "checkout": {
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
+                  },
+                  "alumni": {
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   }
                 }
               },
@@ -849,13 +705,13 @@
                   },
                   "checkout": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "The LP tracker only goes on landing pages (tracking SOP)."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "na",
@@ -875,13 +731,13 @@
                   },
                   "checkout": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Only the sales page sends people to checkout, so only it has UTMs to carry."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
                     "s": "na",
-                    "t": "Not needed",
-                    "d": "Only the sales page sends people to checkout, so only it has UTMs to carry."
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "na",
@@ -905,14 +761,14 @@
                     "d": "The page loaded."
                   },
                   "checkout": {
-                    "s": "bad",
-                    "t": "Down",
-                    "d": "Page didn't load (page.waitForSelector: Timeout 30000ms exceeded.)."
+                    "s": "ok",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, and the page is no longer up, as expected."
                   },
                   "alumni": {
-                    "s": "bad",
-                    "t": "Down",
-                    "d": "Page didn't load (page.waitForSelector: Timeout 30000ms exceeded.)."
+                    "s": "ok",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, and the page is no longer up, as expected."
                   },
                   "terms": {
                     "s": "ok",
@@ -931,19 +787,19 @@
                     "d": "Checked 15 pieces of text against what's behind them; none blend in."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 32 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 30 pieces of text against what's behind them; none blend in."
                   }
                 }
               },
@@ -952,14 +808,14 @@
                 "label": "Seat picker copy",
                 "cells": {
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "sales": {
                     "s": "na",
@@ -978,14 +834,14 @@
                 "label": "Terms line under the pay button",
                 "cells": {
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "sales": {
                     "s": "na",
@@ -1009,14 +865,14 @@
                     "d": "No placeholder or banned copy."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "ok",
@@ -1030,19 +886,19 @@
                 "label": "Same as approved copy",
                 "cells": {
                   "sales": {
-                    "s": "warn",
-                    "t": "Changed",
-                    "d": "Copy changed since it was approved on 2026-12-14: 118 lines added, 418 removed."
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-18 (first run after enrollment closed (auto))."
                   },
                   "checkout": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "alumni": {
-                    "s": "none",
-                    "t": "Not checked",
-                    "d": "The page didn't load."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed Dec 17, so this page isn't checked any more."
                   },
                   "terms": {
                     "s": "ok",
@@ -1055,11 +911,11 @@
           }
         ],
         "counts": {
-          "ok": 29,
-          "warn": 1,
-          "bad": 13,
-          "none": 27,
-          "na": 26
+          "ok": 19,
+          "warn": 0,
+          "bad": 2,
+          "none": 0,
+          "na": 75
         }
       }
     },
@@ -1069,12 +925,13 @@
       "copyOwner": "Nick Muscolino",
       "status": "amber",
       "notes": [],
+      "closed": null,
       "pages": [
         {
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/calchat",
-          "checkedAt": "2026-12-18T11:42:39.184Z",
+          "checkedAt": "2026-12-18T12:12:21.632Z",
           "problems": [
             {
               "level": "amber",
@@ -1152,7 +1009,7 @@
           "id": "checkout",
           "label": "Monthly checkout",
           "url": "https://go.theuncommonbusiness.co/calchat-pay-monthly",
-          "checkedAt": "2026-12-18T11:42:39.190Z",
+          "checkedAt": "2026-12-18T12:12:21.637Z",
           "problems": [
             {
               "level": "amber",
@@ -1221,7 +1078,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/calchat-terms-of-service",
-          "checkedAt": "2026-12-18T11:42:39.192Z",
+          "checkedAt": "2026-12-18T12:12:21.638Z",
           "problems": [
             {
               "level": "amber",
@@ -1261,7 +1118,7 @@
             }
           ],
           "readability": {
-            "checked": 48,
+            "checked": 46,
             "error": ""
           },
           "diff": {
@@ -1282,7 +1139,7 @@
           "id": "welcome",
           "label": "Welcome page",
           "url": "https://go.theuncommonbusiness.co/calchat-welcome",
-          "checkedAt": "2026-12-18T11:42:39.195Z",
+          "checkedAt": "2026-12-18T12:12:21.640Z",
           "problems": [
             {
               "level": "amber",
@@ -1604,7 +1461,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 48 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 46 pieces of text against what's behind them; none blend in."
                   },
                   "welcome": {
                     "s": "ok",
@@ -1683,12 +1540,13 @@
       "copyOwner": "",
       "status": "green",
       "notes": [],
+      "closed": null,
       "pages": [
         {
           "id": "form",
           "label": "Waitlist form",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-form",
-          "checkedAt": "2026-12-18T11:42:23.546Z",
+          "checkedAt": "2026-12-18T12:12:09.477Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1740,7 +1598,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553",
-          "checkedAt": "2026-12-18T11:42:23.552Z",
+          "checkedAt": "2026-12-18T12:12:09.481Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1786,7 +1644,7 @@
           "id": "confirm2",
           "label": "Confirmation (2nd page)",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation",
-          "checkedAt": "2026-12-18T11:42:23.554Z",
+          "checkedAt": "2026-12-18T12:12:09.482Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1816,7 +1674,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
@@ -1930,7 +1788,7 @@
                   "confirm2": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -2062,12 +1920,13 @@
       "copyOwner": "",
       "status": "green",
       "notes": [],
+      "closed": null,
       "pages": [
         {
           "id": "optin",
           "label": "Opt-in page",
           "url": "https://optin.theuncommonbusiness.co/newsletter-page",
-          "checkedAt": "2026-12-18T11:42:50.816Z",
+          "checkedAt": "2026-12-18T12:12:35.462Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2119,7 +1978,7 @@
           "id": "ty",
           "label": "Thank-you page",
           "url": "https://optin.theuncommonbusiness.co/newsletter-ty",
-          "checkedAt": "2026-12-18T11:42:50.820Z",
+          "checkedAt": "2026-12-18T12:12:35.466Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2345,12 +2204,13 @@
       "copyOwner": "",
       "status": "green",
       "notes": [],
+      "closed": null,
       "pages": [
         {
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab",
-          "checkedAt": "2026-12-18T11:43:47.793Z",
+          "checkedAt": "2026-12-18T12:13:29.790Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2402,7 +2262,7 @@
           "id": "evergreen",
           "label": "Evergreen sales page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-evergreen",
-          "checkedAt": "2026-12-18T11:43:47.797Z",
+          "checkedAt": "2026-12-18T12:13:29.793Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2454,7 +2314,7 @@
           "id": "checkout",
           "label": "Checkout (pay in full)",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout",
-          "checkedAt": "2026-12-18T11:43:47.800Z",
+          "checkedAt": "2026-12-18T12:13:29.795Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2499,7 +2359,7 @@
           "id": "checkout3",
           "label": "Checkout (3 payments)",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout-3pay",
-          "checkedAt": "2026-12-18T11:43:47.802Z",
+          "checkedAt": "2026-12-18T12:13:29.796Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2522,7 +2382,7 @@
               "label": "Google Ads",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Ads loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
@@ -2544,7 +2404,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/quickstart-lab-terms",
-          "checkedAt": "2026-12-18T11:43:47.804Z",
+          "checkedAt": "2026-12-18T12:13:29.797Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2589,7 +2449,7 @@
           "id": "thanks",
           "label": "Thank-you page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-thank-you",
-          "checkedAt": "2026-12-18T11:43:47.807Z",
+          "checkedAt": "2026-12-18T12:13:29.799Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2619,7 +2479,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
@@ -2839,7 +2699,7 @@
                   "checkout3": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Ads loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   },
                   "terms": {
                     "s": "ok",
@@ -2885,7 +2745,7 @@
                   "thanks": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -3088,16 +2948,22 @@
     },
     {
       "id": "a2a-fall26",
-      "label": "A2A Fall '26 (enrollment closed)",
+      "label": "A2A Fall '26",
       "copyOwner": "",
       "status": "amber",
       "notes": [],
+      "closed": {
+        "state": "closed",
+        "at": "",
+        "day": "",
+        "text": "Enrollment closed"
+      },
       "pages": [
         {
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/a2a-fall-2026",
-          "checkedAt": "2026-12-18T11:43:47.230Z",
+          "checkedAt": "2026-12-18T12:13:31.181Z",
           "problems": [
             {
               "level": "amber",
@@ -3176,7 +3042,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/a2a-fall26-terms",
-          "checkedAt": "2026-12-18T11:43:47.240Z",
+          "checkedAt": "2026-12-18T12:13:31.189Z",
           "problems": [
             {
               "level": "amber",
@@ -3216,7 +3082,7 @@
             }
           ],
           "readability": {
-            "checked": 31,
+            "checked": 29,
             "error": ""
           },
           "diff": {
@@ -3245,7 +3111,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-confirmation",
-          "checkedAt": "2026-12-18T11:43:47.243Z",
+          "checkedAt": "2026-12-18T12:13:31.192Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3268,7 +3134,7 @@
               "label": "Google Ads",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Ads loaded and sent 8 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
@@ -3314,9 +3180,9 @@
                 "label": "Waitlist link",
                 "cells": {
                   "sales": {
-                    "s": "ok",
-                    "t": "Sends there",
-                    "d": "The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form on its own after a few seconds."
+                    "s": "na",
+                    "t": "Closed",
+                    "d": "Enrollment closed. This is only checked while enrollment is open."
                   },
                   "terms": {
                     "s": "na",
@@ -3394,7 +3260,7 @@
                   "confirm": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Ads loaded and sent 8 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -3478,7 +3344,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 31 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 29 pieces of text against what's behind them; none blend in."
                   },
                   "confirm": {
                     "s": "ok",
@@ -3533,11 +3399,11 @@
           }
         ],
         "counts": {
-          "ok": 23,
+          "ok": 22,
           "warn": 2,
           "bad": 0,
           "none": 0,
-          "na": 5
+          "na": 6
         }
       }
     },
@@ -3547,12 +3413,13 @@
       "copyOwner": "",
       "status": "red",
       "notes": [],
+      "closed": null,
       "pages": [
         {
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/bootcamp-2026",
-          "checkedAt": "2026-12-18T11:44:44.009Z",
+          "checkedAt": "2026-12-18T12:14:34.931Z",
           "problems": [
             {
               "level": "amber",
@@ -3632,7 +3499,7 @@
           },
           "diff": {
             "added": [
-              "No bots here, just our team"
+              "Ask us anything about the bootcamp"
             ],
             "removed": [
               "Curious about something? Text us"
@@ -3648,7 +3515,7 @@
           "id": "ads",
           "label": "Ads sales page",
           "url": "https://go.theuncommonbusiness.co/ads-bootcamp-2026",
-          "checkedAt": "2026-12-18T11:44:44.017Z",
+          "checkedAt": "2026-12-18T12:14:34.936Z",
           "problems": [
             {
               "level": "amber",
@@ -3738,7 +3605,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/bootcamp-2026-confirmation",
-          "checkedAt": "2026-12-18T11:44:44.024Z",
+          "checkedAt": "2026-12-18T12:14:34.940Z",
           "problems": [
             {
               "level": "red",
@@ -4107,12 +3974,13 @@
       "copyOwner": "",
       "status": "red",
       "notes": [],
+      "closed": null,
       "pages": [
         {
           "id": "register",
           "label": "Sign-up page",
           "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026",
-          "checkedAt": "2026-12-18T11:44:23.193Z",
+          "checkedAt": "2026-12-18T12:14:04.464Z",
           "problems": [
             {
               "level": "amber",
@@ -4181,7 +4049,7 @@
           "id": "ads",
           "label": "Ads sign-up page",
           "url": "https://go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026",
-          "checkedAt": "2026-12-18T11:44:23.200Z",
+          "checkedAt": "2026-12-18T12:14:04.469Z",
           "problems": [
             {
               "level": "amber",
@@ -4250,7 +4118,7 @@
           "id": "replay",
           "label": "Replay page",
           "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026-replay-page",
-          "checkedAt": "2026-12-18T11:44:23.204Z",
+          "checkedAt": "2026-12-18T12:14:04.472Z",
           "problems": [
             {
               "level": "red",
@@ -4593,12 +4461,13 @@
       "copyOwner": "",
       "status": "red",
       "notes": [],
+      "closed": null,
       "pages": [
         {
           "id": "form",
           "label": "Waitlist form",
           "url": "https://go.theuncommonbusiness.co/fotf-waitlist",
-          "checkedAt": "2026-12-18T11:44:53.183Z",
+          "checkedAt": "2026-12-18T12:14:33.768Z",
           "problems": [
             {
               "level": "red",
@@ -4663,7 +4532,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/fotf-waitlist-confirmation",
-          "checkedAt": "2026-12-18T11:44:53.187Z",
+          "checkedAt": "2026-12-18T12:14:33.771Z",
           "problems": [
             {
               "level": "red",
@@ -4899,7 +4768,7 @@
   ],
   "summary": {
     "pages": 30,
-    "red": 7,
+    "red": 5,
     "amber": 10
   }
 }
