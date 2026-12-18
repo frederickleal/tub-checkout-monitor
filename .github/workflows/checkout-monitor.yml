@@ -131,7 +131,10 @@ jobs:
           cp state/status.json state/history.json /tmp/pub/ 2>/dev/null || true
           cp state/copy-status.json state/copy-baselines.json /tmp/pub/ 2>/dev/null || true
           cp state/slack-decisions.json /tmp/pub/ 2>/dev/null || true
-          cp state/activity.json /tmp/pub/ 2>/dev/null || true
+          # activity.json is written by a scheduled Claude routine straight to monitor-state.
+          # Take the newest copy at publish time, so a routine push during this run is kept.
+          git fetch -q origin monitor-state 2>/dev/null || true
+          git show origin/monitor-state:activity.json > /tmp/pub/activity.json 2>/dev/null || cp state/activity.json /tmp/pub/ 2>/dev/null || true
           cp docs/index.html /tmp/pub/index.html
           cp -r docs/brand /tmp/pub/brand
           [ -d state/screenshots ] && cp -r state/screenshots /tmp/pub/ || true
