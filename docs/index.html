@@ -160,7 +160,7 @@
   .acc .sdot.amber { background: var(--forest); box-shadow: 0 0 0 3px var(--highlight); }
   .acc .sdot.red { background: var(--crit); }
   .acc .sname { flex: 1; min-width: 0; }
-  .acc .sname b { display: block; font: 600 17px/1.3 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
+  .acc .sname > b { display: block; font: 600 17px/1.3 var(--sans); color: var(--ink); letter-spacing: -0.01em; }
   .acc .sname small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .acc .sname small .issue { color: var(--ink-2); }
   .acc .stally { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
@@ -178,7 +178,7 @@
   .enr { display: inline-flex; align-items: center; vertical-align: 3px; margin-left: 8px; font: 600 11.5px/1 var(--sans); letter-spacing: .02em; padding: 3px 8px; border-radius: 999px; white-space: nowrap; color: var(--na); border: 1px solid var(--line); }
   .actline { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-2); }
   .actline small { color: var(--muted); }
-  .sname small .actlast { color: var(--ink); font-weight: 700; }
+  .sname small .actlast { display: inline; font: inherit; font-weight: 600; color: var(--ink); }
   footer { margin-top: 24px; font-size: 12.5px; color: var(--muted); }
   #tip { position: fixed; pointer-events: none; background: var(--forest); color: var(--stone); font: 12.5px/1.4 var(--sans); padding: 6px 8px; border-radius: 6px; z-index: 9; max-width: 260px; }
   @media (max-width: 560px) { .wrap, .band-in { padding-inline: 16px; } h1 { font-size: 26px; } .kpi .val { font-size: 22px; } }
@@ -481,7 +481,7 @@
     const v = $("#verdict");
     v.className = "verdict " + (c.bad ? "crit" : c.warn ? "warn" : "ok");
     $("#verdict-text").textContent = c.bad ? `${c.bad} check${c.bad > 1 ? "s" : ""} wrong` : c.warn ? `${c.warn} to look at` : `All ${c.ok} checks OK`;
-    $("#meta").innerHTML = `Last run <b>${esc(fmtT(cs.updatedAt))}</b> (${esc(ago(cs.updatedAt))}) · runs when started by hand for now` + (cs.runUrl ? ` · <a href="${esc(cs.runUrl)}" style="color:inherit">run log</a>` : "");
+    $("#meta").innerHTML = `Last run <b>${esc(fmtT(cs.updatedAt))}</b> (${esc(ago(cs.updatedAt))}) · runs at 8 AM, 12 PM, 4 PM and 8 PM Buenos Aires time` + (cs.runUrl ? ` · <a href="${esc(cs.runUrl)}" style="color:inherit">run log</a>` : "");
     $("#banner").hidden = true;
   }
 
