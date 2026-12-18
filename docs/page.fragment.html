@@ -146,7 +146,7 @@
   .look h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
   .look ul { margin: 0; padding-left: 18px; }
   .look li { margin: 3px 0; color: var(--ink-2); }
-  .look li.bad b { color: var(--crit); } .look li.warn b { color: var(--ink); background: var(--highlight); padding: 0 3px; border-radius: 3px; }
+  .look li.bad b { color: var(--crit); } .look li.warn b { color: var(--forest); background: var(--highlight); padding: 0 3px; border-radius: 3px; }
   .look details { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
   .look details pre { white-space: pre-wrap; font: 12px/1.4 var(--mono); margin: 4px 0 0; }
   .section-title { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 34px 0 10px; display: flex; align-items: center; gap: 10px; }
@@ -407,7 +407,8 @@
   function renderCopy(cs, act) {
     if (!cs || !cs.funnels || !cs.funnels.length) return;
     const RANK = { active: 0, visits: 1, quiet: 2 };
-    const rank = (f) => { const a = act && act.funnels && act.funnels[f.id]; return a && a.state in RANK ? RANK[a.state] : 3; };
+    // Closed funnels go last: their people numbers are from before the close.
+    const rank = (f) => { if (f.closed && f.closed.state === "closed") return 4; const a = act && act.funnels && act.funnels[f.id]; return a && a.state in RANK ? RANK[a.state] : 3; };
     const list = cs.funnels.filter((f) => f.grid).map((f, i) => [f, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map((x) => x[0]);
     const bad = list.filter((f) => f.status === "red").length, warn = list.filter((f) => f.status === "amber").length;
     $("#acc-title").textContent = `Funnels · ${list.length}` + (bad ? ` · ${bad} with a problem` : "") + (warn ? ` · ${warn} to look at` : "");
@@ -467,7 +468,7 @@
       : `<span class="enr" data-tip="${esc(C.text)}. After that the monitor expects the checkouts to be down and the buy link gone.">Closes ${esc(C.day)}</span>`;
     const sub = (A.short ? `${A.short} · ` : "") + `${g.pages.length} page${g.pages.length === 1 ? "" : "s"} · checked ${esc(fmtT(cs.updatedAt))}` + (first ? ` · <span class="issue">${esc(firstText.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'"))}</span>` : " · nothing to fix");
     return `<details class="acc funnel-acc" data-id="${esc(f.id)}">
-      <summary><span class="sdot ${f.status === "red" ? "red" : f.status === "amber" ? "amber" : ""}"></span><span class="sname"><b>${esc(f.label)}${enr}${A.pill}</b><small>${sub}</small></span><span class="stally">${tallyChips(g.counts)}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></summary>
+      <summary><span class="sdot ${f.status === "red" ? "red" : f.status === "amber" ? "amber" : ""}"></span><span class="sname"><b>${esc(f.label)}${enr}${C && C.state === "closed" ? "" : A.pill}</b><small>${sub}</small></span><span class="stally">${tallyChips(g.counts)}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></summary>
       <div class="accbody">
       ${A.long ? `<p class="actline"><b>People:</b> ${esc(A.long)} <small>From TUB Data, ${esc(fmtT(act.updatedAt))}.</small></p>` : ""}
       ${notes}

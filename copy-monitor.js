@@ -277,7 +277,11 @@ async function runFunnel(funnel, baselines) {
     if (tracking[p.id]) {
       row.tracking = T.checkTracking(funnel, p.id, tracking[p.id]);
       // UTMs only matter on the way to checkout, so they stop with enrollment.
-      if (CL.isClosed(cs)) for (const t of row.tracking) if (t.id === "utm") { t.status = "na"; t.text = "Closed"; t.detail = `${cs.text}, so there's no checkout to carry UTMs to.`; }
+      if (CL.isClosed(cs)) for (const t of row.tracking) {
+        if (t.id === "utm") { t.status = "na"; t.text = "Closed"; t.detail = `${cs.text}, so there's no checkout to carry UTMs to.`; }
+        // The LP tracker measures the funnel's landing page; once closed the page is no longer that.
+        if (t.id === "lp_tracker" && t.status !== "ok") { t.status = "na"; t.text = "Closed"; t.detail = `${cs.text}, so the TUB LP tracker isn't needed on this page any more.`; }
+      }
       // A page that only passes people on to the next page: a missing tag there is worth knowing,
       // but the visit still records on the page it sends them to.
       if (expectedRedirect) for (const t of row.tracking) if (t.status === "bad" && t.text === "Missing") {
