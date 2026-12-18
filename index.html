@@ -185,11 +185,12 @@
   /* activity: is the funnel still getting people? */
   .act { display: inline-flex; align-items: center; gap: 5px; vertical-align: 3px; margin-left: 8px; font: 600 11.5px/1 var(--sans); letter-spacing: .02em; padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
   .act::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .act.active { color: var(--good); background: var(--good-bg); }
-  .act.visits { color: var(--warn); background: var(--warn-bg); }
+  .act.active { color: var(--forest); background: var(--highlight); }
+  .act.visits { color: var(--good); background: var(--good-bg); }
   .act.quiet { color: var(--na); background: var(--na-bg); }
   .actline { margin: 0 0 12px; font-size: 13.5px; color: var(--ink-2); }
   .actline small { color: var(--muted); }
+  .sname small .actlast { color: var(--ink); font-weight: 700; }
   footer { margin-top: 24px; font-size: 12.5px; color: var(--muted); }
   #tip { position: fixed; pointer-events: none; background: var(--forest); color: var(--stone); font: 12.5px/1.4 var(--sans); padding: 6px 8px; border-radius: 6px; z-index: 9; max-width: 260px; }
   @media (max-width: 560px) { .wrap, .band-in { padding-inline: 16px; } h1 { font-size: 26px; } .kpi .val { font-size: 22px; } }
@@ -380,13 +381,14 @@
   // Short line for the funnel's collapsed row, and the full line inside it.
   function actText(a) {
     if (!a) return { pill: "", short: "", long: "" };
+    const B = (t) => `<b class="actlast">${esc(t)}</b>`;
     const pill = `<span class="act ${a.state}" data-tip="${esc(actTip(a.state))}">${ACT_WORD[a.state]}</span>`;
     const st = a.action;
     let short;
-    if (st && st.n7 > 0) short = `last ${st.label} ${since(st.last)}`;
-    else if (st) short = st.last ? `no ${PLURAL[st.label]} since ${new Date(st.last).toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : `no ${PLURAL[st.label]} yet`;
-    else short = a.closed ? "closed, sends people on" : "";
-    if (!st || st.n7 === 0) short += a.views.n7 ? ` · ${n(a.views.n7)} visits in 7 days` : " · no visits in 7 days";
+    if (st && st.n7 > 0) short = B(`last ${st.label} ${since(st.last)}`);
+    else if (st) short = B(st.last ? `no ${PLURAL[st.label]} since ${new Date(st.last).toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : `no ${PLURAL[st.label]} yet`);
+    else short = a.closed ? esc("closed, sends people on") : "";
+    if (!st || st.n7 === 0) short += esc(a.views.n7 ? ` · ${n(a.views.n7)} visits in 7 days` : " · no visits in 7 days");
     const parts = [];
     parts.push(a.views.n7 ? `${n(a.views.n7)} visits in the last 7 days (${n(a.views.n30)} in 30), last visit ${a.views.last ? dayWord(a.views.last) : "unknown"}` : `No visits in the last 7 days${a.views.last ? `; last visit ${dayWord(a.views.last)}` : ""}`);
     if (st) parts.push(st.n7 ? `${many(st.n7, st.label)} in 7 days (${n(st.n30)} in 30), last one ${since(st.last)}` : st.last ? `No ${PLURAL[st.label]} in 7 days; the last one was ${since(st.last)}` : `No ${PLURAL[st.label]} yet`);
@@ -412,7 +414,9 @@
   }
   function renderCopy(cs, act) {
     if (!cs || !cs.funnels || !cs.funnels.length) return;
-    const list = cs.funnels.filter((f) => f.grid);
+    const RANK = { active: 0, visits: 1, quiet: 2 };
+    const rank = (f) => { const a = act && act.funnels && act.funnels[f.id]; return a && a.state in RANK ? RANK[a.state] : 3; };
+    const list = cs.funnels.filter((f) => f.grid).map((f, i) => [f, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map((x) => x[0]);
     const bad = list.filter((f) => f.status === "red").length, warn = list.filter((f) => f.status === "amber").length;
     $("#acc-title").textContent = `Funnels · ${list.length}` + (bad ? ` · ${bad} with a problem` : "") + (warn ? ` · ${warn} to look at` : "");
     $("#copy").innerHTML = list.map((f) => funnelGrid(f, cs, act)).join("");
@@ -465,7 +469,7 @@
     const notes = f.notes && f.notes.length ? `<p class="notes">${f.notes.map((n) => esc(n.message)).join("<br>")}</p>` : "";
     const first = look[0];
     const firstText = first ? first.html.replace(/<[^>]+>/g, "") : "";
-    const sub = (A.short ? `${esc(A.short)} · ` : "") + `${g.pages.length} page${g.pages.length === 1 ? "" : "s"} · checked ${esc(fmtT(cs.updatedAt))}` + (first ? ` · <span class="issue">${esc(firstText.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'"))}</span>` : " · nothing to fix");
+    const sub = (A.short ? `${A.short} · ` : "") + `${g.pages.length} page${g.pages.length === 1 ? "" : "s"} · checked ${esc(fmtT(cs.updatedAt))}` + (first ? ` · <span class="issue">${esc(firstText.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'"))}</span>` : " · nothing to fix");
     return `<details class="acc funnel-acc" data-id="${esc(f.id)}">
       <summary><span class="sdot ${f.status === "red" ? "red" : f.status === "amber" ? "amber" : ""}"></span><span class="sname"><b>${esc(f.label)}${A.pill}</b><small>${sub}</small></span><span class="stally">${tallyChips(g.counts)}</span><svg class="chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6"/></svg></summary>
       <div class="accbody">
