@@ -32,7 +32,9 @@ const { checkReadability } = require("./copy/readability");
 const T = require("./copy/tracking");
 const { buildGrid } = require("./copy/grid");
 const CL = require("./copy/closed");
+const SD = require("./copy/slack-decisions");
 const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+const fmtDay = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
 const args = process.argv.slice(2);
 const arg = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : dflt; };
@@ -47,6 +49,8 @@ const STATUS_PAGE_URL = process.env.STATUS_PAGE_URL || "";
 const RUN_URL = process.env.RUN_URL || "";
 
 const STATUS_FILE = path.join(STATE_DIR, "copy-status.json");
+const SLACK_FILE = path.join(STATE_DIR, "slack-decisions.json");
+const SLACK_TOKEN = process.env.SLACK_READ_TOKEN || "";
 const BASELINE_FILE = path.join(STATE_DIR, "copy-baselines.json");
 
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
@@ -247,7 +251,7 @@ function wantsApproval(funnelId, pageId) {
   return APPROVE.includes("all") || APPROVE.includes(funnelId) || APPROVE.includes(pageId) || APPROVE.includes(`${funnelId}:${pageId}`);
 }
 
-async function runFunnel(funnel, baselines) {
+async function runFunnel(funnel, baselines, slackState) {
   const apis = await fetchApis(funnel);
   const resolved = C.resolveFacts(funnel, apis);
   const contents = await readAll(funnel);
@@ -326,7 +330,14 @@ async function runFunnel(funnel, baselines) {
     } else if (b.hash !== h) {
       const d = C.diffBaseline(r.text, b.text);
       row.diff = d;
-      row.problems.push({ level: "amber", kind: "changed", message: `Copy changed since it was approved on ${b.approvedAt.slice(0, 10)}: ${d.addedCount} line${d.addedCount === 1 ? "" : "s"} added, ${d.removedCount} removed.` });
+      // Is every changed line covered by a decision approved in Slack (decisions/<funnel>.json)?
+      const m = SD.matchDecisions(funnel.id, p.id, d);
+      if (m) row.decision = m;
+      const by = m && m.decisions.map((x) => `${x.approved_by}'s ${fmtDay(x.date)} decision`).filter((v, i, a) => a.indexOf(v) === i).join(" and ");
+      const counts = `${d.addedCount} line${d.addedCount === 1 ? "" : "s"} added, ${d.removedCount} removed`;
+      if (m && m.covered && !m.signoff) { /* approved in Slack: no problem to show */ }
+      else if (m && m.covered) row.problems.push({ level: "amber", kind: "changed", signoff: true, message: `Copy changed since ${b.approvedAt.slice(0, 10)} (${counts}). It matches ${by} in Slack, but no sign-off from ${m.signoff} is on record.` });
+      else row.problems.push({ level: "amber", kind: "changed", message: `Copy changed since it was approved on ${b.approvedAt.slice(0, 10)}: ${counts}.` + (by ? ` Some of it matches ${by} in Slack; ${m.uncovered.length} line${m.uncovered.length === 1 ? "" : "s"} match no approved decision.` : m ? " None of it matches an approved decision in Slack." : "") });
     }
     row.approvedAt = base[key].approvedAt;
     row.approvedBy = base[key].approvedBy;
@@ -339,8 +350,14 @@ async function runFunnel(funnel, baselines) {
     row.status = C.statusOf(row.problems);
   }
   const notes = CL.isClosed(cs) ? resolved.notes.filter((n) => ((funnel.after_close || {}).keep_links || []).includes(n.fact)) : resolved.notes;
+  // New Slack messages about this funnel that nobody has reviewed yet (links only, never text).
+  const slackOpen = SD.openFor(funnel.id, slackState);
+  if (slackOpen.length) {
+    const who = [...new Set(slackOpen.map((i) => i.authorName))].join(", ");
+    notes.push({ level: "amber", kind: "slack", message: `${slackOpen.length} new Slack message${slackOpen.length === 1 ? "" : "s"} about this funnel to review (${who}). Check whether the pages should change.` });
+  }
   const status = C.statusOf([...notes, ...pages.flatMap((p) => p.problems)]);
-  return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, closed: cs, pages, grid: buildGrid(funnel, pages, cs) };
+  return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, closed: cs, pages, slack: slackOpen, grid: buildGrid(funnel, pages, cs) };
 }
 
 // ------------------------------------------------------------------ Slack (red only)
@@ -378,13 +395,17 @@ async function main() {
     console.log(`Last copy check was ${Math.round((Date.parse(now()) - Date.parse(prev.updatedAt)) / 60000)} min ago (runs every ${EVERY_MIN} min). Skipping.`);
     return;
   }
+  // Slack first: read new decisions since the last run before checking the pages.
+  const slack = await SD.scanSlack({ token: SLACK_TOKEN, state: readJson(SLACK_FILE, null), nowIso: now() });
+  if (slack.connected) writeJson(SLACK_FILE, slack.state);
+  console.log(slack.connected ? `Slack: ${slack.error ? `read failed (${slack.error})` : `${slack.found} new message${slack.found === 1 ? "" : "s"} to review`}` : "Slack: not connected (no SLACK_READ_TOKEN)");
   const baselines = readJson(BASELINE_FILE, {});
   const funnels = loadFunnels();
-  const out = { updatedAt: now(), runUrl: RUN_URL, funnels: [] };
+  const out = { updatedAt: now(), runUrl: RUN_URL, funnels: [], slack: { connected: slack.connected, checkedAt: slack.state.checkedAt || "", error: slack.error || "", found: slack.found } };
   // A few funnels at a time (each opens its own browser), so the run stays short as funnels are added.
   const results = new Array(funnels.length);
   let next = 0;
-  const worker = async () => { while (next < funnels.length) { const i = next++; results[i] = await runFunnel(funnels[i], baselines); } };
+  const worker = async () => { while (next < funnels.length) { const i = next++; results[i] = await runFunnel(funnels[i], baselines, slack.state); } };
   await Promise.all(Array.from({ length: Math.min(PARALLEL, funnels.length) }, worker));
   out.funnels.push(...results);
   // Keep funnels that weren't checked this run (--funnel) on the page.

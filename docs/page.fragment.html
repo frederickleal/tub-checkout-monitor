@@ -133,6 +133,12 @@
   .legend span.k { display: inline-flex; align-items: center; gap: 6px; }
   .look { margin: 10px 0 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: 13.5px; }
   .look h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+  .slackbox { margin: 0 0 12px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line, rgba(158,175,159,.35)); font-size: 13px; }
+  .slackbox h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+  .slackbox ul { margin: 0 0 6px; padding-left: 18px; }
+  .slackbox ul:last-child { margin-bottom: 0; }
+  .slackbox a { color: var(--highlight, #F0FE91); }
+  .slackbox small { color: var(--muted); }
   .look ul { margin: 0; padding-left: 18px; }
   .look li { margin: 3px 0; color: var(--ink-2); }
   .look li.bad b { color: var(--crit); } .look li.warn b { color: var(--forest); background: var(--highlight); padding: 0 3px; border-radius: 3px; }
@@ -449,6 +455,14 @@
     const diffs = f.pages.filter((p) => p.diff && (p.diff.added.length || p.diff.removed.length)).map((p) =>
       `<details><summary>What changed on ${esc(p.label)}</summary><pre>${p.diff.removed.map((l) => "− " + esc(l)).join("\n")}${p.diff.removed.length && p.diff.added.length ? "\n" : ""}${p.diff.added.map((l) => "+ " + esc(l)).join("\n")}</pre></details>`).join("");
     const notes = f.notes && f.notes.length ? `<p class="notes">${f.notes.map((n) => esc(n.message)).join("<br>")}</p>` : "";
+    // Slack: decisions that cover a copy change, and new messages to review (links only).
+    const used = new Map();
+    for (const p of f.pages) for (const d of (p.decision && p.decision.decisions) || []) { const u = used.get(d.id) || { ...d, pages: [] }; u.pages.push(p.label); used.set(d.id, u); }
+    const day = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Argentina/Buenos_Aires" });
+    const slackHtml = (used.size || (f.slack && f.slack.length)) ? `<div class="slackbox">
+      ${used.size ? `<h3>Approved in Slack</h3><ul>${[...used.values()].map((d) => `<li><b>${esc(d.summary)}</b> · ${esc(d.approved_by)}, ${esc(day(d.date + "T15:00:00Z"))} · ${esc(d.pages.join(", "))} · <a href="${esc(d.slack)}" target="_blank" rel="noopener">Slack</a></li>`).join("")}</ul>` : ""}
+      ${f.slack && f.slack.length ? `<h3>New in Slack to review</h3><ul>${f.slack.slice(0, 8).map((i) => `<li>${esc(i.authorName)}${i.reply ? " (thread reply)" : ""} · #${esc(i.channelName)} · ${esc(fmtT(i.at))} · <a href="${esc(i.link)}" target="_blank" rel="noopener">Open in Slack</a></li>`).join("")}</ul>${f.slack.length > 8 ? `<small>${f.slack.length - 8} more</small>` : ""}` : ""}
+    </div>` : "";
     const first = look[0];
     const firstText = first ? first.html.replace(/<[^>]+>/g, "") : "";
     const C = f.closed;
@@ -461,6 +475,7 @@
       <div class="accbody">
       ${A.long ? `<p class="actline"><b>People:</b> ${esc(A.long)} <small>From TUB Data, ${esc(fmtT(act.updatedAt))}.</small></p>` : ""}
       ${notes}
+      ${slackHtml}
       <div class="legend"><span class="k"><span class="cell ok">${ICON.PASS}OK</span></span><span class="k"><span class="cell warn">${ICON.WARN}Look</span></span><span class="k"><span class="cell bad">${ICON.FAIL}Missing / Wrong</span> needs fixing</span><span class="k"><span class="cell na">Not needed</span> not on that page by design</span></div>
       <div class="tablewrap"><table class="grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>
       ${look.length || diffs ? `<div class="look"><h3>To look at</h3>${look.length ? `<ul>${look.map((x) => `<li class="${x.s}">${x.html}</li>`).join("")}</ul>` : ""}${diffs}</div>` : ""}
@@ -474,7 +489,9 @@
     const v = $("#verdict");
     v.className = "verdict " + (c.bad ? "crit" : c.warn ? "warn" : "ok");
     $("#verdict-text").textContent = c.bad ? `${c.bad} check${c.bad > 1 ? "s" : ""} wrong` : c.warn ? `${c.warn} to look at` : `All ${c.ok} checks OK`;
-    $("#meta").innerHTML = `Last run <b>${esc(fmtT(cs.updatedAt))}</b> (${esc(ago(cs.updatedAt))}) · runs at 8 AM and 6 PM Buenos Aires time` + (cs.runUrl ? ` · <a href="${esc(cs.runUrl)}" style="color:inherit">run log</a>` : "");
+    const sl = cs.slack;
+    const slackMeta = !sl ? "" : !sl.connected ? " · Slack decisions: not connected yet" : sl.error ? " · Slack decisions: couldn't read Slack this run" : ` · Slack read ${esc(fmtT(sl.checkedAt))}`;
+    $("#meta").innerHTML = `Last run <b>${esc(fmtT(cs.updatedAt))}</b> (${esc(ago(cs.updatedAt))}) · runs at 8 AM and 6 PM Buenos Aires time${slackMeta}` + (cs.runUrl ? ` · <a href="${esc(cs.runUrl)}" style="color:inherit">run log</a>` : "");
     $("#banner").hidden = true;
   }
 

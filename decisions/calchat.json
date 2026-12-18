@@ -1,0 +1,32 @@
+{
+  "_comment": "Approved CalChat copy decisions. Each one links to the Slack message where it was approved and lists only page wording that is already public. A copy change on a page counts as approved when every changed line is covered by a decision here. Changes not covered stay amber. Add or remove a decision only when Frederick says so.",
+  "funnel": "calchat",
+  "signoff": { "terms": "Nicholas Hunley" },
+  "decisions": [
+    {
+      "id": "dates-dec16",
+      "summary": "First charge moves from Jan 9 to Jan 30, $997/mo from Feb 28, A2A Fall access to Jan 29",
+      "approved_by": "Lex",
+      "date": "2026-12-16",
+      "slack": "https://theuncommonbusiness.slack.com/archives/C0ALB4UTMJ6/p1797468156208769",
+      "pages": ["sales", "checkout", "terms", "welcome"],
+      "replace": [
+        ["January 9", "January 30"],
+        ["Jan 9", "Jan 30"],
+        ["January 8", "January 29"],
+        ["Feb 9, 2027", "Feb 28, 2027"]
+      ]
+    },
+    {
+      "id": "ucl-fee-waiver-dec16",
+      "summary": "UCL activation fee waived for members with 4 months on CalChat when UCL reopens after Spring A2A",
+      "approved_by": "Lex",
+      "date": "2026-12-16",
+      "slack": "https://theuncommonbusiness.slack.com/archives/C0ALB4UTMJ6/p1797468156208769",
+      "pages": ["sales"],
+      "adds": ["the activation fee is waived for members with 4 months on CalChat"],
+      "removes": ["by paying the UCL activation fee"]
+    }
+  ],
+  "reviewed": []
+}

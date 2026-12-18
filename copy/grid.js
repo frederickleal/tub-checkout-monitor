@@ -117,7 +117,9 @@ function buildGrid(funnel, rows, cs) {
     const b = r.problems.filter((p) => p.kind === "banned");
     banned.cells[r.id] = b.length ? { s: "bad", t: `${b.length} found`, d: b.map((x) => x.message).join(" ") } : { s: "ok", t: "Clean", d: "No placeholder or banned copy." };
     const c = r.problems.find((p) => p.kind === "changed");
-    changed.cells[r.id] = c ? { s: "warn", t: "Changed", d: c.message } : { s: "ok", t: "Same", d: r.approvedAt ? `Matches the copy approved ${r.approvedAt.slice(0, 10)} (${r.approvedBy || "not recorded"}).` : "Matches the approved copy." };
+    const dec = r.decision && r.decision.covered && !r.decision.signoff ? r.decision : null;
+    changed.cells[r.id] = c ? { s: "warn", t: c.signoff ? "Needs sign-off" : "Changed", d: c.message }
+      : dec ? { s: "ok", t: "Approved in Slack", d: `Changed since the ${r.approvedAt ? r.approvedAt.slice(0, 10) : "first"} snapshot, and every change matches a decision approved in Slack: ${dec.decisions.map((x) => `${x.approved_by}, ${x.date}`).join("; ")}.` } : { s: "ok", t: "Same", d: r.approvedAt ? `Matches the copy approved ${r.approvedAt.slice(0, 10)} (${r.approvedBy || "not recorded"}).` : "Matches the approved copy." };
   }
   copy.rows.push(loads, readable);
   for (const sb of funnel.shared_blocks || []) {

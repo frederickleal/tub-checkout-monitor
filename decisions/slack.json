@@ -1,0 +1,31 @@
+{
+  "_comment": "Slack decision check (Frederick, Dec 18 2026). Before the page checks, the monitor reads only new Slack messages since its last run, in these channels, from these people, that name a funnel and a price, date or change. It never stores or shows the message text: the status page only lists author, channel, date and a link. Nothing is approved by this check; a person reviews each link.",
+  "workspace_url": "https://theuncommonbusiness.slack.com",
+  "first_run_days": 3,
+  "thread_days": 14,
+  "authors": [
+    { "id": "U0A644AJM2L", "name": "Lex", "role": "confirms decisions" },
+    { "id": "U0BU8H7E4BA", "name": "Frederick" },
+    { "id": "U0BUQ78T4SZ", "name": "Catherine" },
+    { "id": "U0A8CE2HH8V", "name": "Nick Muscolino", "role": "lead copywriter" },
+    { "id": "U0BQZJ2B5C1", "name": "Nicholas Hunley", "role": "lawyer, terms" }
+  ],
+  "channels": [
+    { "id": "C0ALB4UTMJ6", "name": "ops-build-team" },
+    { "id": "C09HVNH167P", "name": "tub-live-call-admin" },
+    { "id": "C0BV40LU0QZ", "name": "war-room" },
+    { "id": "C0CB5H2B3HR", "name": "legal-questions" }
+  ],
+  "change_words": "\\$\\s?\\d|\\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.? \\d{1,2}\\b|\\b\\d{1,2}/\\d{1,2}\\b|\\b(?:approve[ds]?|change[ds]?|update[ds]?|copy|remove[ds]?|add(?:ed|s)?|terms|deadline|price|pricing|waive[ds]?|extend(?:ed|s)?|move[ds]?|launch|open[s]?|close[ds]?|wording|headline|cta|faq)\\b",
+  "funnels": {
+    "a2a-fall26": ["a2a fall", "fall a2a", "automate to accelerate"],
+    "a2a-waitlist": ["a2a waitlist", "spring a2a", "a2a spring", "spring '27", "spring 27"],
+    "ai-org-chart-mc": ["org chart", "masterclass"],
+    "ai-quick-start-lab": ["quick start lab", "quickstart lab", "qsl"],
+    "bootcamp-2026": ["bootcamp"],
+    "calchat": ["calchat", "cal chat", "founding offer", "founder's seat", "founders seat", "founder seat"],
+    "fotf-waitlist": ["founder of the future", "fotf"],
+    "newsletter": ["newsletter", "opt-in", "optin"],
+    "ucl-dec26": ["ucl", "uncommon leaders"]
+  }
+}

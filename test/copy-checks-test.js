@@ -31,6 +31,11 @@ function test(name, fn) {
   catch (e) { console.error(`  ✗ ${name}\n    ${e.message}`); process.exitCode = 1; }
 }
 
+const pending = [];
+function atest(name, fn) {
+  pending.push(Promise.resolve().then(fn).then(() => { passed++; console.log(`  ✓ ${name}`); }, (e) => { console.error(`  ✗ ${name}\n    ${e.message}`); process.exitCode = 1; }));
+}
+
 console.log("copy checks");
 
 test("all four live UCL pages are green", () => {
@@ -397,4 +402,72 @@ test("every funnel config is valid and its grid has no blank spot", () => {
   }
 });
 
-console.log(`\n${passed} copy tests passed${process.exitCode ? ", some FAILED" : ""}.`);
+// ------------------------------------------------------------------ Slack decisions
+const SD = require("../copy/slack-decisions");
+function fakeSlack(history, replies) {
+  const calls = [];
+  const fetchImpl = async (url) => {
+    const u = new URL(url); calls.push(u.pathname.split("/").pop() + " " + u.searchParams.get("channel") + " " + (u.searchParams.get("oldest") || ""));
+    const ch = u.searchParams.get("channel");
+    const body = u.pathname.endsWith("conversations.history") ? { ok: true, messages: (history[ch] || []).filter((m) => Number(m.ts) > Number(u.searchParams.get("oldest"))) }
+      : { ok: true, messages: (replies[`${ch}:${u.searchParams.get("ts")}`] || []).filter((m) => Number(m.ts) >= Number(u.searchParams.get("oldest"))) };
+    return { status: 200, headers: { get: () => null }, json: async () => body };
+  };
+  return { fetchImpl, calls };
+}
+const T0 = Date.parse("2026-12-18T11:00:00Z") / 1000;
+
+atest("Slack check without a token says not connected and reads nothing", async () => {
+  const r = await SD.scanSlack({ token: "", state: null, nowIso: "2026-12-18T11:00:00Z" });
+  assert.strictEqual(r.connected, false);
+});
+
+atest("Slack check flags a watched author naming a funnel and a change, with a link and no text", async () => {
+  const { fetchImpl } = fakeSlack({ C0BV40LU0QZ: [
+    { ts: `${T0 - 3600}.000100`, user: "U0A8CE2HH8V", text: "CalChat FAQ: change Jan 9 to Jan 30" },
+    { ts: `${T0 - 3500}.000100`, user: "U0SOMEONE", text: "CalChat price $497" },
+    { ts: `${T0 - 3400}.000100`, user: "U0A644AJM2L", text: "lunch at noon" },
+  ] }, {});
+  const r = await SD.scanSlack({ token: "x", state: { checkpoint: T0 - 7200 }, nowIso: new Date(T0 * 1000).toISOString(), fetchImpl });
+  assert.strictEqual(r.found, 1);
+  const i = r.state.open[0];
+  assert.deepStrictEqual(i.funnels, ["calchat"]);
+  assert.strictEqual(i.authorName, "Nick Muscolino");
+  assert.strictEqual(i.link, `https://theuncommonbusiness.slack.com/archives/C0BV40LU0QZ/p${T0 - 3600}000100`);
+  assert.ok(!JSON.stringify(r.state).includes("Jan 30"), "message text is never stored");
+  assert.strictEqual(r.state.checkpoint, T0);
+});
+
+atest("Slack check reads only after the checkpoint and catches a reply in a funnel thread", async () => {
+  const parent = `${T0 - 86400 * 2}.000100`;
+  const { fetchImpl, calls } = fakeSlack({ C0ALB4UTMJ6: [] }, { [`C0ALB4UTMJ6:${parent}`]: [
+    { ts: parent, user: "U0A644AJM2L", text: "CalChat debrief" },
+    { ts: `${T0 - 600}.000200`, user: "U0A644AJM2L", text: "It extends to Jan 29!!" },
+  ] });
+  const state = { checkpoint: T0 - 3600, threads: { [`C0ALB4UTMJ6:${parent}`]: { funnels: ["calchat"], until: T0 + 86400 } }, open: [] };
+  const r = await SD.scanSlack({ token: "x", state, nowIso: new Date(T0 * 1000).toISOString(), fetchImpl });
+  assert.ok(calls.filter((c) => c.startsWith("conversations.history")).every((c) => c.endsWith(String(T0 - 3600))), "history reads from the checkpoint");
+  assert.strictEqual(r.found, 1);
+  assert.ok(r.state.open[0].reply);
+  assert.match(r.state.open[0].link, /\?thread_ts=/);
+});
+
+test("a Slack item already in the decisions list is not shown as new", () => {
+  const state = { open: [{ key: "C0ALB4UTMJ6:1797468156.208769", funnels: ["calchat"], at: "2026-12-16T19:00:00Z", link: "https://theuncommonbusiness.slack.com/archives/C0ALB4UTMJ6/p1797468156208769" },
+    { key: "C0BV40LU0QZ:1797587575.960539", funnels: ["calchat"], at: "2026-12-18T09:52:00Z", link: "https://theuncommonbusiness.slack.com/archives/C0BV40LU0QZ/p1797587575960539" }] };
+  assert.deepStrictEqual(SD.openFor("calchat", state).map((i) => i.key), ["C0BV40LU0QZ:1797587575.960539"]);
+});
+
+test("CalChat date changes match Lex's Dec 16 decision; terms still need Nicholas", () => {
+  const m = SD.matchDecisions("calchat", "welcome", { added: ["2January 30, 2027. Your founder's price starts"], removed: ["2January 9, 2027. Your founder's price starts"], addedCount: 1, removedCount: 1 });
+  assert.ok(m.covered); assert.strictEqual(m.signoff, "");
+  const t = SD.matchDecisions("calchat", "terms", { added: ["through January 29, 2027"], removed: ["through January 8, 2027"], addedCount: 1, removedCount: 1 });
+  assert.ok(t.covered); assert.strictEqual(t.signoff, "Nicholas Hunley");
+});
+
+test("a copy change no decision covers stays a change to look at", () => {
+  const m = SD.matchDecisions("calchat", "sales", { added: ["Now $397"], removed: ["Now $497"], addedCount: 1, removedCount: 1 });
+  assert.ok(!m.covered); assert.strictEqual(m.uncovered.length, 2);
+});
+
+Promise.all(pending).then(() => console.log(`\n${passed} copy tests passed${process.exitCode ? ", some FAILED" : ""}.`));
