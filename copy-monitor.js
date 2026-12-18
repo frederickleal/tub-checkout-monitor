@@ -31,6 +31,8 @@ const { extractInBrowser, fromMarkdown } = require("./copy/extract");
 const { checkReadability } = require("./copy/readability");
 const T = require("./copy/tracking");
 const { buildGrid } = require("./copy/grid");
+const CL = require("./copy/closed");
+const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 
 const args = process.argv.slice(2);
 const arg = (name, dflt) => { const i = args.indexOf(`--${name}`); return i >= 0 && args[i + 1] && !args[i + 1].startsWith("--") ? args[i + 1] : dflt; };
@@ -49,7 +51,8 @@ const BASELINE_FILE = path.join(STATE_DIR, "copy-baselines.json");
 
 const readJson = (f, d) => { try { return JSON.parse(fs.readFileSync(f, "utf8")); } catch { return d; } };
 const writeJson = (f, o) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(o, null, 2)); };
-const now = () => new Date().toISOString();
+// MONITOR_NOW pins the clock (tests: before or after a funnel closes).
+const now = () => (process.env.MONITOR_NOW ? new Date(process.env.MONITOR_NOW) : new Date()).toISOString();
 
 // Same blocks as monitor.js, so a copy check adds no page views, pixels or CRM records.
 const BLOCKED_HOSTS = [
@@ -250,6 +253,7 @@ async function runFunnel(funnel, baselines) {
   const contents = await readAll(funnel);
   const tracking = await readTracking(funnel);
   const base = (baselines[funnel.id] ||= {});
+  const cs = CL.closeState(funnel, new Date(now()));
   const pages = [];
   const normTexts = {};
 
@@ -260,6 +264,16 @@ async function runFunnel(funnel, baselines) {
     const redirect = content.redirect || (tracking[p.id] && tracking[p.id].redirect) || "";
     const short = (u) => u.replace(/^https?:\/\//, "");
     const expectedRedirect = redirect && p.redirects_to && redirect.replace(/\/$/, "") === p.redirects_to.replace(/\/$/, "");
+    // Closed with enrollment: down or sending people away is what we expect, so nothing else is checked.
+    if (CL.isGone(funnel, cs, p.id)) {
+      if (content.error || redirect) {
+        row.closedGone = { how: content.error ? "down" : "redirect", redirect, text: cs.text };
+        row.status = "green";
+        pages.push(row);
+        continue;
+      }
+      row.problems.push({ level: "red", kind: "still_open", message: `The page still loads, though ${lc(cs.text)}. Check that it can't take orders.` });
+    }
     if (tracking[p.id]) {
       row.tracking = T.checkTracking(funnel, p.id, tracking[p.id]);
       // A page that only passes people on to the next page: a missing tag there is worth knowing,
@@ -291,22 +305,25 @@ async function runFunnel(funnel, baselines) {
     const r = C.checkPage(funnel, resolved, p, content);
     // A link the page doesn't show still counts when the page itself sends people there.
     const sendsTo = (l) => redirect && new RegExp(l.match, "i").test(redirect);
-    row.problems.push(...r.problems.filter((x) => !(x.kind === "missing" && (funnel.links || []).some((l) => l.id === x.fact && sendsTo(l)))));
+    row.problems.push(...CL.closedProblems(funnel, cs, p.id, r.problems.filter((x) => !(x.kind === "missing" && (funnel.links || []).some((l) => l.id === x.fact && sendsTo(l)))), content.links));
     for (const l of funnel.links || []) if (sendsTo(l) && (l.pages || []).includes(p.id)) row.linkVia = { ...(row.linkVia || {}), [l.id]: short(redirect) };
     row.facts = r.facts;
     normTexts[p.id] = r.text;
     const h = C.hash(r.text);
-    const b = base[p.id];
+    let key = CL.baselineKey(funnel, cs, p.id, base);
+    // Don't snapshot a "closed" page that is still selling: wait for the real closed version.
+    if (key !== p.id && !base[key] && row.problems.some((x) => x.kind === "still_open")) key = p.id;
+    const b = base[key];
     if (!b || wantsApproval(funnel.id, p.id)) {
-      base[p.id] = { hash: h, text: r.text, approvedAt: now(), approvedBy: b ? (APPROVED_BY || "not recorded") : "first run (auto)" };
+      base[key] = { hash: h, text: r.text, approvedAt: now(), approvedBy: b ? (APPROVED_BY || "not recorded") : key !== p.id ? "first run after enrollment closed (auto)" : "first run (auto)" };
       row.baseline = b ? "approved" : "taken";
     } else if (b.hash !== h) {
       const d = C.diffBaseline(r.text, b.text);
       row.diff = d;
       row.problems.push({ level: "amber", kind: "changed", message: `Copy changed since it was approved on ${b.approvedAt.slice(0, 10)}: ${d.addedCount} line${d.addedCount === 1 ? "" : "s"} added, ${d.removedCount} removed.` });
     }
-    row.approvedAt = base[p.id].approvedAt;
-    row.approvedBy = base[p.id].approvedBy;
+    row.approvedAt = base[key].approvedAt;
+    row.approvedBy = base[key].approvedBy;
     pages.push(row);
   }
 
@@ -315,9 +332,9 @@ async function runFunnel(funnel, baselines) {
     if (shared[row.id]) row.problems.push(...shared[row.id]);
     row.status = C.statusOf(row.problems);
   }
-  const notes = resolved.notes;
+  const notes = CL.isClosed(cs) ? resolved.notes.filter((n) => ((funnel.after_close || {}).keep_links || []).includes(n.fact)) : resolved.notes;
   const status = C.statusOf([...notes, ...pages.flatMap((p) => p.problems)]);
-  return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, pages, grid: buildGrid(funnel, pages) };
+  return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, closed: cs, pages, grid: buildGrid(funnel, pages, cs) };
 }
 
 // ------------------------------------------------------------------ Slack (red only)
@@ -351,8 +368,8 @@ async function postSlack(text) {
 // ------------------------------------------------------------------ main
 async function main() {
   const prev = readJson(STATUS_FILE, null);
-  if (EVERY_MIN && prev && Date.now() - Date.parse(prev.updatedAt) < EVERY_MIN * 60000) {
-    console.log(`Last copy check was ${Math.round((Date.now() - Date.parse(prev.updatedAt)) / 60000)} min ago (runs every ${EVERY_MIN} min). Skipping.`);
+  if (EVERY_MIN && prev && Date.parse(now()) - Date.parse(prev.updatedAt) < EVERY_MIN * 60000) {
+    console.log(`Last copy check was ${Math.round((Date.parse(now()) - Date.parse(prev.updatedAt)) / 60000)} min ago (runs every ${EVERY_MIN} min). Skipping.`);
     return;
   }
   const baselines = readJson(BASELINE_FILE, {});

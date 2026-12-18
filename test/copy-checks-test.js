@@ -280,9 +280,45 @@ console.log("text that blends into the background");
 
 console.log("copy monitor (end to end on fixtures)");
 
-function runMonitor(stateDir, extra = [], fixtures = path.join(__dirname, "fixtures")) {
-  return execFileSync(process.execPath, [path.join(ROOT, "copy-monitor.js"), "--state", stateDir, "--from-fixtures", fixtures, "--funnel", "ucl-dec26", ...extra], { encoding: "utf8", env: { ...process.env, COPY_SLACK_WEBHOOK_URL: "" } });
+// UCL enrollment closed Dec 17, so runs are pinned to Dec 10 (open) unless a test says otherwise.
+function runMonitor(stateDir, extra = [], fixtures = path.join(__dirname, "fixtures"), at = "2026-12-10T15:00:00Z") {
+  return execFileSync(process.execPath, [path.join(ROOT, "copy-monitor.js"), "--state", stateDir, "--from-fixtures", fixtures, "--funnel", "ucl-dec26", ...extra], { encoding: "utf8", env: { ...process.env, COPY_SLACK_WEBHOOK_URL: "", MONITOR_NOW: at } });
 }
+
+test("after enrollment closes: anything still selling is red, pages taken down count as closed", () => {
+  const state = fs.mkdtempSync(path.join(os.tmpdir(), "copy-state-"));
+  const fx = fs.mkdtempSync(path.join(os.tmpdir(), "copy-fx-"));
+  fs.cpSync(path.join(__dirname, "fixtures"), fx, { recursive: true });
+  const AFTER = "2026-12-19T15:00:00Z";
+  runMonitor(state, [], fx);
+  // Closed, but the checkouts still load and the sales page still has the buy button.
+  let out = runMonitor(state, [], fx, AFTER);
+  assert.match(out, /Buy button target is still on the page, though enrollment closed Dec 17/);
+  assert.match(out, /Checkout: red/);
+  assert.match(out, /The page still loads, though enrollment closed Dec 17/);
+  // Close done right: checkouts down, the sales page now points to the waitlist.
+  for (const p of ["checkout", "alumni"]) { fs.rmSync(path.join(fx, "ucl-dec26", `${p}.md`)); fs.rmSync(path.join(fx, "ucl-dec26", `tracking-${p}.json`)); }
+  const f = path.join(fx, "ucl-dec26", "sales.md");
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/https:\/\/go\.theuncommonbusiness\.co\/ucl-[a-z0-9-]*checkout[^)\s]*/g, "https://go.theuncommonbusiness.co/a2a-waitlist-form").replace("Earn your seat through A2A", "Join the spring waitlist"));
+  out = runMonitor(state, [], fx, AFTER);
+  assert.match(out, /Checkout: green/);
+  assert.match(out, /Alumni checkout: green/);
+  assert.doesNotMatch(out, /Copy changed since it was approved/, "the closed sales page gets its own snapshot");
+  const st = JSON.parse(fs.readFileSync(path.join(state, "copy-status.json"), "utf8")).funnels[0];
+  assert.strictEqual(st.closed.state, "closed");
+  assert.strictEqual(st.status, "green", JSON.stringify(st.pages.map((p) => [p.id, p.problems])));
+  const cells = st.grid.groups.flatMap((g) => g.rows.map((r) => [g.label, r.id, r.cells]));
+  const cell = (rid, pid) => cells.find((x) => x[1] === rid)[2][pid];
+  assert.deepStrictEqual([cell("loads", "checkout").s, cell("loads", "checkout").t], ["ok", "Closed"]);
+  assert.strictEqual(cell("monthly_fee", "sales").t, "Closed");
+  assert.deepStrictEqual([cell("buy_link", "sales").s, cell("buy_link", "sales").t], ["ok", "Gone"]);
+  assert.ok(Object.values(st.grid.counts).length && !st.grid.counts.bad);
+  const base = JSON.parse(fs.readFileSync(path.join(state, "copy-baselines.json"), "utf8"))["ucl-dec26"];
+  assert.ok(base["sales@closed"] && base.sales.approvedAt < base["sales@closed"].approvedAt);
+  // A later change to the closed page is still caught.
+  fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("Join the spring waitlist", "Join the summer waitlist"));
+  assert.match(runMonitor(state, [], fx, AFTER), /Copy changed since it was approved/);
+});
 
 test("first run takes a baseline, a copy change turns amber, approval clears it", () => {
   const state = fs.mkdtempSync(path.join(os.tmpdir(), "copy-state-"));

@@ -6,7 +6,9 @@
 //   na   = this check isn't needed on this page by design (the funnel config doesn't list the page);
 //          d says why. Config can give the reason per check with "not_needed": "…" (or per page: { page: "…" }).
 "use strict";
+const lc = (t) => t.charAt(0).toLowerCase() + t.slice(1);
 const { show } = require("./checks");
+const { isClosed } = require("./closed");
 
 function factCell(f, row) {
   const probs = row.problems.filter((p) => p.fact === f.id);
@@ -44,8 +46,16 @@ function linkCell(l, row) {
   return { s: "ok", t: "Right", d: `${l.label} goes to the approved page.` };
 }
 
+function goneLinkCell(l, row, cs) {
+  const p = row.problems.find((x) => x.kind === "still_open" && x.fact === l.id);
+  return p ? { s: "bad", t: "Still there", d: p.message } : { s: "ok", t: "Gone", d: `${l.label} is off the page, as it should be: ${lc(cs.text)}.` };
+}
+
 // rows: the page rows from copy-monitor (id, label, url, status, problems, facts, tracking[], diff)
-function buildGrid(funnel, rows) {
+function buildGrid(funnel, rows, cs) {
+  const closed = isClosed(cs);
+  const ac = funnel.after_close || {};
+  const closedNa = { s: "na", t: "Closed", d: closed ? `${cs.text}. This is only checked while enrollment is open.` : "" };
   const pages = rows.map((r) => ({ id: r.id, label: r.label, url: r.url }));
   const byId = Object.fromEntries(rows.map((r) => [r.id, r]));
   const loaded = (pid) => byId[pid] && !byId[pid].problems.some((p) => p.kind === "load");
@@ -55,7 +65,7 @@ function buildGrid(funnel, rows) {
   const facts = { label: "Prices and dates", rows: [] };
   for (const f of funnel.facts || []) {
     const cells = {};
-    for (const pid of f.pages || []) if (byId[pid]) cells[pid] = loaded(pid) ? factCell(f, byId[pid]) : notChecked;
+    for (const pid of f.pages || []) if (byId[pid]) cells[pid] = closed ? closedNa : loaded(pid) ? factCell(f, byId[pid]) : notChecked;
     facts.rows.push(fillNa({ id: f.id, label: f.label, cells }, pages, f, (p) => `${f.label} isn't part of the ${p.label} page, so it isn't checked there.`));
   }
   if (facts.rows.length) groups.push(facts);
@@ -63,7 +73,9 @@ function buildGrid(funnel, rows) {
   const links = { label: "Links", rows: [] };
   for (const l of funnel.links || []) {
     const cells = {};
-    for (const pid of l.pages || []) if (byId[pid]) cells[pid] = loaded(pid) ? linkCell(l, byId[pid]) : notChecked;
+    const gone = closed && (ac.must_not_show || []).includes(l.id), kept = !closed || (ac.keep_links || []).includes(l.id);
+    for (const pid of l.pages || []) if (byId[pid]) cells[pid] = !loaded(pid) ? notChecked
+      : gone ? goneLinkCell(l, byId[pid], cs) : kept ? linkCell(l, byId[pid]) : closedNa;
     links.rows.push(fillNa({ id: l.id, label: l.label, cells }, pages, l, (p) => `The ${p.label} page has no ${l.label.toLowerCase()}, so it isn't checked there.`));
   }
   if (links.rows.length) groups.push(links);
@@ -87,9 +99,11 @@ function buildGrid(funnel, rows) {
   const banned = { id: "banned", label: "No banned or placeholder copy", cells: {} };
   const changed = { id: "unchanged", label: "Same as approved copy", cells: {} };
   for (const r of rows) {
+    const still = r.problems.find((p) => p.kind === "still_open" && !p.fact);
+    if (still) { loads.cells[r.id] = { s: "bad", t: "Still open", d: still.message }; }
     const load = r.problems.find((p) => p.kind === "load");
     const redir = r.problems.find((p) => p.kind === "redirect");
-    loads.cells[r.id] = load ? { s: "bad", t: "Down", d: load.message }
+    if (!still) loads.cells[r.id] = load ? { s: "bad", t: "Down", d: load.message }
       : redir ? { s: "warn", t: "Sends away", d: redir.message }
       : r.redirect ? { s: "ok", t: "Sends to next", d: `The page loaded, then sends people to ${r.redirect.replace(/^https?:\/\//, "")} after a few seconds, as expected. The checks read this page before it moves on.` }
       : { s: "ok", t: "Loads", d: "The page loaded." };
@@ -118,6 +132,13 @@ function buildGrid(funnel, rows) {
   }
   copy.rows.push(banned, changed);
   groups.push(copy);
+
+  // Pages taken down with enrollment: closed, as expected, and nothing else to check.
+  for (const r of rows) if (r.closedGone) for (const g of groups) for (const row of g.rows) {
+    row.cells[r.id] = row.id === "loads"
+      ? { s: "ok", t: "Closed", d: r.closedGone.how === "redirect" ? `${r.closedGone.text}, and the page now sends people to ${r.closedGone.redirect.replace(/^https?:\/\//, "")}, as expected.` : `${r.closedGone.text}, and the page is no longer up, as expected.` }
+      : { s: "na", t: "Closed", d: `${r.closedGone.text}, so this page isn't checked any more.` };
+  }
 
   const counts = { ok: 0, warn: 0, bad: 0, none: 0, na: 0 };
   for (const g of groups) for (const r of g.rows) for (const c of Object.values(r.cells)) counts[c.s] = (counts[c.s] || 0) + 1;

@@ -5,6 +5,14 @@
   "order": 1,
   "copy_owner": "Nick Muscolino",
   "enabled": true,
+  "closes_at": "2026-12-17T23:59:00-06:00",
+  "after_close": {
+    "_comment": "Enrollment closed Dec 17 (cart_close). After that the checkouts should be down or send people away, the buy link should be off the sales page, and the sales page is compared with a snapshot of its closed version. Prices and dates stop being checked. See copy/closed.js.",
+    "gone": ["checkout", "alumni"],
+    "must_not_show": ["buy_link"],
+    "keep_links": [],
+    "new_copy": ["sales"]
+  },
   "apis": {
     "quote": "https://ucl-dec26-checkout.aieb-fall26-checkout.workers.dev/api/ucl/quote?seats=0",
     "quote_alumni": "https://ucl-dec26-checkout.aieb-fall26-checkout.workers.dev/api/ucl/quote?seats=0&offer=alumni"
