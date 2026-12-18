@@ -483,7 +483,7 @@
     const v = $("#verdict");
     v.className = "verdict " + (c.bad ? "crit" : c.warn ? "warn" : "ok");
     $("#verdict-text").textContent = c.bad ? `${c.bad} check${c.bad > 1 ? "s" : ""} wrong` : c.warn ? `${c.warn} to look at` : `All ${c.ok} checks OK`;
-    $("#meta").innerHTML = `Last run <b>${esc(fmtT(cs.updatedAt))}</b> (${esc(ago(cs.updatedAt))}) · runs at 8 AM, 12 PM, 4 PM and 8 PM Buenos Aires time` + (cs.runUrl ? ` · <a href="${esc(cs.runUrl)}" style="color:inherit">run log</a>` : "");
+    $("#meta").innerHTML = `Last run <b>${esc(fmtT(cs.updatedAt))}</b> (${esc(ago(cs.updatedAt))}) · runs at 8 AM and 6 PM Buenos Aires time` + (cs.runUrl ? ` · <a href="${esc(cs.runUrl)}" style="color:inherit">run log</a>` : "");
     $("#banner").hidden = true;
   }
 
