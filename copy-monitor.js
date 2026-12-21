@@ -320,24 +320,28 @@ async function runFunnel(funnel, baselines, slackState) {
     row.facts = r.facts;
     normTexts[p.id] = r.text;
     const h = C.hash(r.text);
+    const heads = [...new Set((content.headings || []).flatMap((x) => C.normalizeText(x, funnel.ignore_patterns).split("\n")).filter(Boolean))];
     let key = CL.baselineKey(funnel, cs, p.id, base);
     // Don't snapshot a "closed" page that is still selling: wait for the real closed version.
     if (key !== p.id && !base[key] && row.problems.some((x) => x.kind === "still_open")) key = p.id;
     const b = base[key];
     if (!b || wantsApproval(funnel.id, p.id)) {
-      base[key] = { hash: h, text: r.text, approvedAt: now(), approvedBy: b ? (APPROVED_BY || "not recorded") : key !== p.id ? "first run after enrollment closed (auto)" : "first run (auto)" };
+      base[key] = { hash: h, text: r.text, headings: heads, approvedAt: now(), approvedBy: b ? (APPROVED_BY || "not recorded") : key !== p.id ? "first run after enrollment closed (auto)" : "first run (auto)" };
       row.baseline = b ? "approved" : "taken";
     } else if (b.hash !== h) {
       const d = C.diffBaseline(r.text, b.text);
-      row.diff = d;
+      const desc = C.describeChanges(r.text, b.text, heads, b.headings || []);
+      row.diff = { ...d, sections: desc.sections, sectionCount: desc.sectionCount, emptyBefore: desc.emptyBefore };
+      const what = C.changeSummary(desc);
       // Is every changed line covered by a decision approved in Slack (decisions/<funnel>.json)?
       const m = SD.matchDecisions(funnel.id, p.id, d);
       if (m) row.decision = m;
       const by = m && m.decisions.map((x) => `${x.approved_by}'s ${fmtDay(x.date)} decision`).filter((v, i, a) => a.indexOf(v) === i).join(" and ");
       const counts = `${d.addedCount} line${d.addedCount === 1 ? "" : "s"} added, ${d.removedCount} removed`;
+      const since = fmtDay(b.approvedAt.slice(0, 10));
       if (m && m.covered && !m.signoff) { /* approved in Slack: no problem to show */ }
-      else if (m && m.covered) row.problems.push({ level: "amber", kind: "changed", signoff: true, message: `Copy changed since ${b.approvedAt.slice(0, 10)} (${counts}). It matches ${by} in Slack, but no sign-off from ${m.signoff} is on record.` });
-      else row.problems.push({ level: "amber", kind: "changed", message: `Copy changed since it was approved on ${b.approvedAt.slice(0, 10)}: ${counts}.` + (by ? ` Some of it matches ${by} in Slack; ${m.uncovered.length} line${m.uncovered.length === 1 ? "" : "s"} match no approved decision.` : m ? " None of it matches an approved decision in Slack." : "") });
+      else if (m && m.covered) row.problems.push({ level: "amber", kind: "changed", signoff: true, message: `Copy changed since ${since}. ${what} Why: it matches ${by} in Slack, but no sign-off from ${m.signoff} is on record. (${counts})` });
+      else row.problems.push({ level: "amber", kind: "changed", message: `Copy changed since ${since}. ${what}` + (desc.emptyBefore ? "" : by ? ` Why: some of it matches ${by} in Slack; ${m.uncovered.length} line${m.uncovered.length === 1 ? "" : "s"} match no approved decision.` : m ? " Why: no approved decision in Slack covers it." : "") + ` (${counts})` });
     }
     row.approvedAt = base[key].approvedAt;
     row.approvedBy = base[key].approvedBy;

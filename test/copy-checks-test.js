@@ -315,7 +315,7 @@ test("after enrollment closes: anything still selling is red, pages taken down c
   out = runMonitor(state, [], fx, AFTER);
   assert.match(out, /Checkout: green/);
   assert.match(out, /Alumni checkout: green/);
-  assert.doesNotMatch(out, /Copy changed since it was approved/, "the closed sales page gets its own snapshot");
+  assert.doesNotMatch(out, /Copy changed since /, "the closed sales page gets its own snapshot");
   const st = JSON.parse(fs.readFileSync(path.join(state, "copy-status.json"), "utf8")).funnels[0];
   assert.strictEqual(st.closed.state, "closed");
   assert.strictEqual(st.status, "green", JSON.stringify(st.pages.map((p) => [p.id, p.problems])));
@@ -329,7 +329,7 @@ test("after enrollment closes: anything still selling is red, pages taken down c
   assert.ok(base["sales@closed"] && base.sales.approvedAt < base["sales@closed"].approvedAt);
   // A later change to the closed page is still caught.
   fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("Join the spring waitlist", "Join the summer waitlist"));
-  assert.match(runMonitor(state, [], fx, AFTER), /Copy changed since it was approved/);
+  assert.match(runMonitor(state, [], fx, AFTER), /Copy changed since /);
   } finally { delete process.env.FUNNELS_DIR; }
 });
 
@@ -348,7 +348,7 @@ test("first run takes a baseline, a copy change turns amber, approval clears it"
   fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("Earn your seat through A2A", "Earn your place through A2A"));
   out = runMonitor(state, [], fx);
   assert.match(out, /Sales page: amber/);
-  assert.match(out, /Copy changed since it was approved/);
+  assert.match(out, /Copy changed since /);
   const st = JSON.parse(fs.readFileSync(path.join(state, "copy-status.json"), "utf8"));
   const sales = st.funnels[0].pages.find((p) => p.id === "sales");
   assert.ok(sales.diff.added.some((l) => l.includes("Earn your place")));
@@ -479,3 +479,17 @@ test("a copy change no decision covers stays a change to look at", () => {
 });
 
 Promise.all(pending).then(() => console.log(`\n${passed} copy tests passed${process.exitCode ? ", some FAILED" : ""}.`));
+
+test("a copy change says where it is and what it was before", () => {
+  const C = require("../copy/checks");
+  const base = "Hero title\nBuy now for $500\nFAQ\nCan I cancel?\nYes, anytime.";
+  const cur = "Hero title\nBuy now for $600\nFAQ\nCan I cancel?\nYes, within 14 days.";
+  const d = C.describeChanges(cur, base, ["Hero title", "FAQ"], ["Hero title", "FAQ"]);
+  assert.strictEqual(d.sectionCount, 2);
+  assert.deepStrictEqual(d.sections.map((s) => s.where), ["Hero title", "FAQ"]);
+  const msg = C.changeSummary(d);
+  assert.match(msg, /In "Hero title": "Buy now for \$500" is now "Buy now for \$600"\./);
+  assert.match(msg, /In "FAQ": "Yes, anytime\." is now "Yes, within 14 days\."\./);
+  // An empty approved copy (page read while it moved on) is called out, not listed line by line.
+  assert.match(C.changeSummary(C.describeChanges(cur, "", [], [])), /copy approved before was empty/);
+});

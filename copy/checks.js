@@ -195,6 +195,49 @@ function diffBaseline(current, baseline, max = 8) {
   return { added: added.slice(0, max), removed: removed.slice(0, max), addedCount: added.length, removedCount: removed.length };
 }
 
+// Which section each line of a page sits in: the last heading above it ("Top of the page" before any).
+function sectionsOf(text, headings) {
+  const hs = new Set(headings), map = new Map();
+  let cur = "Top of the page";
+  for (const l of text.split("\n")) { if (hs.has(l)) cur = l; if (!map.has(l)) map.set(l, cur); }
+  return map;
+}
+
+// A copy change grouped by section: what was there before, what is there now, and where.
+// headings: the page's section titles (normalized like the text); baseHeadings: the approved copy's.
+function describeChanges(current, baseline, headings = [], baseHeadings = [], maxSections = 6, maxLines = 4) {
+  const a = new Set(baseline.split("\n")), b = new Set(current.split("\n"));
+  const added = [...b].filter((l) => !a.has(l)), removed = [...a].filter((l) => !b.has(l));
+  const cur = sectionsOf(current, headings), old = sectionsOf(baseline, baseHeadings.length ? baseHeadings : headings);
+  const by = new Map();
+  const get = (w) => by.get(w) || by.set(w, { where: w, added: [], removed: [] }).get(w);
+  for (const l of removed) get(old.get(l)).removed.push(l);
+  for (const l of added) get(cur.get(l)).added.push(l);
+  // Keep page order: sections as they appear on the page now, then any that are gone.
+  const order = [...new Set([...cur.values(), ...old.values()])];
+  const all = [...by.values()].sort((x, y) => order.indexOf(x.where) - order.indexOf(y.where));
+  return {
+    emptyBefore: baseline.split("\n").filter(Boolean).length <= 2,
+    sectionCount: all.length,
+    sections: all.slice(0, maxSections).map((x) => ({ where: x.where, before: x.removed.slice(0, maxLines), after: x.added.slice(0, maxLines), beforeCount: x.removed.length, afterCount: x.added.length })),
+  };
+}
+
+// One short sentence per section for the status page: where, and old -> new.
+function changeSummary(desc, maxSections = 3) {
+  const cut = (t, n = 70) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+  if (desc.emptyBefore) return "The copy approved before was empty (the page was read while it loaded or moved on), so all of today's text counts as new. If the page is right, approve it.";
+  const parts = desc.sections.slice(0, maxSections).map((s) => {
+    const where = s.where === "Top of the page" ? "At the top" : `In "${cut(s.where, 50)}"`;
+    if (s.beforeCount === 1 && s.afterCount === 1) return `${where}: "${cut(s.before[0])}" is now "${cut(s.after[0])}".`;
+    if (!s.afterCount) return `${where}: ${s.beforeCount === 1 ? `"${cut(s.before[0])}" was removed` : `${s.beforeCount} lines were removed, e.g. "${cut(s.before[0])}"`}.`;
+    if (!s.beforeCount) return `${where}: ${s.afterCount === 1 ? `"${cut(s.after[0])}" was added` : `${s.afterCount} lines were added, e.g. "${cut(s.after[0])}"`}.`;
+    return `${where}: ${s.beforeCount} line${s.beforeCount === 1 ? "" : "s"} replaced by ${s.afterCount}, e.g. "${cut(s.after[0])}".`;
+  });
+  const more = desc.sectionCount > maxSections ? ` Plus ${desc.sectionCount - maxSections} more section${desc.sectionCount - maxSections === 1 ? "" : "s"}.` : "";
+  return parts.join(" ") + more;
+}
+
 function hash(s) {
   return require("crypto").createHash("sha256").update(s).digest("hex").slice(0, 16);
 }
@@ -205,4 +248,4 @@ function statusOf(problems) {
   return "green";
 }
 
-module.exports = { normalizeText, flatten, normValue, normUrl, resolveFacts, checkPage, checkShared, diffBaseline, hash, statusOf, show };
+module.exports = { normalizeText, flatten, normValue, normUrl, resolveFacts, checkPage, checkShared, diffBaseline, describeChanges, changeSummary, hash, statusOf, show };

@@ -21,19 +21,22 @@ function extractInBrowser() {
   })(document.body);
   const text = out.join("");
   const links = [...document.querySelectorAll("a[href]")].map((a) => a.href);
-  return { text, links };
+  // Section titles, so a copy change can say where on the page it is.
+  const headings = [...document.querySelectorAll("h1, h2, h3")].map((h) => h.innerText || h.textContent || "").filter((t) => t.trim());
+  return { text, links, headings };
 }
 
 // Saved markdown (e.g. a Firecrawl scrape) -> { text, links }.
 function fromMarkdown(md) {
   const links = [];
+  const headings = (md.match(/^#{1,3}\s+.+$/gm) || []).map((h) => h.replace(/^#{1,3}\s+/, ""));
   let text = md.replace(/!\[[^\]]*\]\(([^)\s]+)[^)]*\)/g, "");                        // images
   text = text.replace(/\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g, (_, t, u) => { links.push(u); return t; });
   text = text
     .replace(/\\([|*_~\[\]()#])/g, "$1")
     .replace(/~~/g, " ").replace(/\*\*/g, "").replace(/(^|\s)_([^_]+)_/g, "$1$2")
     .replace(/^#{1,6}\s+/gm, "").replace(/^\s*[-*]\s+/gm, "");
-  return { text, links };
+  return { text, links, headings };
 }
 
 module.exports = { extractInBrowser, fromMarkdown };
