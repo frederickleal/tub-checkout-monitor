@@ -5,9 +5,8 @@
   "order": 1,
   "copy_owner": "Nick Muscolino",
   "enabled": true,
-  "closes_at": "2026-12-17T23:59:00-06:00",
   "after_close": {
-    "_comment": "Enrollment closed Dec 17 (cart_close). After that the checkouts should be down or send people away, the buy link should be off the sales page, and the sales page is compared with a snapshot of its closed version. Prices and dates stop being checked. See copy/closed.js.",
+    "_comment": "Reopened Dec 18 (Lex asked, PR #212): no close date set, so these rules are off until closes_at is added back with the new close. Once closed, the checkouts should be down or send people away, the buy link should be off the sales page, and the sales page is compared with a snapshot of its closed version. Prices and dates stop being checked. See copy/closed.js.",
     "gone": ["checkout", "alumni"],
     "must_not_show": ["buy_link"],
     "keep_links": [],
