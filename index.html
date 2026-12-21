@@ -150,6 +150,8 @@
   .look li.bad b { color: var(--crit); } .look li.warn b { color: var(--forest); background: var(--highlight); padding: 0 3px; border-radius: 3px; }
   .look details { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
   .look details pre { white-space: pre-wrap; font: 12px/1.4 var(--mono); margin: 4px 0 0; }
+  .look details .dsec { margin-top: 8px; }
+  .look details .dsec b { color: var(--text, inherit); font-weight: 600; }
   .section-title { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 34px 0 10px; display: flex; align-items: center; gap: 10px; }
   .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .paused { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px 14px; color: var(--ink-2); font-size: 13.5px; }
@@ -461,8 +463,12 @@
       if (c && (c.s === "bad" || c.s === "warn")) look.push({ s: c.s, html: `<b>${esc(p.label)} · ${esc(row.label)}</b>: ${esc(c.d || c.t)}` });
     }
     look.sort((a, b) => (a.s === "bad" ? 0 : 1) - (b.s === "bad" ? 0 : 1));
+    // What changed, section by section: where on the page, the old line (−) and the new one (+).
+    const diffBody = (d) => d.sections && d.sections.length
+      ? d.sections.map((s) => `<div class="dsec"><b>${s.where === "Top of the page" ? "Top of the page" : "Section: " + esc(s.where)}</b><pre>${s.before.map((l) => "− " + esc(l)).join("\n")}${s.before.length && s.after.length ? "\n" : ""}${s.after.map((l) => "+ " + esc(l)).join("\n")}${s.beforeCount > s.before.length || s.afterCount > s.after.length ? `\n… ${s.beforeCount + s.afterCount - s.before.length - s.after.length} more line(s)` : ""}</pre></div>`).join("") + (d.sectionCount > d.sections.length ? `<small>${d.sectionCount - d.sections.length} more section(s) changed.</small>` : "")
+      : `<pre>${d.removed.map((l) => "− " + esc(l)).join("\n")}${d.removed.length && d.added.length ? "\n" : ""}${d.added.map((l) => "+ " + esc(l)).join("\n")}</pre>`;
     const diffs = f.pages.filter((p) => p.diff && (p.diff.added.length || p.diff.removed.length)).map((p) =>
-      `<details><summary>What changed on ${esc(p.label)}</summary><pre>${p.diff.removed.map((l) => "− " + esc(l)).join("\n")}${p.diff.removed.length && p.diff.added.length ? "\n" : ""}${p.diff.added.map((l) => "+ " + esc(l)).join("\n")}</pre></details>`).join("");
+      `<details><summary>What changed on ${esc(p.label)}${p.diff.sectionCount ? ` (${p.diff.sectionCount} section${p.diff.sectionCount === 1 ? "" : "s"})` : ""}</summary>${diffBody(p.diff)}</details>`).join("");
     const notes = f.notes && f.notes.length ? `<p class="notes">${f.notes.map((n) => esc(n.message)).join("<br>")}</p>` : "";
     // Slack: decisions that cover a copy change, and new messages to review (links only).
     const used = new Map();
