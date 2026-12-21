@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21T14:59:48.335Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/50828312366",
+  "updatedAt": "2026-12-21T15:04:17.591Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/50829140120",
   "funnels": [
     {
       "id": "ucl-dec26",
       "label": "UCL Dec '26",
       "copyOwner": "Nick Muscolino",
-      "status": "amber",
+      "status": "green",
       "notes": [],
       "closed": null,
       "pages": [
@@ -14,7 +14,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-21T15:01:08.053Z",
+          "checkedAt": "2026-12-21T15:05:18.912Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -80,7 +80,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -108,11 +108,11 @@
               "label": "UTM passthrough",
               "status": "ok",
               "text": "Kept",
-              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*1naa67t*_ga*MTE3NTQwMTM2Ny4xNzk3ODY1MjMz*_ga_JCL3ECYLJ5*czE3OTc4NjUyMzMkbzEkZzAkdDE3OTc4NjUyMzMkajYwJGwwJGgw"
+              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*1la28zm*_ga*MTkyMDI4ODYwNS4xNzk3ODY1NDg1*_ga_JCL3ECYLJ5*czE3OTc4NjU0ODQkbzEkZzAkdDE3OTc4NjU0ODQkajYwJGwwJGgw"
             }
           ],
           "readability": {
-            "checked": 32,
+            "checked": 52,
             "error": ""
           },
           "approvedAt": "2026-12-21T14:23:36.209Z",
@@ -123,14 +123,8 @@
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-21T15:01:08.060Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "changed",
-              "message": "Copy changed since Dec 14. In \"You're one step from Uncommon Leaders\": \"🇺🇸+1▾\" is now \"🇨🇦+1▾\". (1 line added, 1 removed)"
-            }
-          ],
+          "checkedAt": "2026-12-21T15:05:18.922Z",
+          "problems": [],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -202,7 +196,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -223,47 +217,16 @@
             "checked": 35,
             "error": ""
           },
-          "diff": {
-            "added": [
-              "🇨🇦+1▾"
-            ],
-            "removed": [
-              "🇺🇸+1▾"
-            ],
-            "addedCount": 1,
-            "removedCount": 1,
-            "sections": [
-              {
-                "where": "You're one step from Uncommon Leaders",
-                "before": [
-                  "🇺🇸+1▾"
-                ],
-                "after": [
-                  "🇨🇦+1▾"
-                ],
-                "beforeCount": 1,
-                "afterCount": 1
-              }
-            ],
-            "sectionCount": 1,
-            "emptyBefore": false
-          },
           "approvedAt": "2026-12-14T15:28:56.557Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-21T15:01:08.062Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "changed",
-              "message": "Copy changed since Dec 14. In \"You're one step from Uncommon Leaders\": \"🇺🇸+1▾\" is now \"🇨🇦+1▾\". (1 line added, 1 removed)"
-            }
-          ],
+          "checkedAt": "2026-12-21T15:05:18.924Z",
+          "problems": [],
           "facts": {
             "monthly_fee": {
               "approved": "1997",
@@ -328,7 +291,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -349,40 +312,15 @@
             "checked": 34,
             "error": ""
           },
-          "diff": {
-            "added": [
-              "🇨🇦+1▾"
-            ],
-            "removed": [
-              "🇺🇸+1▾"
-            ],
-            "addedCount": 1,
-            "removedCount": 1,
-            "sections": [
-              {
-                "where": "You're one step from Uncommon Leaders",
-                "before": [
-                  "🇺🇸+1▾"
-                ],
-                "after": [
-                  "🇨🇦+1▾"
-                ],
-                "beforeCount": 1,
-                "afterCount": 1
-              }
-            ],
-            "sectionCount": 1,
-            "emptyBefore": false
-          },
           "approvedAt": "2026-12-14T15:28:56.558Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-21T15:01:08.063Z",
+          "checkedAt": "2026-12-21T15:05:18.925Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -441,7 +379,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -459,7 +397,7 @@
             }
           ],
           "readability": {
-            "checked": 31,
+            "checked": 30,
             "error": ""
           },
           "approvedAt": "2026-12-14T15:28:56.559Z",
@@ -850,22 +788,22 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   },
                   "alumni": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   },
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -954,7 +892,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Kept",
-                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*1naa67t*_ga*MTE3NTQwMTM2Ny4xNzk3ODY1MjMz*_ga_JCL3ECYLJ5*czE3OTc4NjUyMzMkbzEkZzAkdDE3OTc4NjUyMzMkajYwJGwwJGgw"
+                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*1la28zm*_ga*MTkyMDI4ODYwNS4xNzk3ODY1NDg1*_ga_JCL3ECYLJ5*czE3OTc4NjU0ODQkbzEkZzAkdDE3OTc4NjU0ODQkajYwJGwwJGgw"
                   },
                   "checkout": {
                     "s": "na",
@@ -1011,7 +949,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 32 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 52 pieces of text against what's behind them; none blend in."
                   },
                   "checkout": {
                     "s": "ok",
@@ -1026,7 +964,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 31 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 30 pieces of text against what's behind them; none blend in."
                   }
                 }
               },
@@ -1118,14 +1056,14 @@
                     "d": "Matches the copy approved 2026-12-21 (Frederick (Dec 21))."
                   },
                   "checkout": {
-                    "s": "warn",
-                    "t": "Changed",
-                    "d": "Copy changed since Dec 14. In \"You're one step from Uncommon Leaders\": \"🇺🇸+1▾\" is now \"🇨🇦+1▾\". (1 line added, 1 removed)"
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-14 (first run (auto))."
                   },
                   "alumni": {
-                    "s": "warn",
-                    "t": "Changed",
-                    "d": "Copy changed since Dec 14. In \"You're one step from Uncommon Leaders\": \"🇺🇸+1▾\" is now \"🇨🇦+1▾\". (1 line added, 1 removed)"
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-14 (first run (auto))."
                   },
                   "terms": {
                     "s": "ok",
@@ -1138,8 +1076,8 @@
           }
         ],
         "counts": {
-          "ok": 68,
-          "warn": 2,
+          "ok": 70,
+          "warn": 0,
           "bad": 0,
           "none": 0,
           "na": 26
@@ -1150,7 +1088,7 @@
       "id": "calchat",
       "label": "CalChat founding offer",
       "copyOwner": "Nick Muscolino",
-      "status": "amber",
+      "status": "green",
       "notes": [],
       "closed": null,
       "pages": [
@@ -1158,7 +1096,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/calchat",
-          "checkedAt": "2026-12-21T15:00:43.599Z",
+          "checkedAt": "2026-12-21T15:05:08.529Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1174,14 +1112,14 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
               "label": "Google Ads",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
@@ -1283,14 +1221,8 @@
           "id": "checkout",
           "label": "Monthly checkout",
           "url": "https://go.theuncommonbusiness.co/calchat-pay-monthly",
-          "checkedAt": "2026-12-21T15:00:43.790Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "changed",
-              "message": "Copy changed since Dec 16. In \"Lock in your founding price.\": 5 lines replaced by 5, e.g. \"Reserve your spot for $1 today. The same card is charged $497 on Janu…\". In \"Everything you get\": \"$497 on January 9, 2027 for your first month, then $997/month.\" is now \"$497 on January 30, 2027 for your first month, then $997/month.\". Why: some of it matches Lex's Dec 16 decision in Slack; 2 lines match no approved decision. (6 lines added, 6 removed)"
-            }
-          ],
+          "checkedAt": "2026-12-21T15:05:09.002Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
@@ -1305,7 +1237,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -1329,7 +1261,6 @@
           "diff": {
             "added": [
               "Reserve your spot for $1 today. The same card is charged $497 on January 30, 2027 for your first month, then $997/month.",
-              "🇨🇦+1▾",
               "Monthly$1 todaythen $497 on Jan 30, 2027, then $997/month from Feb 28, 2027 (launch price)",
               "Annual$1 todaythen $9,497/year from Jan 30, 2027 (launch price)",
               "For your teamAdd team seats: $1 today eachthen $197/month from Jan 30, 2027 each. Up to 5 seats here, monthly plan only.",
@@ -1337,31 +1268,30 @@
             ],
             "removed": [
               "Reserve your spot for $1 today. The same card is charged $497 on January 9, 2027 for your first month, then $997/month.",
-              "🇺🇸+1▾",
               "Monthly$1 todaythen $497 on Jan 9, 2027, then $997/month from Feb 9, 2027 (launch price)",
               "Annual$1 todaythen $9,497/year from Jan 9, 2027 (launch price)",
               "For your teamAdd team seats: $1 today eachthen $197/month from Jan 9, 2027 each. Up to 5 seats here, monthly plan only.",
               "$497 on January 9, 2027 for your first month, then $997/month."
             ],
-            "addedCount": 6,
-            "removedCount": 6,
+            "addedCount": 5,
+            "removedCount": 5,
             "sections": [
               {
                 "where": "Lock in your founding price.",
                 "before": [
                   "Reserve your spot for $1 today. The same card is charged $497 on January 9, 2027 for your first month, then $997/month.",
-                  "🇺🇸+1▾",
                   "Monthly$1 todaythen $497 on Jan 9, 2027, then $997/month from Feb 9, 2027 (launch price)",
-                  "Annual$1 todaythen $9,497/year from Jan 9, 2027 (launch price)"
+                  "Annual$1 todaythen $9,497/year from Jan 9, 2027 (launch price)",
+                  "For your teamAdd team seats: $1 today eachthen $197/month from Jan 9, 2027 each. Up to 5 seats here, monthly plan only."
                 ],
                 "after": [
                   "Reserve your spot for $1 today. The same card is charged $497 on January 30, 2027 for your first month, then $997/month.",
-                  "🇨🇦+1▾",
                   "Monthly$1 todaythen $497 on Jan 30, 2027, then $997/month from Feb 28, 2027 (launch price)",
-                  "Annual$1 todaythen $9,497/year from Jan 30, 2027 (launch price)"
+                  "Annual$1 todaythen $9,497/year from Jan 30, 2027 (launch price)",
+                  "For your teamAdd team seats: $1 today eachthen $197/month from Jan 30, 2027 each. Up to 5 seats here, monthly plan only."
                 ],
-                "beforeCount": 5,
-                "afterCount": 5
+                "beforeCount": 4,
+                "afterCount": 4
               },
               {
                 "where": "Everything you get",
@@ -1379,7 +1309,7 @@
             "emptyBefore": false
           },
           "decision": {
-            "covered": false,
+            "covered": true,
             "decisions": [
               {
                 "id": "dates-dec16",
@@ -1389,21 +1319,18 @@
                 "slack": "https://theuncommonbusiness.slack.com/archives/C0ALB4UTMJ6/p1797468156208769"
               }
             ],
-            "uncovered": [
-              "🇺🇸+1▾",
-              "🇨🇦+1▾"
-            ],
+            "uncovered": [],
             "signoff": ""
           },
           "approvedAt": "2026-12-16T22:53:15.385Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/calchat-terms-of-service",
-          "checkedAt": "2026-12-21T15:00:43.792Z",
+          "checkedAt": "2026-12-21T15:05:09.004Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1419,7 +1346,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -1433,11 +1360,11 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
-            "checked": 46,
+            "checked": 48,
             "error": ""
           },
           "approvedAt": "2026-12-20T00:07:39.326Z",
@@ -1448,7 +1375,7 @@
           "id": "welcome",
           "label": "Welcome page",
           "url": "https://go.theuncommonbusiness.co/calchat-welcome",
-          "checkedAt": "2026-12-21T15:00:43.794Z",
+          "checkedAt": "2026-12-21T15:05:09.006Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1464,7 +1391,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -1660,22 +1587,22 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   },
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "welcome": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -1686,7 +1613,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
@@ -1722,7 +1649,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   },
                   "welcome": {
                     "s": "ok",
@@ -1805,7 +1732,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 46 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 48 pieces of text against what's behind them; none blend in."
                   },
                   "welcome": {
                     "s": "ok",
@@ -1850,9 +1777,9 @@
                     "d": "Changed since the 2026-12-16 snapshot, and every change matches a decision approved in Slack: Lex, 2026-12-16; Lex, 2026-12-16."
                   },
                   "checkout": {
-                    "s": "warn",
-                    "t": "Changed",
-                    "d": "Copy changed since Dec 16. In \"Lock in your founding price.\": 5 lines replaced by 5, e.g. \"Reserve your spot for $1 today. The same card is charged $497 on Janu…\". In \"Everything you get\": \"$497 on January 9, 2027 for your first month, then $997/month.\" is now \"$497 on January 30, 2027 for your first month, then $997/month.\". Why: some of it matches Lex's Dec 16 decision in Slack; 2 lines match no approved decision. (6 lines added, 6 removed)"
+                    "s": "ok",
+                    "t": "Approved in Slack",
+                    "d": "Changed since the 2026-12-16 snapshot, and every change matches a decision approved in Slack: Lex, 2026-12-16."
                   },
                   "terms": {
                     "s": "ok",
@@ -1870,8 +1797,8 @@
           }
         ],
         "counts": {
-          "ok": 35,
-          "warn": 1,
+          "ok": 36,
+          "warn": 0,
           "bad": 0,
           "none": 0,
           "na": 8
@@ -1890,7 +1817,7 @@
           "id": "form",
           "label": "Waitlist form",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-form",
-          "checkedAt": "2026-12-21T15:00:27.159Z",
+          "checkedAt": "2026-12-21T15:05:06.301Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1906,7 +1833,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -1942,7 +1869,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553",
-          "checkedAt": "2026-12-21T15:00:27.163Z",
+          "checkedAt": "2026-12-21T15:05:06.306Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1958,7 +1885,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -1988,7 +1915,7 @@
           "id": "confirm2",
           "label": "Confirmation (2nd page)",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation",
-          "checkedAt": "2026-12-21T15:00:27.164Z",
+          "checkedAt": "2026-12-21T15:05:06.307Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2004,7 +1931,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2081,17 +2008,17 @@
                   "form": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "confirm2": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -2271,7 +2198,7 @@
           "id": "optin",
           "label": "Opt-in page",
           "url": "https://optin.theuncommonbusiness.co/newsletter-page",
-          "checkedAt": "2026-12-21T15:00:54.881Z",
+          "checkedAt": "2026-12-21T15:05:33.213Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2287,7 +2214,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2323,7 +2250,7 @@
           "id": "ty",
           "label": "Thank-you page",
           "url": "https://optin.theuncommonbusiness.co/newsletter-ty",
-          "checkedAt": "2026-12-21T15:00:54.884Z",
+          "checkedAt": "2026-12-21T15:05:33.216Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2339,7 +2266,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2406,12 +2333,12 @@
                   "optin": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   },
                   "ty": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -2548,7 +2475,7 @@
       "id": "ai-quick-start-lab",
       "label": "AI Quick Start Lab",
       "copyOwner": "",
-      "status": "amber",
+      "status": "green",
       "notes": [],
       "closed": null,
       "pages": [
@@ -2556,7 +2483,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab",
-          "checkedAt": "2026-12-21T15:01:55.168Z",
+          "checkedAt": "2026-12-21T15:06:19.333Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2572,7 +2499,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2608,7 +2535,7 @@
           "id": "evergreen",
           "label": "Evergreen sales page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-evergreen",
-          "checkedAt": "2026-12-21T15:01:55.170Z",
+          "checkedAt": "2026-12-21T15:06:19.336Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2624,7 +2551,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2660,14 +2587,8 @@
           "id": "checkout",
           "label": "Checkout (pay in full)",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout",
-          "checkedAt": "2026-12-21T15:01:55.171Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "changed",
-              "message": "Copy changed since Dec 16. In \"AI Quick Start Lab\": \"🇺🇸+1▾\" is now \"🇨🇦+1▾\". (1 line added, 1 removed)"
-            }
-          ],
+          "checkedAt": "2026-12-21T15:06:19.338Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
@@ -2682,7 +2603,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2703,47 +2624,16 @@
             "checked": 26,
             "error": ""
           },
-          "diff": {
-            "added": [
-              "🇨🇦+1▾"
-            ],
-            "removed": [
-              "🇺🇸+1▾"
-            ],
-            "addedCount": 1,
-            "removedCount": 1,
-            "sections": [
-              {
-                "where": "AI Quick Start Lab",
-                "before": [
-                  "🇺🇸+1▾"
-                ],
-                "after": [
-                  "🇨🇦+1▾"
-                ],
-                "beforeCount": 1,
-                "afterCount": 1
-              }
-            ],
-            "sectionCount": 1,
-            "emptyBefore": false
-          },
           "approvedAt": "2026-12-16T22:54:19.587Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "checkout3",
           "label": "Checkout (3 payments)",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout-3pay",
-          "checkedAt": "2026-12-21T15:01:55.173Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "changed",
-              "message": "Copy changed since Dec 16. In \"AI Quick Start Lab\": \"🇺🇸+1▾\" is now \"🇨🇦+1▾\". (1 line added, 1 removed)"
-            }
-          ],
+          "checkedAt": "2026-12-21T15:06:19.339Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
@@ -2758,7 +2648,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2779,40 +2669,15 @@
             "checked": 27,
             "error": ""
           },
-          "diff": {
-            "added": [
-              "🇨🇦+1▾"
-            ],
-            "removed": [
-              "🇺🇸+1▾"
-            ],
-            "addedCount": 1,
-            "removedCount": 1,
-            "sections": [
-              {
-                "where": "AI Quick Start Lab",
-                "before": [
-                  "🇺🇸+1▾"
-                ],
-                "after": [
-                  "🇨🇦+1▾"
-                ],
-                "beforeCount": 1,
-                "afterCount": 1
-              }
-            ],
-            "sectionCount": 1,
-            "emptyBefore": false
-          },
           "approvedAt": "2026-12-16T22:54:19.588Z",
           "approvedBy": "first run (auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/quickstart-lab-terms",
-          "checkedAt": "2026-12-21T15:01:55.174Z",
+          "checkedAt": "2026-12-21T15:06:19.340Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2828,7 +2693,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2857,7 +2722,7 @@
           "id": "thanks",
           "label": "Thank-you page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-thank-you",
-          "checkedAt": "2026-12-21T15:01:55.175Z",
+          "checkedAt": "2026-12-21T15:06:19.342Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2873,7 +2738,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -3057,32 +2922,32 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "evergreen": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "checkout3": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "thanks": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -3322,14 +3187,14 @@
                     "d": "Matches the copy approved 2026-12-16 (first run (auto))."
                   },
                   "checkout": {
-                    "s": "warn",
-                    "t": "Changed",
-                    "d": "Copy changed since Dec 16. In \"AI Quick Start Lab\": \"🇺🇸+1▾\" is now \"🇨🇦+1▾\". (1 line added, 1 removed)"
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
                   },
                   "checkout3": {
-                    "s": "warn",
-                    "t": "Changed",
-                    "d": "Copy changed since Dec 16. In \"AI Quick Start Lab\": \"🇺🇸+1▾\" is now \"🇨🇦+1▾\". (1 line added, 1 removed)"
+                    "s": "ok",
+                    "t": "Same",
+                    "d": "Matches the copy approved 2026-12-16 (first run (auto))."
                   },
                   "terms": {
                     "s": "ok",
@@ -3347,8 +3212,8 @@
           }
         ],
         "counts": {
-          "ok": 52,
-          "warn": 2,
+          "ok": 54,
+          "warn": 0,
           "bad": 0,
           "none": 0,
           "na": 12
@@ -3372,7 +3237,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/a2a-fall-2026",
-          "checkedAt": "2026-12-21T15:01:52.739Z",
+          "checkedAt": "2026-12-21T15:06:11.939Z",
           "problems": [
             {
               "level": "amber",
@@ -3394,7 +3259,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -3527,7 +3392,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/a2a-fall26-terms",
-          "checkedAt": "2026-12-21T15:01:52.748Z",
+          "checkedAt": "2026-12-21T15:06:11.949Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3543,7 +3408,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -3561,7 +3426,7 @@
             }
           ],
           "readability": {
-            "checked": 29,
+            "checked": 31,
             "error": ""
           },
           "approvedAt": "2026-12-21T14:24:33.569Z",
@@ -3572,7 +3437,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-confirmation",
-          "checkedAt": "2026-12-21T15:01:52.750Z",
+          "checkedAt": "2026-12-21T15:06:11.951Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3588,7 +3453,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -3691,17 +3556,17 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -3806,7 +3671,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 29 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 31 pieces of text against what's behind them; none blend in."
                   },
                   "confirm": {
                     "s": "ok",
@@ -3881,8 +3746,14 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/bootcamp-2026",
-          "checkedAt": "2026-12-21T15:02:03.910Z",
-          "problems": [],
+          "checkedAt": "2026-12-21T15:06:14.637Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "changed",
+              "message": "Copy changed since Dec 21. In \"A few things people ask before signing up\": \"Ask us anything about the bootcamp\" was removed. (0 lines added, 1 removed)"
+            }
+          ],
           "facts": {},
           "tracking": [
             {
@@ -3897,7 +3768,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -3911,7 +3782,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 6 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -3929,20 +3800,41 @@
           "linkVia": {
             "waitlist_link": "go.theuncommonbusiness.co/a2a-waitlist-form"
           },
+          "diff": {
+            "added": [],
+            "removed": [
+              "Ask us anything about the bootcamp"
+            ],
+            "addedCount": 0,
+            "removedCount": 1,
+            "sections": [
+              {
+                "where": "A few things people ask before signing up",
+                "before": [
+                  "Ask us anything about the bootcamp"
+                ],
+                "after": [],
+                "beforeCount": 1,
+                "afterCount": 0
+              }
+            ],
+            "sectionCount": 1,
+            "emptyBefore": false
+          },
           "approvedAt": "2026-12-21T14:24:22.255Z",
           "approvedBy": "Frederick (Dec 21)",
-          "status": "green"
+          "status": "amber"
         },
         {
           "id": "ads",
           "label": "Ads sales page",
           "url": "https://go.theuncommonbusiness.co/ads-bootcamp-2026",
-          "checkedAt": "2026-12-21T15:02:03.917Z",
+          "checkedAt": "2026-12-21T15:06:14.643Z",
           "problems": [
             {
               "level": "amber",
               "kind": "changed",
-              "message": "Copy changed since Dec 21. In \"A few things people ask before signing up\": \"Curious about something? Text us\" is now \"We usually reply within minutes\". (1 line added, 1 removed)"
+              "message": "Copy changed since Dec 21. In \"A few things people ask before signing up\": \"Ask us anything about the bootcamp\" was added. (1 line added, 0 removed)"
             }
           ],
           "facts": {},
@@ -3959,7 +3851,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -3993,23 +3885,19 @@
           },
           "diff": {
             "added": [
-              "We usually reply within minutes"
+              "Ask us anything about the bootcamp"
             ],
-            "removed": [
-              "Curious about something? Text us"
-            ],
+            "removed": [],
             "addedCount": 1,
-            "removedCount": 1,
+            "removedCount": 0,
             "sections": [
               {
                 "where": "A few things people ask before signing up",
-                "before": [
-                  "Curious about something? Text us"
-                ],
+                "before": [],
                 "after": [
-                  "We usually reply within minutes"
+                  "Ask us anything about the bootcamp"
                 ],
-                "beforeCount": 1,
+                "beforeCount": 0,
                 "afterCount": 1
               }
             ],
@@ -4024,7 +3912,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/bootcamp-2026-confirmation",
-          "checkedAt": "2026-12-21T15:02:03.921Z",
+          "checkedAt": "2026-12-21T15:06:14.649Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4040,7 +3928,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -4185,17 +4073,17 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 8 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4227,7 +4115,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 6 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
                     "s": "ok",
@@ -4335,14 +4223,14 @@
                 "label": "Same as approved copy",
                 "cells": {
                   "sales": {
-                    "s": "ok",
-                    "t": "Same",
-                    "d": "Matches the copy approved 2026-12-21 (Frederick (Dec 21))."
+                    "s": "warn",
+                    "t": "Changed",
+                    "d": "Copy changed since Dec 21. In \"A few things people ask before signing up\": \"Ask us anything about the bootcamp\" was removed. (0 lines added, 1 removed)"
                   },
                   "ads": {
                     "s": "warn",
                     "t": "Changed",
-                    "d": "Copy changed since Dec 21. In \"A few things people ask before signing up\": \"Curious about something? Text us\" is now \"We usually reply within minutes\". (1 line added, 1 removed)"
+                    "d": "Copy changed since Dec 21. In \"A few things people ask before signing up\": \"Ask us anything about the bootcamp\" was added. (1 line added, 0 removed)"
                   },
                   "confirm": {
                     "s": "ok",
@@ -4355,8 +4243,8 @@
           }
         ],
         "counts": {
-          "ok": 27,
-          "warn": 1,
+          "ok": 26,
+          "warn": 2,
           "bad": 0,
           "none": 0,
           "na": 8
@@ -4375,7 +4263,7 @@
           "id": "register",
           "label": "Sign-up page",
           "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026",
-          "checkedAt": "2026-12-21T15:02:31.925Z",
+          "checkedAt": "2026-12-21T15:06:49.533Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4391,7 +4279,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -4405,7 +4293,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -4431,7 +4319,7 @@
           "id": "ads",
           "label": "Ads sign-up page",
           "url": "https://go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026",
-          "checkedAt": "2026-12-21T15:02:31.928Z",
+          "checkedAt": "2026-12-21T15:06:49.538Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4447,7 +4335,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -4461,7 +4349,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -4487,7 +4375,7 @@
           "id": "replay",
           "label": "Replay page",
           "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026-replay-page",
-          "checkedAt": "2026-12-21T15:02:31.931Z",
+          "checkedAt": "2026-12-21T15:06:49.541Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4503,7 +4391,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -4517,7 +4405,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -4634,17 +4522,17 @@
                   "register": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "replay": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4676,17 +4564,17 @@
                   "register": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "replay": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4824,7 +4712,7 @@
           "id": "form",
           "label": "Waitlist form",
           "url": "https://go.theuncommonbusiness.co/fotf-waitlist",
-          "checkedAt": "2026-12-21T15:02:25.444Z",
+          "checkedAt": "2026-12-21T15:06:45.975Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4840,7 +4728,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -4876,7 +4764,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/fotf-waitlist-confirmation",
-          "checkedAt": "2026-12-21T15:02:25.447Z",
+          "checkedAt": "2026-12-21T15:06:45.978Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4892,7 +4780,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -4906,7 +4794,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
@@ -4959,12 +4847,12 @@
                   "form": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4996,7 +4884,7 @@
                   "confirm": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -5107,6 +4995,6 @@
   "summary": {
     "pages": 30,
     "red": 0,
-    "amber": 7
+    "amber": 3
   }
 }
