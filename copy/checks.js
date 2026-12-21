@@ -4,6 +4,13 @@
 const MONTHS = { jan: "Jan", feb: "Feb", mar: "Mar", apr: "Apr", may: "May", jun: "Jun", jul: "Jul", aug: "Aug", sep: "Sep", oct: "Oct", nov: "Nov", dec: "Dec" };
 
 // One way to write the same text: straight quotes, plain spaces, trimmed lines, ignore zones removed.
+// Text that changes between visits without anyone editing the page: the phone field's country
+// flag (it follows the visitor's location) and the chat bubble's rotating teaser lines.
+const ALWAYS_IGNORE = [
+  /[\u{1F1E6}-\u{1F1FF}]{2}\s*\+\d{1,4}\s*▾?/gu,
+  /^(?:Curious about something\? Text us|We usually reply within minutes|Got questions\? We'd love to help)$/gm,
+];
+
 function normalizeText(text, ignorePatterns = []) {
   let t = String(text || "")
     .replace(/\r/g, "")
@@ -12,7 +19,9 @@ function normalizeText(text, ignorePatterns = []) {
     .replace(/[“”]/g, '"')
     .replace(/[–—]/g, "-");
   for (const p of ignorePatterns) t = t.replace(new RegExp(p, "g"), " ");
-  return t.split("\n").map((l) => l.replace(/[ \t]+/g, " ").trim()).filter(Boolean).join("\n");
+  t = t.split("\n").map((l) => l.replace(/[ \t]+/g, " ").trim()).join("\n");
+  for (const re of ALWAYS_IGNORE) t = t.replace(re, " ");
+  return t.split("\n").map((l) => l.trim()).filter(Boolean).join("\n");
 }
 
 // All lines as one string, so a fact split across lines still matches.

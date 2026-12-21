@@ -328,9 +328,11 @@ async function runFunnel(funnel, baselines, slackState) {
     if (!b || wantsApproval(funnel.id, p.id)) {
       base[key] = { hash: h, text: r.text, headings: heads, approvedAt: now(), approvedBy: b ? (APPROVED_BY || "not recorded") : key !== p.id ? "first run after enrollment closed (auto)" : "first run (auto)" };
       row.baseline = b ? "approved" : "taken";
-    } else if (b.hash !== h) {
-      const d = C.diffBaseline(r.text, b.text);
-      const desc = C.describeChanges(r.text, b.text, heads, b.headings || []);
+    } else if (b.hash !== h && C.normalizeText(b.text) !== r.text) {
+      // (Baselines taken before a new always-ignored line was added still match once re-normalized.)
+      const bText = C.normalizeText(b.text);
+      const d = C.diffBaseline(r.text, bText);
+      const desc = C.describeChanges(r.text, bText, heads, b.headings || []);
       row.diff = { ...d, sections: desc.sections, sectionCount: desc.sectionCount, emptyBefore: desc.emptyBefore };
       const what = C.changeSummary(desc);
       // Is every changed line covered by a decision approved in Slack (decisions/<funnel>.json)?
