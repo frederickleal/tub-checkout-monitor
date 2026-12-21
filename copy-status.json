@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T00:15:22.707Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/50699549861",
+  "updatedAt": "2026-12-21T13:53:50.067Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/50815655443",
   "funnels": [
     {
       "id": "ucl-dec26",
@@ -19,7 +19,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-21T00:16:28.648Z",
+          "checkedAt": "2026-12-21T13:54:53.577Z",
           "problems": [
             {
               "level": "red",
@@ -129,7 +129,7 @@
             }
           ],
           "readability": {
-            "checked": 55,
+            "checked": 57,
             "error": ""
           },
           "diff": {
@@ -164,7 +164,7 @@
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-21T00:16:28.662Z",
+          "checkedAt": "2026-12-21T13:54:53.592Z",
           "problems": [
             {
               "level": "red",
@@ -272,7 +272,7 @@
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-21T00:16:28.664Z",
+          "checkedAt": "2026-12-21T13:54:53.594Z",
           "problems": [
             {
               "level": "red",
@@ -373,7 +373,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-21T00:16:28.665Z",
+          "checkedAt": "2026-12-21T13:54:53.595Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -446,11 +446,11 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
-            "checked": 30,
+            "checked": 31,
             "error": ""
           },
           "approvedAt": "2026-12-14T15:28:56.559Z",
@@ -908,7 +908,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -1002,7 +1002,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 55 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 57 pieces of text against what's behind them; none blend in."
                   },
                   "checkout": {
                     "s": "ok",
@@ -1017,7 +1017,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 30 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 31 pieces of text against what's behind them; none blend in."
                   }
                 }
               },
@@ -1149,7 +1149,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/calchat",
-          "checkedAt": "2026-12-21T00:16:19.525Z",
+          "checkedAt": "2026-12-21T13:54:45.785Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1179,7 +1179,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -1242,7 +1242,7 @@
           "id": "checkout",
           "label": "Monthly checkout",
           "url": "https://go.theuncommonbusiness.co/calchat-pay-monthly",
-          "checkedAt": "2026-12-21T00:16:19.553Z",
+          "checkedAt": "2026-12-21T13:54:46.037Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1319,7 +1319,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/calchat-terms-of-service",
-          "checkedAt": "2026-12-21T00:16:19.556Z",
+          "checkedAt": "2026-12-21T13:54:46.039Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1353,7 +1353,7 @@
             }
           ],
           "readability": {
-            "checked": 49,
+            "checked": 48,
             "error": ""
           },
           "approvedAt": "2026-12-20T00:07:39.326Z",
@@ -1364,7 +1364,7 @@
           "id": "welcome",
           "label": "Welcome page",
           "url": "https://go.theuncommonbusiness.co/calchat-welcome",
-          "checkedAt": "2026-12-21T00:16:19.560Z",
+          "checkedAt": "2026-12-21T13:54:46.041Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1602,7 +1602,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   },
                   "checkout": {
                     "s": "ok",
@@ -1695,7 +1695,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 49 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 48 pieces of text against what's behind them; none blend in."
                   },
                   "welcome": {
                     "s": "ok",
@@ -1780,7 +1780,7 @@
           "id": "form",
           "label": "Waitlist form",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-form",
-          "checkedAt": "2026-12-21T00:16:03.556Z",
+          "checkedAt": "2026-12-21T13:54:31.569Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1832,7 +1832,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553",
-          "checkedAt": "2026-12-21T00:16:03.561Z",
+          "checkedAt": "2026-12-21T13:54:31.573Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1878,7 +1878,7 @@
           "id": "confirm2",
           "label": "Confirmation (2nd page)",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation",
-          "checkedAt": "2026-12-21T00:16:03.563Z",
+          "checkedAt": "2026-12-21T13:54:31.574Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2161,7 +2161,7 @@
           "id": "optin",
           "label": "Opt-in page",
           "url": "https://optin.theuncommonbusiness.co/newsletter-page",
-          "checkedAt": "2026-12-21T00:16:32.794Z",
+          "checkedAt": "2026-12-21T13:55:00.192Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2213,7 +2213,7 @@
           "id": "ty",
           "label": "Thank-you page",
           "url": "https://optin.theuncommonbusiness.co/newsletter-ty",
-          "checkedAt": "2026-12-21T00:16:32.798Z",
+          "checkedAt": "2026-12-21T13:55:00.195Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2229,7 +2229,7 @@
               "label": "Google Analytics (GA4)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Analytics (GA4) loaded and sent 9 hits (blocked by the monitor before leaving)."
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -2301,7 +2301,7 @@
                   "ty": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Analytics (GA4) loaded and sent 9 hits (blocked by the monitor before leaving)."
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -2446,7 +2446,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab",
-          "checkedAt": "2026-12-21T00:17:46.075Z",
+          "checkedAt": "2026-12-21T13:56:01.599Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2498,7 +2498,7 @@
           "id": "evergreen",
           "label": "Evergreen sales page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-evergreen",
-          "checkedAt": "2026-12-21T00:17:46.079Z",
+          "checkedAt": "2026-12-21T13:56:01.601Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2550,7 +2550,7 @@
           "id": "checkout",
           "label": "Checkout (pay in full)",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout",
-          "checkedAt": "2026-12-21T00:17:46.083Z",
+          "checkedAt": "2026-12-21T13:56:01.603Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2595,7 +2595,7 @@
           "id": "checkout3",
           "label": "Checkout (3 payments)",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout-3pay",
-          "checkedAt": "2026-12-21T00:17:46.086Z",
+          "checkedAt": "2026-12-21T13:56:01.605Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2640,7 +2640,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/quickstart-lab-terms",
-          "checkedAt": "2026-12-21T00:17:46.088Z",
+          "checkedAt": "2026-12-21T13:56:01.606Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2685,7 +2685,7 @@
           "id": "thanks",
           "label": "Thank-you page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-thank-you",
-          "checkedAt": "2026-12-21T00:17:46.092Z",
+          "checkedAt": "2026-12-21T13:56:01.608Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3200,7 +3200,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/a2a-fall-2026",
-          "checkedAt": "2026-12-21T00:17:29.778Z",
+          "checkedAt": "2026-12-21T13:55:51.452Z",
           "problems": [
             {
               "level": "amber",
@@ -3279,7 +3279,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/a2a-fall26-terms",
-          "checkedAt": "2026-12-21T00:17:29.786Z",
+          "checkedAt": "2026-12-21T13:55:51.460Z",
           "problems": [
             {
               "level": "amber",
@@ -3315,11 +3315,11 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
-            "checked": 31,
+            "checked": 29,
             "error": ""
           },
           "diff": {
@@ -3348,7 +3348,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-confirmation",
-          "checkedAt": "2026-12-21T00:17:29.789Z",
+          "checkedAt": "2026-12-21T13:55:51.462Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3514,7 +3514,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
                     "s": "ok",
@@ -3582,7 +3582,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 31 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 29 pieces of text against what's behind them; none blend in."
                   },
                   "confirm": {
                     "s": "ok",
@@ -3649,7 +3649,7 @@
       "id": "bootcamp-2026",
       "label": "AI Employee Bootcamp 2026",
       "copyOwner": "",
-      "status": "red",
+      "status": "amber",
       "notes": [],
       "closed": null,
       "pages": [
@@ -3657,122 +3657,8 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/bootcamp-2026",
-          "checkedAt": "2026-12-21T00:17:25.103Z",
+          "checkedAt": "2026-12-21T13:56:00.036Z",
           "problems": [
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "meta_pixel",
-              "message": "Meta Pixel: Meta Pixel isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "ga4",
-              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "google_ads",
-              "message": "Google Ads: Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "hotjar",
-              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "level": "amber",
-              "kind": "changed",
-              "message": "Copy changed since it was approved on 2026-12-16: 1 line added, 1 removed."
-            }
-          ],
-          "facts": {},
-          "tracking": [
-            {
-              "id": "meta_pixel",
-              "label": "Meta Pixel",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Meta Pixel isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "id": "ga4",
-              "label": "Google Analytics (GA4)",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "id": "google_ads",
-              "label": "Google Ads",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "id": "hotjar",
-              "label": "Hotjar (Contentsquare)",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Hotjar (Contentsquare) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "id": "lp_tracker",
-              "label": "TUB LP tracker",
-              "status": "ok",
-              "text": "Loads",
-              "detail": "TUB LP tracker script loaded."
-            }
-          ],
-          "redirect": "https://go.theuncommonbusiness.co/a2a-waitlist-form",
-          "readability": {
-            "checked": 0,
-            "error": ""
-          },
-          "linkVia": {
-            "waitlist_link": "go.theuncommonbusiness.co/a2a-waitlist-form"
-          },
-          "diff": {
-            "added": [
-              "Real humans, real fast replies"
-            ],
-            "removed": [
-              "Curious about something? Text us"
-            ],
-            "addedCount": 1,
-            "removedCount": 1
-          },
-          "approvedAt": "2026-12-16T23:08:38.188Z",
-          "approvedBy": "Retaken after the redirect fix (new funnel, auto)",
-          "status": "amber"
-        },
-        {
-          "id": "ads",
-          "label": "Ads sales page",
-          "url": "https://go.theuncommonbusiness.co/ads-bootcamp-2026",
-          "checkedAt": "2026-12-21T00:17:25.111Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "ga4",
-              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "google_ads",
-              "message": "Google Ads: Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "hotjar",
-              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
             {
               "level": "amber",
               "kind": "changed",
@@ -3791,23 +3677,23 @@
             {
               "id": "ga4",
               "label": "Google Analytics (GA4)",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
               "label": "Google Ads",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
               "label": "Hotjar (Contentsquare)",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Hotjar (Contentsquare) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -3827,7 +3713,79 @@
           },
           "diff": {
             "added": [
-              "We're here if you need us"
+              "Got questions? We'd love to help"
+            ],
+            "removed": [
+              "Curious about something? Text us"
+            ],
+            "addedCount": 1,
+            "removedCount": 1
+          },
+          "approvedAt": "2026-12-16T23:08:38.188Z",
+          "approvedBy": "Retaken after the redirect fix (new funnel, auto)",
+          "status": "amber"
+        },
+        {
+          "id": "ads",
+          "label": "Ads sales page",
+          "url": "https://go.theuncommonbusiness.co/ads-bootcamp-2026",
+          "checkedAt": "2026-12-21T13:56:00.040Z",
+          "problems": [
+            {
+              "level": "amber",
+              "kind": "changed",
+              "message": "Copy changed since it was approved on 2026-12-16: 1 line added, 1 removed."
+            }
+          ],
+          "facts": {},
+          "tracking": [
+            {
+              "id": "meta_pixel",
+              "label": "Meta Pixel",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "ga4",
+              "label": "Google Analytics (GA4)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "google_ads",
+              "label": "Google Ads",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "hotjar",
+              "label": "Hotjar (Contentsquare)",
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
+            },
+            {
+              "id": "lp_tracker",
+              "label": "TUB LP tracker",
+              "status": "ok",
+              "text": "Loads",
+              "detail": "TUB LP tracker script loaded."
+            }
+          ],
+          "redirect": "https://go.theuncommonbusiness.co/a2a-waitlist-form",
+          "readability": {
+            "checked": 0,
+            "error": ""
+          },
+          "linkVia": {
+            "waitlist_link": "go.theuncommonbusiness.co/a2a-waitlist-form"
+          },
+          "diff": {
+            "added": [
+              "We usually reply within minutes"
             ],
             "removed": [
               "Curious about something? Text us"
@@ -3843,62 +3801,37 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/bootcamp-2026-confirmation",
-          "checkedAt": "2026-12-21T00:17:25.118Z",
-          "problems": [
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "meta_pixel",
-              "message": "Meta Pixel: Meta Pixel isn't on this page."
-            },
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "ga4",
-              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page."
-            },
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "google_ads",
-              "message": "Google Ads: Google Ads isn't on this page."
-            },
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "hotjar",
-              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page."
-            }
-          ],
+          "checkedAt": "2026-12-21T13:56:00.044Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
               "id": "meta_pixel",
               "label": "Meta Pixel",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Meta Pixel isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
             },
             {
               "id": "ga4",
               "label": "Google Analytics (GA4)",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Google Analytics (GA4) isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
               "label": "Google Ads",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Google Ads isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
               "label": "Hotjar (Contentsquare)",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Hotjar (Contentsquare) isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
@@ -3907,7 +3840,7 @@
           },
           "approvedAt": "2026-12-16T22:54:24.818Z",
           "approvedBy": "first run (auto)",
-          "status": "red"
+          "status": "green"
         }
       ],
       "slack": [],
@@ -4006,9 +3939,9 @@
                 "label": "Meta Pixel",
                 "cells": {
                   "sales": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Meta Pixel isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
                   },
                   "ads": {
                     "s": "ok",
@@ -4016,9 +3949,9 @@
                     "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
                   },
                   "confirm": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Meta Pixel isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Meta Pixel loaded and sent 1 hit (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4027,19 +3960,19 @@
                 "label": "Google Analytics (GA4)",
                 "cells": {
                   "sales": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 7 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Google Analytics (GA4) isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4048,19 +3981,19 @@
                 "label": "Google Ads",
                 "cells": {
                   "sales": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Google Ads isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4069,19 +4002,19 @@
                 "label": "Hotjar (Contentsquare)",
                 "cells": {
                   "sales": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Hotjar (Contentsquare) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Hotjar (Contentsquare) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Hotjar (Contentsquare) isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4199,9 +4132,9 @@
           }
         ],
         "counts": {
-          "ok": 15,
-          "warn": 9,
-          "bad": 4,
+          "ok": 26,
+          "warn": 2,
+          "bad": 0,
           "none": 0,
           "na": 8
         }
@@ -4211,7 +4144,7 @@
       "id": "ai-org-chart-mc",
       "label": "AI Org Chart Masterclass",
       "copyOwner": "",
-      "status": "red",
+      "status": "green",
       "notes": [],
       "closed": null,
       "pages": [
@@ -4219,21 +4152,8 @@
           "id": "register",
           "label": "Sign-up page",
           "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026",
-          "checkedAt": "2026-12-21T00:18:06.209Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "ga4",
-              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "google_ads",
-              "message": "Google Ads: Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            }
-          ],
+          "checkedAt": "2026-12-21T13:56:31.406Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
@@ -4246,23 +4166,23 @@
             {
               "id": "ga4",
               "label": "Google Analytics (GA4)",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
               "label": "Google Ads",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -4282,27 +4202,14 @@
           },
           "approvedAt": "2026-12-16T23:04:43.047Z",
           "approvedBy": "Retaken after the redirect fix (new funnel, auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "ads",
           "label": "Ads sign-up page",
           "url": "https://go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026",
-          "checkedAt": "2026-12-21T00:18:06.214Z",
-          "problems": [
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "ga4",
-              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            },
-            {
-              "level": "amber",
-              "kind": "tracking",
-              "fact": "google_ads",
-              "message": "Google Ads: Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
-            }
-          ],
+          "checkedAt": "2026-12-21T13:56:31.409Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
@@ -4315,23 +4222,23 @@
             {
               "id": "ga4",
               "label": "Google Analytics (GA4)",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
               "label": "Google Ads",
-              "status": "warn",
-              "text": "Not here",
-              "detail": "Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -4351,27 +4258,14 @@
           },
           "approvedAt": "2026-12-16T23:04:43.049Z",
           "approvedBy": "Retaken after the redirect fix (new funnel, auto)",
-          "status": "amber"
+          "status": "green"
         },
         {
           "id": "replay",
           "label": "Replay page",
           "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026-replay-page",
-          "checkedAt": "2026-12-21T00:18:06.218Z",
-          "problems": [
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "ga4",
-              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page."
-            },
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "google_ads",
-              "message": "Google Ads: Google Ads isn't on this page."
-            }
-          ],
+          "checkedAt": "2026-12-21T13:56:31.412Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
@@ -4384,16 +4278,16 @@
             {
               "id": "ga4",
               "label": "Google Analytics (GA4)",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Google Analytics (GA4) isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
               "label": "Google Ads",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Google Ads isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
@@ -4416,7 +4310,7 @@
           },
           "approvedAt": "2026-12-16T22:54:44.376Z",
           "approvedBy": "first run (auto)",
-          "status": "red"
+          "status": "green"
         }
       ],
       "slack": [],
@@ -4515,19 +4409,19 @@
                 "label": "Google Analytics (GA4)",
                 "cells": {
                   "register": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Google Analytics (GA4) isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "replay": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Google Analytics (GA4) isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4536,19 +4430,19 @@
                 "label": "Google Ads",
                 "cells": {
                   "register": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
-                    "s": "warn",
-                    "t": "Not here",
-                    "d": "Google Ads isn't on this page. The page sends people to go.theuncommonbusiness.co/a2a-waitlist-form after a few seconds, so only that page records the visit."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   },
                   "replay": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Google Ads isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4559,12 +4453,12 @@
                   "register": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "ads": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 4 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "replay": {
                     "s": "ok",
@@ -4687,9 +4581,9 @@
           }
         ],
         "counts": {
-          "ok": 22,
-          "warn": 4,
-          "bad": 2,
+          "ok": 28,
+          "warn": 0,
+          "bad": 0,
           "none": 0,
           "na": 5
         }
@@ -4699,7 +4593,7 @@
       "id": "fotf-waitlist",
       "label": "Founder of the Future waitlist",
       "copyOwner": "",
-      "status": "red",
+      "status": "green",
       "notes": [],
       "closed": null,
       "pages": [
@@ -4707,21 +4601,8 @@
           "id": "form",
           "label": "Waitlist form",
           "url": "https://go.theuncommonbusiness.co/fotf-waitlist",
-          "checkedAt": "2026-12-21T00:18:08.095Z",
-          "problems": [
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "ga4",
-              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page."
-            },
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "hotjar",
-              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page."
-            }
-          ],
+          "checkedAt": "2026-12-21T13:56:29.692Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
@@ -4734,9 +4615,9 @@
             {
               "id": "ga4",
               "label": "Google Analytics (GA4)",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Google Analytics (GA4) isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -4748,9 +4629,9 @@
             {
               "id": "hotjar",
               "label": "Hotjar (Contentsquare)",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Hotjar (Contentsquare) isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "lp_tracker",
@@ -4766,27 +4647,14 @@
           },
           "approvedAt": "2026-12-16T22:54:49.350Z",
           "approvedBy": "first run (auto)",
-          "status": "red"
+          "status": "green"
         },
         {
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/fotf-waitlist-confirmation",
-          "checkedAt": "2026-12-21T00:18:08.098Z",
-          "problems": [
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "ga4",
-              "message": "Google Analytics (GA4): Google Analytics (GA4) isn't on this page."
-            },
-            {
-              "level": "red",
-              "kind": "tracking",
-              "fact": "hotjar",
-              "message": "Hotjar (Contentsquare): Hotjar (Contentsquare) isn't on this page."
-            }
-          ],
+          "checkedAt": "2026-12-21T13:56:29.695Z",
+          "problems": [],
           "facts": {},
           "tracking": [
             {
@@ -4799,9 +4667,9 @@
             {
               "id": "ga4",
               "label": "Google Analytics (GA4)",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Google Analytics (GA4) isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "google_ads",
@@ -4813,9 +4681,9 @@
             {
               "id": "hotjar",
               "label": "Hotjar (Contentsquare)",
-              "status": "bad",
-              "text": "Missing",
-              "detail": "Hotjar (Contentsquare) isn't on this page."
+              "status": "ok",
+              "text": "Fires",
+              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
@@ -4824,7 +4692,7 @@
           },
           "approvedAt": "2026-12-16T22:54:49.351Z",
           "approvedBy": "first run (auto)",
-          "status": "red"
+          "status": "green"
         }
       ],
       "slack": [],
@@ -4866,14 +4734,14 @@
                 "label": "Google Analytics (GA4)",
                 "cells": {
                   "form": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Google Analytics (GA4) isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Google Analytics (GA4) isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Google Analytics (GA4) loaded and sent 5 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4898,14 +4766,14 @@
                 "label": "Hotjar (Contentsquare)",
                 "cells": {
                   "form": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Hotjar (Contentsquare) isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   },
                   "confirm": {
-                    "s": "bad",
-                    "t": "Missing",
-                    "d": "Hotjar (Contentsquare) isn't on this page."
+                    "s": "ok",
+                    "t": "Fires",
+                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
                   }
                 }
               },
@@ -4998,9 +4866,9 @@
           }
         ],
         "counts": {
-          "ok": 13,
+          "ok": 17,
           "warn": 0,
-          "bad": 4,
+          "bad": 0,
           "none": 0,
           "na": 1
         }
@@ -5015,7 +4883,7 @@
   },
   "summary": {
     "pages": 30,
-    "red": 7,
-    "amber": 6
+    "red": 3,
+    "amber": 4
   }
 }
