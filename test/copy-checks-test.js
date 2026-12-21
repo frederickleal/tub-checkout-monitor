@@ -295,6 +295,13 @@ test("after enrollment closes: anything still selling is red, pages taken down c
   const fx = fs.mkdtempSync(path.join(os.tmpdir(), "copy-fx-"));
   fs.cpSync(path.join(__dirname, "fixtures"), fx, { recursive: true });
   const AFTER = "2026-12-19T15:00:00Z";
+  // UCL reopened Dec 18 with no end date, so give this test its own copy of the config with the Dec 17 close.
+  const fdir = fs.mkdtempSync(path.join(os.tmpdir(), "copy-funnels-"));
+  fs.cpSync(path.join(ROOT, "funnels"), fdir, { recursive: true });
+  const fpath = path.join(fdir, "ucl-dec26.json");
+  fs.writeFileSync(fpath, JSON.stringify({ ...JSON.parse(fs.readFileSync(fpath, "utf8")), closes_at: "2026-12-17T23:59:00-06:00" }, null, 2));
+  process.env.FUNNELS_DIR = fdir;
+  try {
   runMonitor(state, [], fx);
   // Closed, but the checkouts still load and the sales page still has the buy button.
   let out = runMonitor(state, [], fx, AFTER);
@@ -323,6 +330,7 @@ test("after enrollment closes: anything still selling is red, pages taken down c
   // A later change to the closed page is still caught.
   fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("Join the spring waitlist", "Join the summer waitlist"));
   assert.match(runMonitor(state, [], fx, AFTER), /Copy changed since it was approved/);
+  } finally { delete process.env.FUNNELS_DIR; }
 });
 
 test("first run takes a baseline, a copy change turns amber, approval clears it", () => {

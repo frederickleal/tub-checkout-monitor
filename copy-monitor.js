@@ -74,7 +74,7 @@ function shouldBlock(url) {
   return BLOCKED_PATHS.some((re) => re.test(u.pathname));
 }
 
-function loadFunnels(dir = path.join(__dirname, "funnels")) {
+function loadFunnels(dir = process.env.FUNNELS_DIR || path.join(__dirname, "funnels")) {
   return fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()
     .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")))
     .filter((f) => f.enabled !== false && (!ONLY_FUNNEL || f.id === ONLY_FUNNEL))
