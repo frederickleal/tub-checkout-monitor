@@ -8,7 +8,7 @@ const MONTHS = { jan: "Jan", feb: "Feb", mar: "Mar", apr: "Apr", may: "May", jun
 // flag (it follows the visitor's location) and the chat bubble's rotating teaser lines.
 const ALWAYS_IGNORE = [
   /[\u{1F1E6}-\u{1F1FF}]{2}\s*\+\d{1,4}\s*▾?/gu,
-  /^(?:Curious about something\? Text us|We usually reply within minutes|Got questions\? We'd love to help)$/gm,
+  /^(?:Got questions\? We'd love to help|Real humans, real fast replies|We usually reply within minutes|No bots here, just our team|Ask us anything about .{1,40}|Curious about something\? Text us|We're here if you need us|Quick answers, no pressure)$/gm,
 ];
 
 function normalizeText(text, ignorePatterns = []) {
