@@ -352,7 +352,7 @@ async function slack(text, blocks) {
 
 function links() {
   const parts = [];
-  if (process.env.STATUS_PAGE_URL) parts.push(`<${process.env.STATUS_PAGE_URL}|status page>`);
+  parts.push(`<${process.env.STATUS_PAGE_URL || "https://frederickleal.github.io/tub-checkout-monitor/"}|Funnel monitor>`);
   if (process.env.RUN_URL) parts.push(`<${process.env.RUN_URL}|this run + screenshots>`);
   return parts.length ? "\n" + parts.join(" · ") : "";
 }

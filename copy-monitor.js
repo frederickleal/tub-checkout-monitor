@@ -45,7 +45,7 @@ const APPROVED_BY = arg("approved-by", "") || process.env.APPROVED_BY || "";
 const FIXTURES = arg("from-fixtures", "");
 const EVERY_MIN = Number(arg("every", "0")) || 0;   // skip if the last copy check is newer than this
 const WEBHOOK = process.env.COPY_SLACK_WEBHOOK_URL || "";
-const STATUS_PAGE_URL = process.env.STATUS_PAGE_URL || "";
+const STATUS_PAGE_URL = process.env.STATUS_PAGE_URL || "https://frederickleal.github.io/tub-checkout-monitor/";
 const RUN_URL = process.env.RUN_URL || "";
 
 const STATUS_FILE = path.join(STATE_DIR, "copy-status.json");
@@ -376,12 +376,15 @@ function slackMessages(prev, next) {
   for (const f of next.funnels) {
     for (const p of f.pages) {
       const old = before[`${f.id}:${p.id}`];
-      const link = STATUS_PAGE_URL ? ` <${STATUS_PAGE_URL}|Status page>` : "";
+      const link = STATUS_PAGE_URL ? ` · <${STATUS_PAGE_URL}|Funnel monitor>` : "";
       if (p.status === "red" && (!old || old.status !== "red" || redKey(old) !== redKey(p))) {
-        const lines = p.problems.filter((x) => x.level === "red").slice(0, 6).map((x) => `• ${x.message}${x.context ? `\n   _${x.context}_` : ""}`);
-        msgs.push(`:red_circle: *${f.label} · ${p.label}*: copy doesn't match the approved facts.\n${lines.join("\n")}\n<${p.url}|Open page>${link}`);
+        // One line per problem: the same problem found in several spots shows once, with its count.
+        const reds = new Map();
+        for (const x of p.problems.filter((y) => y.level === "red")) { const r = reds.get(x.message) || { ...x, n: 0 }; r.n++; reds.set(x.message, r); }
+        const lines = [...reds.values()].slice(0, 6).map((x) => `• ${x.message}${x.n > 1 ? ` (${x.n} places)` : ""}${x.context ? `\n   _${x.context}_` : ""}`);
+        msgs.push(`:red_circle: *${f.label} · ${p.label}* needs fixing\n${lines.join("\n")}\n<${p.url}|Open page>${link}`);
       } else if (old && old.status === "red" && p.status !== "red") {
-        msgs.push(`:large_green_circle: *${f.label} · ${p.label}*: copy matches the approved facts again.${link}`);
+        msgs.push(`:large_green_circle: *${f.label} · ${p.label}* is OK again.${link}`);
       }
     }
   }
