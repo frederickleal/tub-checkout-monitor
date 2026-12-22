@@ -141,7 +141,7 @@ script loads), amber when it's in the code but sends nothing, red when it's miss
 - **Approving copy after an edit**: Actions → Run workflow → `approve: ucl-dec26:sales` (or `ucl-dec26`, or `all`)
   and `approved_by: Frederick + Nick`. The current copy becomes the baseline. The first run takes the baseline by itself.
 - **Run copy checks now**: Actions → Run workflow → tick `copy`.
-- **Slack** (off for now): set the `COPY_SLACK_WEBHOOK_URL` secret to a webhook for `#funnel-qc` and the repo variable `COPY_SLACK_ALERTS` to `on`. Until both are set, alerts only print in the run log.
+- **Slack** (on since Dec 22 2026): red problems and new copy changes to look at post to **#war-room** through the `SLACK_WEBHOOK_URL` secret (or `COPY_SLACK_WEBHOOK_URL` if set). Each problem posts once, when it first appears or changes, plus one "is OK again" when fixed. Set the repo variable `COPY_SLACK_ALERTS` to `off` to stop them.
 - **Advisory**: a red copy check never fails the run or blocks anything.
 - **Add a funnel**: copy `funnels/ucl-dec26.json`, change the pages and facts, save a text copy of each page under
   `test/fixtures/<id>/` and run `npm run test:copy` (or `node copy-monitor.js --from-fixtures test/fixtures --state /tmp/s`).

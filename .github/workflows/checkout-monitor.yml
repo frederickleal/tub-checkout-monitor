@@ -100,9 +100,10 @@ jobs:
           APPROVE: ${{ inputs.approve }}
           APPROVED_BY: ${{ inputs.approved_by }}
           RUN_COPY: ${{ inputs.copy }}
-          # Copy alerts (red only) post to Slack only when the repo variable COPY_SLACK_ALERTS is "on"
-          # and the COPY_SLACK_WEBHOOK_URL secret is set. Otherwise they print in the run log.
-          COPY_SLACK_WEBHOOK_URL: ${{ vars.COPY_SLACK_ALERTS == 'on' && secrets.COPY_SLACK_WEBHOOK_URL || '' }}
+          # Funnel alerts (red problems, plus copy to look at) post to #war-room, turned on by Frederick
+          # Dec 22 2026. They use COPY_SLACK_WEBHOOK_URL if set, else the #war-room SLACK_WEBHOOK_URL.
+          # Set the repo variable COPY_SLACK_ALERTS to "off" to stop them (they then print in the run log).
+          COPY_SLACK_WEBHOOK_URL: ${{ vars.COPY_SLACK_ALERTS != 'off' && (secrets.COPY_SLACK_WEBHOOK_URL || secrets.SLACK_WEBHOOK_URL) || '' }}
           # Read-only Slack bot token for the decision check (decisions/slack.json). Optional:
           # without it the page says "Slack decisions: not connected yet". It never posts.
           SLACK_READ_TOKEN: ${{ secrets.SLACK_READ_TOKEN }}
