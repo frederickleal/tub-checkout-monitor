@@ -366,7 +366,7 @@ async function runFunnel(funnel, baselines, slackState) {
   return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, closed: cs, pages, slack: slackOpen, grid: buildGrid(funnel, pages, cs) };
 }
 
-// ------------------------------------------------------------------ Slack (red only)
+// ------------------------------------------------------------------ Slack (red problems, plus copy to look at)
 const redKey = (row) => row.problems.filter((p) => p.level === "red").map((p) => p.message).sort().join("|");
 
 function slackMessages(prev, next) {
@@ -388,6 +388,14 @@ function slackMessages(prev, next) {
       }
     }
   }
+  // Copy to look at (amber): a copy change that is new since the last run, with before and now.
+  const changedMsg = (row) => ((row && row.problems) || []).filter((x) => x.kind === "changed").map((x) => x.message).join("|");
+  const look = [];
+  for (const f of next.funnels) for (const p of f.pages) {
+    const now = changedMsg(p), was = changedMsg(before[`${f.id}:${p.id}`]);
+    if (now && now !== was) look.push(`• *${f.label} · ${p.label}*: ${now.replace(/^Copy changed since [^.]+\. /, "").replace(/ \(\d+ lines? added, \d+ removed\)$/, "")} <${p.url}|Open page>`);
+  }
+  if (look.length) msgs.push(`:large_yellow_circle: *Copy to look at*\n${look.slice(0, 8).join("\n")}${look.length > 8 ? `\n…and ${look.length - 8} more` : ""}${STATUS_PAGE_URL ? `\n<${STATUS_PAGE_URL}|Funnel monitor>` : ""}`);
   return msgs;
 }
 

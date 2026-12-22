@@ -225,23 +225,40 @@ function describeChanges(current, baseline, headings = [], baseHeadings = [], ma
   // Keep page order: sections as they appear on the page now, then any that are gone.
   const order = [...new Set([...cur.values(), ...old.values()])];
   const all = [...by.values()].sort((x, y) => order.indexOf(x.where) - order.indexOf(y.where));
+  // The unchanged line just above a section's first change, so the change can be found on the page.
+  const curLines = current.split("\n"), baseLines = baseline.split("\n");
+  const anchorFor = (x) => {
+    const lines = x.added.length ? curLines : baseLines, changed = new Set(x.added.length ? x.added : x.removed);
+    const i = lines.findIndex((l) => changed.has(l));
+    for (let j = i - 1; j >= 0; j--) if (a.has(lines[j]) && b.has(lines[j])) return lines[j];
+    return "";
+  };
   return {
     emptyBefore: baseline.split("\n").filter(Boolean).length <= 2,
     sectionCount: all.length,
-    sections: all.slice(0, maxSections).map((x) => ({ where: x.where, before: x.removed.slice(0, maxLines), after: x.added.slice(0, maxLines), beforeCount: x.removed.length, afterCount: x.added.length })),
+    sections: all.slice(0, maxSections).map((x) => ({ where: x.where, below: anchorFor(x), before: x.removed.slice(0, maxLines), after: x.added.slice(0, maxLines), beforeCount: x.removed.length, afterCount: x.added.length })),
   };
 }
 
-// One short sentence per section for the status page: where, and old -> new.
+// One short sentence per section for the status page: where, what was there before, what is there now.
 function changeSummary(desc, maxSections = 3) {
-  const cut = (t, n = 70) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+  const cut = (t, n = 90) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
+  const q = (lines, count) => (count ? `"${cut(lines[0])}"${count > 1 ? ` (+${count - 1} more line${count === 2 ? "" : "s"})` : ""}` : "nothing");
   if (desc.emptyBefore) return "The copy approved before was empty (the page was read while it loaded or moved on), so all of today's text counts as new. If the page is right, approve it.";
+  // One line swapped for another: show just the part that differs, with a little text around it.
+  const focus = (x, y) => {
+    let i = 0; while (i < x.length && i < y.length && x[i] === y[i]) i++;
+    let j = 0; while (j < x.length - i && j < y.length - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+    const pad = 25, from = Math.max(0, i - pad), pick = (t) => (from ? "…" : "") + t.slice(from, Math.min(t.length, t.length - j + pad)) + (t.length - j + pad < t.length ? "…" : "");
+    return [pick(x), pick(y)];
+  };
   const parts = desc.sections.slice(0, maxSections).map((s) => {
-    const where = s.where === "Top of the page" ? "At the top" : `In "${cut(s.where, 50)}"`;
-    if (s.beforeCount === 1 && s.afterCount === 1) return `${where}: "${cut(s.before[0])}" is now "${cut(s.after[0])}".`;
-    if (!s.afterCount) return `${where}: ${s.beforeCount === 1 ? `"${cut(s.before[0])}" was removed` : `${s.beforeCount} lines were removed, e.g. "${cut(s.before[0])}"`}.`;
-    if (!s.beforeCount) return `${where}: ${s.afterCount === 1 ? `"${cut(s.after[0])}" was added` : `${s.afterCount} lines were added, e.g. "${cut(s.after[0])}"`}.`;
-    return `${where}: ${s.beforeCount} line${s.beforeCount === 1 ? "" : "s"} replaced by ${s.afterCount}, e.g. "${cut(s.after[0])}".`;
+    const where = (s.where === "Top of the page" ? "At the top" : `In "${cut(s.where, 50)}"`) + (s.below ? `, below "${cut(s.below, 50)}"` : "");
+    if (s.beforeCount === 1 && s.afterCount === 1 && (s.before[0].length > 90 || s.after[0].length > 90)) {
+      const [b, a] = focus(s.before[0], s.after[0]);
+      return `${where}. Before: "${cut(b, 120)}". Now: "${cut(a, 120)}".`;
+    }
+    return `${where}. Before: ${q(s.before, s.beforeCount)}. Now: ${q(s.after, s.afterCount)}.`;
   });
   const more = desc.sectionCount > maxSections ? ` Plus ${desc.sectionCount - maxSections} more section${desc.sectionCount - maxSections === 1 ? "" : "s"}.` : "";
   return parts.join(" ") + more;

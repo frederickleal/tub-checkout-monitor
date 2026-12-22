@@ -488,8 +488,8 @@ test("a copy change says where it is and what it was before", () => {
   assert.strictEqual(d.sectionCount, 2);
   assert.deepStrictEqual(d.sections.map((s) => s.where), ["Hero title", "FAQ"]);
   const msg = C.changeSummary(d);
-  assert.match(msg, /In "Hero title": "Buy now for \$500" is now "Buy now for \$600"\./);
-  assert.match(msg, /In "FAQ": "Yes, anytime\." is now "Yes, within 14 days\."\./);
+  assert.match(msg, /In "Hero title", below "Hero title"\. Before: "Buy now for \$500"\. Now: "Buy now for \$600"\./);
+  assert.match(msg, /In "FAQ", below "Can I cancel\?"\. Before: "Yes, anytime\."\. Now: "Yes, within 14 days\."\./);
   // An empty approved copy (page read while it moved on) is called out, not listed line by line.
   assert.match(C.changeSummary(C.describeChanges(cur, "", [], [])), /copy approved before was empty/);
 });

@@ -145,7 +145,11 @@
   .look details { margin-top: 2px; font-size: 12.5px; color: var(--muted); }
   .look details pre { white-space: pre-wrap; font: 12px/1.4 var(--mono); margin: 4px 0 0; }
   .look details .dsec { margin-top: 8px; }
-  .look details .dsec b { color: var(--text, inherit); font-weight: 600; }
+  .look details .dsec b { color: var(--text, inherit); font-weight: 600; display: block; }
+  .look details .dsec small { display: block; margin-top: 2px; }
+  .look details table.ba { border-collapse: collapse; margin-top: 4px; width: 100%; }
+  .look details table.ba th { text-align: left; vertical-align: top; width: 60px; padding: 3px 8px 3px 0; font-weight: 600; }
+  .look details table.ba td { padding: 3px 0; font: 12px/1.45 var(--mono); }
   .section-title { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 34px 0 10px; display: flex; align-items: center; gap: 10px; }
   .section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .paused { background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 10px; padding: 10px 14px; color: var(--ink-2); font-size: 13.5px; }
@@ -455,11 +459,14 @@
     }
     look.sort((a, b) => (a.s === "bad" ? 0 : 1) - (b.s === "bad" ? 0 : 1));
     // What changed, section by section: where on the page, the old line (−) and the new one (+).
-    const diffBody = (d) => d.sections && d.sections.length
-      ? d.sections.map((s) => `<div class="dsec"><b>${s.where === "Top of the page" ? "Top of the page" : "Section: " + esc(s.where)}</b><pre>${s.before.map((l) => "− " + esc(l)).join("\n")}${s.before.length && s.after.length ? "\n" : ""}${s.after.map((l) => "+ " + esc(l)).join("\n")}${s.beforeCount > s.before.length || s.afterCount > s.after.length ? `\n… ${s.beforeCount + s.afterCount - s.before.length - s.after.length} more line(s)` : ""}</pre></div>`).join("") + (d.sectionCount > d.sections.length ? `<small>${d.sectionCount - d.sections.length} more section(s) changed.</small>` : "")
+    const lineList = (lines, count) => count ? lines.map((l) => esc(l)).join("<br>") + (count > lines.length ? `<br><i>… ${count - lines.length} more line(s)</i>` : "") : "<i>nothing here</i>";
+    const diffBody = (d) => d.emptyBefore
+      ? `<p>The approved copy was empty, so all of today's text counts as new.</p>`
+      : d.sections && d.sections.length
+      ? d.sections.map((s) => `<div class="dsec"><b>${s.where === "Top of the page" ? "Top of the page" : "Section: " + esc(s.where)}</b>${s.below ? `<small>Below: "${esc(s.below)}"</small>` : ""}<table class="ba"><tr><th>Before</th><td>${lineList(s.before, s.beforeCount)}</td></tr><tr><th>Now</th><td>${lineList(s.after, s.afterCount)}</td></tr></table></div>`).join("") + (d.sectionCount > d.sections.length ? `<small>${d.sectionCount - d.sections.length} more section(s) changed.</small>` : "")
       : `<pre>${d.removed.map((l) => "− " + esc(l)).join("\n")}${d.removed.length && d.added.length ? "\n" : ""}${d.added.map((l) => "+ " + esc(l)).join("\n")}</pre>`;
     const diffs = f.pages.filter((p) => p.diff && (p.diff.added.length || p.diff.removed.length)).map((p) =>
-      `<details><summary>What changed on ${esc(p.label)}${p.diff.sectionCount ? ` (${p.diff.sectionCount} section${p.diff.sectionCount === 1 ? "" : "s"})` : ""}</summary>${diffBody(p.diff)}</details>`).join("");
+      `<details open><summary>What changed on ${esc(p.label)}${p.diff.sectionCount ? ` (${p.diff.sectionCount} section${p.diff.sectionCount === 1 ? "" : "s"})` : ""}</summary>${diffBody(p.diff)}</details>`).join("");
     const notes = f.notes && f.notes.length ? `<p class="notes">${f.notes.map((n) => esc(n.message)).join("<br>")}</p>` : "";
     // Slack: decisions that cover a copy change, and new messages to review (links only).
     const used = new Map();
