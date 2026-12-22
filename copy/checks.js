@@ -240,11 +240,10 @@ function describeChanges(current, baseline, headings = [], baseHeadings = [], ma
   };
 }
 
-// One short sentence per section for the status page: where, what was there before, what is there now.
-function changeSummary(desc, maxSections = 3) {
+// Short Old / New for the status page and alerts. Where it is on the page stays in "What changed".
+function changeSummary(desc, maxSections = 2) {
   const cut = (t, n = 90) => (t.length > n ? t.slice(0, n - 1).trimEnd() + "…" : t);
-  const q = (lines, count) => (count ? `"${cut(lines[0])}"${count > 1 ? ` (+${count - 1} more line${count === 2 ? "" : "s"})` : ""}` : "nothing");
-  if (desc.emptyBefore) return "The copy approved before was empty (the page was read while it loaded or moved on), so all of today's text counts as new. If the page is right, approve it.";
+  if (desc.emptyBefore) return "Old: nothing approved yet (the page was read while it loaded). New: the whole page. Approve it if it's right.";
   // One line swapped for another: show just the part that differs, with a little text around it.
   const focus = (x, y) => {
     let i = 0; while (i < x.length && i < y.length && x[i] === y[i]) i++;
@@ -252,16 +251,16 @@ function changeSummary(desc, maxSections = 3) {
     const pad = 25, from = Math.max(0, i - pad), pick = (t) => (from ? "…" : "") + t.slice(from, Math.min(t.length, t.length - j + pad)) + (t.length - j + pad < t.length ? "…" : "");
     return [pick(x), pick(y)];
   };
+  const q = (lines, count) => (count ? `"${cut(lines[0])}"${count > 1 ? ` (+${count - 1} more)` : ""}` : "nothing");
   const parts = desc.sections.slice(0, maxSections).map((s) => {
-    const where = (s.where === "Top of the page" ? "At the top" : `In "${cut(s.where, 50)}"`) + (s.below ? `, below "${cut(s.below, 50)}"` : "");
     if (s.beforeCount === 1 && s.afterCount === 1 && (s.before[0].length > 90 || s.after[0].length > 90)) {
       const [b, a] = focus(s.before[0], s.after[0]);
-      return `${where}. Before: "${cut(b, 120)}". Now: "${cut(a, 120)}".`;
+      return `Old: "${cut(b, 120)}" New: "${cut(a, 120)}"`;
     }
-    return `${where}. Before: ${q(s.before, s.beforeCount)}. Now: ${q(s.after, s.afterCount)}.`;
+    return `Old: ${q(s.before, s.beforeCount)} New: ${q(s.after, s.afterCount)}`;
   });
-  const more = desc.sectionCount > maxSections ? ` Plus ${desc.sectionCount - maxSections} more section${desc.sectionCount - maxSections === 1 ? "" : "s"}.` : "";
-  return parts.join(" ") + more;
+  const more = desc.sectionCount > maxSections ? ` (+${desc.sectionCount - maxSections} more change${desc.sectionCount - maxSections === 1 ? "" : "s"})` : "";
+  return parts.join(" · ") + more;
 }
 
 function hash(s) {

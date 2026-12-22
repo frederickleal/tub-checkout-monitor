@@ -455,7 +455,7 @@
     const look = [];
     for (const grp of g.groups) for (const row of grp.rows) for (const p of g.pages) {
       const c = row.cells[p.id];
-      if (c && (c.s === "bad" || c.s === "warn")) look.push({ s: c.s, html: `<b>${esc(p.label)} · ${esc(row.label)}</b>: ${esc(c.d || c.t)}` });
+      if (c && (c.s === "bad" || c.s === "warn")) look.push({ s: c.s, html: `<b>${esc(p.label)} · ${esc(row.id === "unchanged" ? "Copy changed" : row.label)}</b>: ${esc(c.d || c.t).replace(/(^|\s)(Old|New):/g, "$1<b>$2:</b>")}` });
     }
     look.sort((a, b) => (a.s === "bad" ? 0 : 1) - (b.s === "bad" ? 0 : 1));
     // What changed, section by section: where on the page, the old line (−) and the new one (+).
@@ -463,7 +463,7 @@
     const diffBody = (d) => d.emptyBefore
       ? `<p>The approved copy was empty, so all of today's text counts as new.</p>`
       : d.sections && d.sections.length
-      ? d.sections.map((s) => `<div class="dsec"><b>${s.where === "Top of the page" ? "Top of the page" : "Section: " + esc(s.where)}</b>${s.below ? `<small>Below: "${esc(s.below)}"</small>` : ""}<table class="ba"><tr><th>Before</th><td>${lineList(s.before, s.beforeCount)}</td></tr><tr><th>Now</th><td>${lineList(s.after, s.afterCount)}</td></tr></table></div>`).join("") + (d.sectionCount > d.sections.length ? `<small>${d.sectionCount - d.sections.length} more section(s) changed.</small>` : "")
+      ? d.sections.map((s) => `<div class="dsec"><b>${s.where === "Top of the page" ? "Top of the page" : "Section: " + esc(s.where)}</b>${s.below ? `<small>Below: "${esc(s.below)}"</small>` : ""}<table class="ba"><tr><th>Old</th><td>${lineList(s.before, s.beforeCount)}</td></tr><tr><th>New</th><td>${lineList(s.after, s.afterCount)}</td></tr></table></div>`).join("") + (d.sectionCount > d.sections.length ? `<small>${d.sectionCount - d.sections.length} more section(s) changed.</small>` : "")
       : `<pre>${d.removed.map((l) => "− " + esc(l)).join("\n")}${d.removed.length && d.added.length ? "\n" : ""}${d.added.map((l) => "+ " + esc(l)).join("\n")}</pre>`;
     const diffs = f.pages.filter((p) => p.diff && (p.diff.added.length || p.diff.removed.length)).map((p) =>
       `<details open><summary>What changed on ${esc(p.label)}${p.diff.sectionCount ? ` (${p.diff.sectionCount} section${p.diff.sectionCount === 1 ? "" : "s"})` : ""}</summary>${diffBody(p.diff)}</details>`).join("");
