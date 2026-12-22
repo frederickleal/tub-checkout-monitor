@@ -483,7 +483,7 @@
     const day = (iso) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "America/Argentina/Buenos_Aires" });
     const slackHtml = (used.size || (f.slack && f.slack.length)) ? `<div class="slackbox">
       ${used.size ? `<h3>Approved in Slack</h3><ul>${[...used.values()].map((d) => `<li><b>${esc(d.summary)}</b> · ${esc(d.approved_by)}, ${esc(day(d.date + "T15:00:00Z"))} · ${esc(d.pages.join(", "))} · <a href="${esc(d.slack)}" target="_blank" rel="noopener">Slack</a></li>`).join("")}</ul>` : ""}
-      ${f.slack && f.slack.length ? `<h3>New in Slack to review</h3><ul>${f.slack.slice(0, 8).map((i) => `<li>${esc(i.authorName)}${i.reply ? " (thread reply)" : ""} · #${esc(i.channelName)} · ${esc(fmtT(i.at))} · <a href="${esc(i.link)}" target="_blank" rel="noopener">Open in Slack</a></li>`).join("")}</ul>${f.slack.length > 8 ? `<small>${f.slack.length - 8} more</small>` : ""}` : ""}
+      ${f.slack && f.slack.length ? `<h3>Slack to review</h3><ul>${f.slack.slice(0, 8).map((i) => `<li><b>${esc(i.authorName)}</b> · #${esc(i.channelName)} · ${esc(day(i.at))}${i.touches && i.touches.length ? ` · touches: ${esc(i.touches.join(", "))}` : ""} · <a href="${esc(i.link)}" target="_blank" rel="noopener">Open in Slack</a></li>`).join("")}</ul>${f.slack.length > 8 ? `<small>${f.slack.length - 8} more</small>` : ""}` : ""}
     </div>` : "";
     const first = look[0];
     const firstText = first ? first.html.replace(/<[^>]+>/g, "") : "";

@@ -360,7 +360,7 @@ async function runFunnel(funnel, baselines, slackState) {
   const slackOpen = SD.openFor(funnel.id, slackState);
   if (slackOpen.length) {
     const who = [...new Set(slackOpen.map((i) => i.authorName))].join(", ");
-    notes.push({ level: "amber", kind: "slack", message: `${slackOpen.length} new Slack message${slackOpen.length === 1 ? "" : "s"} about this funnel to review (${who}). Check whether the pages should change.` });
+    notes.push({ level: "amber", kind: "slack", message: `${slackOpen.length} Slack message${slackOpen.length === 1 ? "" : "s"} to review (${who}).` });
   }
   const status = C.statusOf([...notes, ...pages.flatMap((p) => p.problems)]);
   return { id: funnel.id, label: funnel.label, copyOwner: funnel.copy_owner || "", status, notes, closed: cs, pages, slack: slackOpen, grid: buildGrid(funnel, pages, cs) };

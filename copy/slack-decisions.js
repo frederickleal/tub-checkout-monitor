@@ -42,6 +42,17 @@ function funnelsNamed(cfg, text) {
 }
 const mentionsChange = (cfg, text) => new RegExp(cfg.change_words, "i").test(text || "");
 
+// What a message touches, as a few plain tags (the text itself is never stored or published).
+const TOUCHES = [
+  ["price", /\$\s?\d|\b(?:price|pricing|cost|fee|waive[ds]?)\b/i],
+  ["date", /\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{1,2}\b|\b\d{1,2}\/\d{1,2}\b|\b(?:deadline|extend(?:ed|s)?|close[ds]?|closing|open[s]?|launch)\b/i],
+  ["checkout", /\b(?:checkout|cart|purchase|buy)\b/i],
+  ["code", /\b(?:code|promo|coupon|discount)\b|\d+% off/i],
+  ["copy", /\b(?:copy|wording|headline|cta|faq|terms|sales page|page)\b/i],
+  ["PR", /pull\/\d+|\bPR\b|#\d{2,}/],
+];
+const touchesOf = (text) => TOUCHES.filter(([, re]) => re.test(text || "")).map(([t]) => t);
+
 // ------------------------------------------------------------------ Slack API (read only)
 async function api(token, method, params, fetchImpl = fetch) {
   const url = `https://slack.com/api/${method}?${new URLSearchParams(params)}`;
@@ -86,7 +97,7 @@ async function scanSlack({ token, state, nowIso, cfg = loadConfig(), fetchImpl =
     known.add(key); found++;
     state.open.push({
       key, funnels, channel: ch.id, channelName: ch.name, author: m.user, authorName: authors[m.user],
-      at: new Date(Number(m.ts) * 1000).toISOString(), reply: !!(threadTs && threadTs !== m.ts),
+      at: new Date(Number(m.ts) * 1000).toISOString(), reply: !!(threadTs && threadTs !== m.ts), touches: touchesOf(m.text),
       link: permalink(cfg, ch.id, m.ts, threadTs),
     });
   };
@@ -178,4 +189,4 @@ function matchDecisions(funnelId, pageId, diff) {
   return { covered: complete && !uncovered.length && decisions.length > 0, decisions, uncovered, signoff: signed ? "" : signer };
 }
 
-module.exports = { loadConfig, loadDecisions, scanSlack, openFor, matchDecisions, funnelsNamed, mentionsChange, permalink, linkKey, applyReplace };
+module.exports = { touchesOf, loadConfig, loadDecisions, scanSlack, openFor, matchDecisions, funnelsNamed, mentionsChange, permalink, linkKey, applyReplace };
