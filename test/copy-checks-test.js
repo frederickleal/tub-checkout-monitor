@@ -14,7 +14,19 @@ const { buildGrid } = require("../copy/grid");
 
 const ROOT = path.join(__dirname, "..");
 const FIX = path.join(__dirname, "fixtures", "ucl-dec26");
-const funnel = JSON.parse(fs.readFileSync(path.join(ROOT, "funnels", "ucl-dec26.json"), "utf8"));
+// The fixtures are the Dec 14 pages, when doors closed Dec 17. UCL reopened Dec 18 with no end
+// date, so these tests run on a copy of the config with the Dec 17 close put back.
+const LIVE_FUNNEL = JSON.parse(fs.readFileSync(path.join(ROOT, "funnels", "ucl-dec26.json"), "utf8"));
+const DEC14_CLOSE = {
+  id: "cart_close", label: "Cart close date", type: "date", value: "Dec 17",
+  patterns: ["(?:by|until|before|close|after) (Dec(?:ember)? \\d{1,2})\\b(?!,? 20\\d\\d)"],
+  pages: ["sales", "checkout"], required_on: ["sales", "checkout"],
+};
+const funnel = { ...LIVE_FUNNEL, facts: LIVE_FUNNEL.facts.map((f) => (f.id === "cart_close" ? DEC14_CLOSE : f)) };
+const DEC14_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "copy-funnels-dec14-"));
+fs.cpSync(path.join(ROOT, "funnels"), DEC14_DIR, { recursive: true });
+fs.writeFileSync(path.join(DEC14_DIR, "ucl-dec26.json"), JSON.stringify(funnel, null, 2));
+process.env.FUNNELS_DIR = DEC14_DIR;
 const apis = {
   quote: JSON.parse(fs.readFileSync(path.join(FIX, "api-quote.json"), "utf8")),
   quote_alumni: JSON.parse(fs.readFileSync(path.join(FIX, "api-quote_alumni.json"), "utf8")),
@@ -77,6 +89,22 @@ test("a wrong seat price on one checkout is red there, and the shared seat block
 test("a wrong cart close date is red", () => {
   const r = run("checkout", md("checkout").replace("join by Dec 17 skip", "join by Dec 18 skip"));
   assert.ok(reds(r).some((x) => /Cart close date reads Dec 18, approved Dec 17/.test(x.message)));
+});
+
+test("live config: UCL has no end date, so the fee-waiver date and the video chapter are not a close date", () => {
+  const lr = C.resolveFacts(LIVE_FUNNEL, apis);
+  const lrun = (id, text) => C.checkPage(LIVE_FUNNEL, lr, page(id), fromMarkdown(text));
+  const sales = "29:54Doors close Dec 17\nJoin before December 17 and we waive the $5,997 activation fee.";
+  const r = lrun("sales", sales);
+  assert.ok(!r.problems.some((x) => x.fact === "cart_close"), JSON.stringify(r.problems));
+  const co = lrun("checkout", md("checkout"));
+  assert.ok(!co.problems.some((x) => x.fact === "cart_close"));
+});
+
+test("live config: a page that names a new close date is red", () => {
+  const lr = C.resolveFacts(LIVE_FUNNEL, apis);
+  const r = C.checkPage(LIVE_FUNNEL, lr, page("sales"), fromMarkdown("Doors close January 5. Join now."));
+  assert.ok(reds(r).some((x) => /Cart close date reads Jan 5, approved No end date/.test(x.message)), JSON.stringify(r.problems));
 });
 
 test("a missing fact is red", () => {
@@ -297,7 +325,7 @@ test("after enrollment closes: anything still selling is red, pages taken down c
   const AFTER = "2026-12-19T15:00:00Z";
   // UCL reopened Dec 18 with no end date, so give this test its own copy of the config with the Dec 17 close.
   const fdir = fs.mkdtempSync(path.join(os.tmpdir(), "copy-funnels-"));
-  fs.cpSync(path.join(ROOT, "funnels"), fdir, { recursive: true });
+  fs.cpSync(DEC14_DIR, fdir, { recursive: true });
   const fpath = path.join(fdir, "ucl-dec26.json");
   fs.writeFileSync(fpath, JSON.stringify({ ...JSON.parse(fs.readFileSync(fpath, "utf8")), closes_at: "2026-12-17T23:59:00-06:00" }, null, 2));
   process.env.FUNNELS_DIR = fdir;
@@ -330,7 +358,7 @@ test("after enrollment closes: anything still selling is red, pages taken down c
   // A later change to the closed page is still caught.
   fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace("Join the spring waitlist", "Join the summer waitlist"));
   assert.match(runMonitor(state, [], fx, AFTER), /Old: .* New: /);
-  } finally { delete process.env.FUNNELS_DIR; }
+  } finally { process.env.FUNNELS_DIR = DEC14_DIR; }
 });
 
 test("first run takes a baseline, a copy change turns amber, approval clears it", () => {

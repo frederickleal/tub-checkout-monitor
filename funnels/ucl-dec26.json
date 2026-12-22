@@ -74,12 +74,13 @@
       "id": "cart_close",
       "label": "Cart close date",
       "type": "date",
-      "value": "Dec 17",
+      "value": "No end date",
+      "note": "Reopened Dec 18 with no end date (PR #212). Flags a page only if it names a cart, doors or enrollment close date. Video chapter titles (29:54 Doors close Dec 17) are skipped.",
       "patterns": [
-        "(?:by|until|before|close|after) (Dec(?:ember)? \\d{1,2})\\b(?!,? 20\\d\\d)"
+        "(?<!\\d:\\d\\d\\s?)(?:cart|doors|enrollment|checkout)s? (?:close|closes|closing|shut|shuts)(?: on| at)? ((?:Dec(?:ember)?|Jan(?:uary)?|Feb(?:ruary)?) \\d{1,2})\\b"
       ],
       "pages": ["sales", "checkout"],
-      "required_on": ["sales", "checkout"]
+      "required_on": []
     },
     {
       "id": "cart_window",
