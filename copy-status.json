@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-22T17:52:22.111Z",
-  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/51128302808",
+  "updatedAt": "2026-12-23T01:06:23.498Z",
+  "runUrl": "https://github.com/frederickleal/tub-checkout-monitor/actions/runs/51214905302",
   "funnels": [
     {
       "id": "ucl-dec26",
@@ -14,7 +14,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://theuncommonleader.co/ucl",
-          "checkedAt": "2026-12-22T17:53:27.879Z",
+          "checkedAt": "2026-12-23T01:07:25.196Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -106,7 +106,7 @@
               "label": "UTM passthrough",
               "status": "ok",
               "text": "Kept",
-              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*ibmwvj*_ga*MTQzODgxOTEzMi4xNzk3OTYxOTcy*_ga_JCL3ECYLJ5*czE3OTc5NjE5NzIkbzEkZzAkdDE3OTc5NjE5NzIkajYwJGwwJGgw"
+              "detail": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*143ck9b*_ga*MTUzODMzNDgxMy4xNzk3OTg4MDEw*_ga_JCL3ECYLJ5*czE3OTc5ODgwMTAkbzEkZzAkdDE3OTc5ODgwMTAkajYwJGwwJGgw"
             }
           ],
           "readability": {
@@ -121,7 +121,7 @@
           "id": "checkout",
           "label": "Checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-checkout",
-          "checkedAt": "2026-12-22T17:53:27.891Z",
+          "checkedAt": "2026-12-23T01:07:25.204Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -221,7 +221,7 @@
           "id": "alumni",
           "label": "Alumni checkout",
           "url": "https://go.theuncommonbusiness.co/ucl-alumni-checkout",
-          "checkedAt": "2026-12-22T17:53:27.892Z",
+          "checkedAt": "2026-12-23T01:07:25.205Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -301,7 +301,7 @@
               "label": "Hotjar (Contentsquare)",
               "status": "ok",
               "text": "Fires",
-              "detail": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+              "detail": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
             }
           ],
           "readability": {
@@ -316,7 +316,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/ucl-dec-2026-terms",
-          "checkedAt": "2026-12-22T17:53:27.893Z",
+          "checkedAt": "2026-12-23T01:07:25.206Z",
           "problems": [],
           "facts": {
             "monthly_fee": {
@@ -393,7 +393,7 @@
             }
           ],
           "readability": {
-            "checked": 31,
+            "checked": 30,
             "error": ""
           },
           "approvedAt": "2026-12-14T15:28:56.559Z",
@@ -846,7 +846,7 @@
                   "alumni": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Hotjar (Contentsquare) loaded and sent 2 hits (blocked by the monitor before leaving)."
+                    "d": "Hotjar (Contentsquare) loaded and sent 3 hits (blocked by the monitor before leaving)."
                   },
                   "terms": {
                     "s": "ok",
@@ -888,7 +888,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Kept",
-                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*ibmwvj*_ga*MTQzODgxOTEzMi4xNzk3OTYxOTcy*_ga_JCL3ECYLJ5*czE3OTc5NjE5NzIkbzEkZzAkdDE3OTc5NjE5NzIkajYwJGwwJGgw"
+                    "d": "Opened with utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check; the buy link carries them: https://go.theuncommonbusiness.co/ucl-dec-2026-checkout?utm_source=funnel_qc&utm_medium=monitor&utm_campaign=ucl_dec26_check&_gl=1*143ck9b*_ga*MTUzODMzNDgxMy4xNzk3OTg4MDEw*_ga_JCL3ECYLJ5*czE3OTc5ODgwMTAkbzEkZzAkdDE3OTc5ODgwMTAkajYwJGwwJGgw"
                   },
                   "checkout": {
                     "s": "na",
@@ -960,7 +960,7 @@
                   "terms": {
                     "s": "ok",
                     "t": "Readable",
-                    "d": "Checked 31 pieces of text against what's behind them; none blend in."
+                    "d": "Checked 30 pieces of text against what's behind them; none blend in."
                   }
                 }
               },
@@ -1092,7 +1092,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/calchat",
-          "checkedAt": "2026-12-22T17:53:18.879Z",
+          "checkedAt": "2026-12-23T01:07:15.466Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1219,7 +1219,7 @@
           "id": "checkout",
           "label": "Monthly checkout",
           "url": "https://go.theuncommonbusiness.co/calchat-pay-monthly",
-          "checkedAt": "2026-12-22T17:53:18.912Z",
+          "checkedAt": "2026-12-23T01:07:15.480Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1330,7 +1330,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/calchat-terms-of-service",
-          "checkedAt": "2026-12-22T17:53:18.914Z",
+          "checkedAt": "2026-12-23T01:07:15.482Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1375,7 +1375,7 @@
           "id": "welcome",
           "label": "Welcome page",
           "url": "https://go.theuncommonbusiness.co/calchat-welcome",
-          "checkedAt": "2026-12-22T17:53:18.916Z",
+          "checkedAt": "2026-12-23T01:07:15.484Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1825,7 +1825,7 @@
           "id": "form",
           "label": "Waitlist form",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-form",
-          "checkedAt": "2026-12-22T17:53:00.465Z",
+          "checkedAt": "2026-12-23T01:07:01.378Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1877,7 +1877,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation-page-6553",
-          "checkedAt": "2026-12-22T17:53:00.470Z",
+          "checkedAt": "2026-12-23T01:07:01.382Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -1923,7 +1923,7 @@
           "id": "confirm2",
           "label": "Confirmation (2nd page)",
           "url": "https://go.theuncommonbusiness.co/a2a-waitlist-confirmation",
-          "checkedAt": "2026-12-22T17:53:00.471Z",
+          "checkedAt": "2026-12-23T01:07:01.383Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2223,7 +2223,7 @@
           "id": "optin",
           "label": "Opt-in page",
           "url": "https://optin.theuncommonbusiness.co/newsletter-page",
-          "checkedAt": "2026-12-22T17:53:28.277Z",
+          "checkedAt": "2026-12-23T01:07:27.937Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2275,7 +2275,7 @@
           "id": "ty",
           "label": "Thank-you page",
           "url": "https://optin.theuncommonbusiness.co/newsletter-ty",
-          "checkedAt": "2026-12-22T17:53:28.279Z",
+          "checkedAt": "2026-12-23T01:07:27.939Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2508,7 +2508,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab",
-          "checkedAt": "2026-12-22T17:54:31.833Z",
+          "checkedAt": "2026-12-23T01:08:22.694Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2560,7 +2560,7 @@
           "id": "evergreen",
           "label": "Evergreen sales page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-evergreen",
-          "checkedAt": "2026-12-22T17:54:31.836Z",
+          "checkedAt": "2026-12-23T01:08:22.699Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2612,7 +2612,7 @@
           "id": "checkout",
           "label": "Checkout (pay in full)",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout",
-          "checkedAt": "2026-12-22T17:54:31.838Z",
+          "checkedAt": "2026-12-23T01:08:22.701Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2657,7 +2657,7 @@
           "id": "checkout3",
           "label": "Checkout (3 payments)",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-checkout-3pay",
-          "checkedAt": "2026-12-22T17:54:31.840Z",
+          "checkedAt": "2026-12-23T01:08:22.703Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2702,7 +2702,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/quickstart-lab-terms",
-          "checkedAt": "2026-12-22T17:54:31.841Z",
+          "checkedAt": "2026-12-23T01:08:22.704Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -2747,7 +2747,7 @@
           "id": "thanks",
           "label": "Thank-you page",
           "url": "https://go.theuncommonbusiness.co/ai-quick-start-lab-thank-you",
-          "checkedAt": "2026-12-22T17:54:31.843Z",
+          "checkedAt": "2026-12-23T01:08:22.706Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3262,7 +3262,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/a2a-fall-2026",
-          "checkedAt": "2026-12-22T17:54:24.854Z",
+          "checkedAt": "2026-12-23T01:08:16.356Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3285,7 +3285,7 @@
               "label": "Google Ads",
               "status": "ok",
               "text": "Fires",
-              "detail": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+              "detail": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
             },
             {
               "id": "hotjar",
@@ -3318,7 +3318,7 @@
           "id": "terms",
           "label": "Terms",
           "url": "https://go.theuncommonbusiness.co/a2a-fall26-terms",
-          "checkedAt": "2026-12-22T17:54:24.866Z",
+          "checkedAt": "2026-12-23T01:08:16.361Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3363,7 +3363,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/a2a-fall-2026-confirmation",
-          "checkedAt": "2026-12-22T17:54:24.869Z",
+          "checkedAt": "2026-12-23T01:08:16.364Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3503,7 +3503,7 @@
                   "sales": {
                     "s": "ok",
                     "t": "Fires",
-                    "d": "Google Ads loaded and sent 6 hits (blocked by the monitor before leaving)."
+                    "d": "Google Ads loaded and sent 12 hits (blocked by the monitor before leaving)."
                   },
                   "terms": {
                     "s": "ok",
@@ -3672,7 +3672,7 @@
           "id": "sales",
           "label": "Sales page",
           "url": "https://go.theuncommonbusiness.co/bootcamp-2026",
-          "checkedAt": "2026-12-22T17:54:25.680Z",
+          "checkedAt": "2026-12-23T01:08:09.477Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3728,7 +3728,7 @@
           "id": "ads",
           "label": "Ads sales page",
           "url": "https://go.theuncommonbusiness.co/ads-bootcamp-2026",
-          "checkedAt": "2026-12-22T17:54:25.686Z",
+          "checkedAt": "2026-12-23T01:08:09.486Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -3784,7 +3784,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/bootcamp-2026-confirmation",
-          "checkedAt": "2026-12-22T17:54:25.691Z",
+          "checkedAt": "2026-12-23T01:08:09.491Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4135,7 +4135,7 @@
           "id": "register",
           "label": "Sign-up page",
           "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026",
-          "checkedAt": "2026-12-22T17:55:01.040Z",
+          "checkedAt": "2026-12-23T01:08:43.630Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4191,7 +4191,7 @@
           "id": "ads",
           "label": "Ads sign-up page",
           "url": "https://go.theuncommonbusiness.co/ads-ai-org-chart-masterclass-2026",
-          "checkedAt": "2026-12-22T17:55:01.044Z",
+          "checkedAt": "2026-12-23T01:08:43.635Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4247,7 +4247,7 @@
           "id": "replay",
           "label": "Replay page",
           "url": "https://go.theuncommonbusiness.co/ai-org-chart-masterclass-2026-replay-page",
-          "checkedAt": "2026-12-22T17:55:01.047Z",
+          "checkedAt": "2026-12-23T01:08:43.637Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4584,7 +4584,7 @@
           "id": "form",
           "label": "Waitlist form",
           "url": "https://go.theuncommonbusiness.co/fotf-waitlist",
-          "checkedAt": "2026-12-22T17:54:57.096Z",
+          "checkedAt": "2026-12-23T01:08:45.934Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4636,7 +4636,7 @@
           "id": "confirm",
           "label": "Confirmation",
           "url": "https://go.theuncommonbusiness.co/fotf-waitlist-confirmation",
-          "checkedAt": "2026-12-22T17:54:57.099Z",
+          "checkedAt": "2026-12-23T01:08:45.937Z",
           "problems": [],
           "facts": {},
           "tracking": [
@@ -4860,9 +4860,9 @@
   ],
   "slack": {
     "connected": true,
-    "checkedAt": "2026-12-22T17:52:15.581Z",
+    "checkedAt": "2026-12-23T01:06:19.948Z",
     "error": "",
-    "found": 1
+    "found": 0
   },
   "summary": {
     "pages": 30,
