@@ -263,6 +263,36 @@ function changeSummary(desc, maxSections = 2) {
   return parts.join(" · ") + more;
 }
 
+// Short version for Slack: one change shows Old/New with the changed words in bold;
+// several changes show only how many there are, to check on the page.
+function slackSummary(desc, match) {
+  if (desc.emptyBefore) return "the whole page is new, approve it if it's right";
+  const n = desc.sections.reduce((t, s) => t + Math.max(s.beforeCount, s.afterCount), 0) || 1;
+  let text;
+  const s = desc.sections[0];
+  if (n === 1 && s && s.beforeCount <= 1 && s.afterCount <= 1) {
+    const x = s.before[0] || "", y = s.after[0] || "";
+    // The part that differs, widened to whole words, in bold, with a little text around it.
+    let i = 0; while (i < x.length && i < y.length && x[i] === y[i]) i++;
+    let j = 0; while (j < x.length - i && j < y.length - i && x[x.length - 1 - j] === y[y.length - 1 - j]) j++;
+    while (i > 0 && /\w/.test(x[i - 1])) i--;
+    while (j > 0 && /\w/.test(x[x.length - j]) && /\w/.test(y[y.length - j])) j--;
+    const show = (t) => {
+      const a = t.slice(0, i), mid = t.slice(i, t.length - j).trim(), b = t.slice(t.length - j);
+      const pre = a.length > 30 ? "…" + a.slice(-30).replace(/^\S*\s/, "") : a, post = b.length > 30 ? b.slice(0, 30).replace(/\s\S*$/, "") + "…" : b;
+      return `"${pre}${mid ? `*${mid}*` : ""}${post}"`.replace(/\s+\*/g, " *").replace(/\*\s+/g, "* ");
+    };
+    text = !x ? `New: *"${y.length > 120 ? y.slice(0, 119) + "…" : y}"*` : !y ? `Removed: "${x.length > 120 ? x.slice(0, 119) + "…" : x}"` : `Old: ${show(x)} → New: ${show(y)}`;
+  } else text = `*${n} changes to check*`;
+  if (match && match.decisions && match.decisions.length) {
+    const by = match.decisions.map((d) => `${d.approved_by}'s decision`).filter((v, k, a) => a.indexOf(v) === k).join(" and ");
+    const off = (match.uncovered || []).length;
+    if (!off) text += ` · all match ${by}${match.signoff ? `, needs ${match.signoff}'s sign-off` : ""}`;
+    else if (n > 1) text += ` · ${Math.max(0, n - off) || "some"} match ${by}, ${off} ${off === 1 ? "doesn't" : "don't"}`;
+  }
+  return text;
+}
+
 function hash(s) {
   return require("crypto").createHash("sha256").update(s).digest("hex").slice(0, 16);
 }
@@ -273,4 +303,4 @@ function statusOf(problems) {
   return "green";
 }
 
-module.exports = { normalizeText, flatten, normValue, normUrl, resolveFacts, checkPage, checkShared, diffBaseline, describeChanges, changeSummary, hash, statusOf, show };
+module.exports = { normalizeText, flatten, normValue, normUrl, resolveFacts, checkPage, checkShared, diffBaseline, describeChanges, changeSummary, slackSummary, hash, statusOf, show };

@@ -107,6 +107,13 @@ test("live config: a page that names a new close date is red", () => {
   assert.ok(reds(r).some((x) => /Cart close date reads Jan 5, approved No end date/.test(x.message)), JSON.stringify(r.problems));
 });
 
+test("Slack copy alert: one change bolds the changed words, several just give a count", () => {
+  const one = { emptyBefore: false, sectionCount: 1, sections: [{ before: ["The same card is charged on January 9."], after: ["The same card is charged on January 30."], beforeCount: 1, afterCount: 1 }] };
+  assert.strictEqual(C.slackSummary(one, null), 'Old: "The same card is charged on January *9*." → New: "The same card is charged on January *30*."');
+  const many = { emptyBefore: false, sectionCount: 2, sections: [{ beforeCount: 4, afterCount: 5, before: [], after: [] }, { beforeCount: 1, afterCount: 1, before: [], after: [] }] };
+  assert.strictEqual(C.slackSummary(many, { decisions: [{ approved_by: "Lex" }], uncovered: ["x"] }), "*6 changes to check* · 5 match Lex's decision, 1 doesn't");
+});
+
 test("a missing fact is red", () => {
   const r = run("terms", md("terms").replace(/six \(6\) months/g, "the agreed period"));
   assert.ok(reds(r).some((x) => x.kind === "missing" && x.fact === "minimum_term"));

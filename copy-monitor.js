@@ -341,9 +341,10 @@ async function runFunnel(funnel, baselines, slackState) {
       const by = m && m.decisions.map((x) => `${x.approved_by}'s ${fmtDay(x.date)} decision`).filter((v, i, a) => a.indexOf(v) === i).join(" and ");
       const counts = `${d.addedCount} line${d.addedCount === 1 ? "" : "s"} added, ${d.removedCount} removed`;
       const since = fmtDay(b.approvedAt.slice(0, 10));
+      const slack = C.slackSummary(desc, m);
       if (m && m.covered && !m.signoff) { /* approved in Slack: no problem to show */ }
-      else if (m && m.covered) row.problems.push({ level: "amber", kind: "changed", signoff: true, since, message: `${what}. Matches ${by} in Slack; needs ${m.signoff}'s sign-off.` });
-      else row.problems.push({ level: "amber", kind: "changed", since, message: what + (desc.emptyBefore ? "" : by ? `. Partly matches ${by} in Slack.` : "") });
+      else if (m && m.covered) row.problems.push({ level: "amber", kind: "changed", signoff: true, since, slack, message: `${what}. Matches ${by} in Slack; needs ${m.signoff}'s sign-off.` });
+      else row.problems.push({ level: "amber", kind: "changed", since, slack, message: what + (desc.emptyBefore ? "" : by ? `. Partly matches ${by} in Slack.` : "") });
     }
     row.approvedAt = base[key].approvedAt;
     row.approvedBy = base[key].approvedBy;
@@ -393,7 +394,8 @@ function slackMessages(prev, next) {
   const look = [];
   for (const f of next.funnels) for (const p of f.pages) {
     const now = changedMsg(p), was = changedMsg(before[`${f.id}:${p.id}`]);
-    if (now && now !== was) look.push(`• *${f.label} · ${p.label}*: ${now} <${p.url}|Open page>`);
+    const short = ((p.problems || []).filter((x) => x.kind === "changed").map((x) => x.slack || x.message)).join(" · ");
+    if (now && now !== was) look.push(`• *${f.label} · ${p.label}*: ${short} · <${p.url}|Open page>`);
   }
   if (look.length) msgs.push(`:large_yellow_circle: *Copy to look at*\n${look.slice(0, 8).join("\n")}${look.length > 8 ? `\n…and ${look.length - 8} more` : ""}${STATUS_PAGE_URL ? `\n<${STATUS_PAGE_URL}|Funnel monitor>` : ""}`);
   return msgs;
